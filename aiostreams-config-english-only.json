@@ -229,7 +229,7 @@
       "enabled": true,
       "options": {
         "name": "TvVoo",
-        "manifestUrl": "https://9aa032f52161-tvvoo.baby-beamup.club/cfg-uk/manifest.json",
+        "manifestUrl": " https://9aa032f52161-tvvoo.baby-beamup.club/cfg-uk/manifest.json",
         "libraryAddon": false,
         "resultPassthrough": false,
         "forceToTop": false,
@@ -274,8 +274,7 @@
           "subtitles"
         ],
         "language": [
-          "en",
-          "pm"
+          "en"
         ],
         "sources": "all",
         "includeAiTranslated": true,
@@ -293,9 +292,7 @@
           "subtitles"
         ],
         "language": [
-          "English",
-          "Portuguese",
-          "Brazillian Portuguese"
+          "English"
         ],
         "hearingImpairment": "hiInclude"
       }
@@ -326,8 +323,7 @@
           "subtitles"
         ],
         "languages": [
-          "english",
-          "portuguese"
+          "english"
         ],
         "microsoftTranslatorRegion": "global"
       }
@@ -492,7 +488,6 @@
     "Dubbed",
     "Japanese",
     "Korean",
-    "Portuguese",
     "Unknown"
   ],
   "includedVisualTags": [],
@@ -764,18 +759,6 @@
       "addonName": "Sagas and Marathons"
     },
     {
-      "id": "f87e3b0.all",
-      "type": "tv",
-      "name": "USA TV",
-      "shuffle": false,
-      "onlyOnDiscover": false,
-      "enabled": true,
-      "rpdb": false,
-      "hideable": true,
-      "searchable": false,
-      "addonName": "USA TV"
-    },
-    {
       "id": "7dae3b0.vavoo_tv_uk",
       "type": "tv",
       "name": "Vavoo TV • United Kingdom",
@@ -788,11 +771,23 @@
       "addonName": "TvVoo"
     },
     {
-      "id": "acce3b0.yt_id::ytsearch",
-      "name": "Mixed",
-      "type": "YouTube",
-      "enabled": true,
+      "id": "f87e3b0.all",
+      "type": "tv",
+      "name": "USA TV",
       "shuffle": false,
+      "onlyOnDiscover": true,
+      "enabled": true,
+      "rpdb": false,
+      "hideable": true,
+      "searchable": false,
+      "addonName": "USA TV"
+    },
+    {
+      "id": "acce3b0.yt_id::ytsearch",
+      "type": "YouTube",
+      "name": "Mixed",
+      "shuffle": false,
+      "enabled": true,
       "rpdb": false,
       "hideable": false,
       "searchable": false,
@@ -800,10 +795,10 @@
     },
     {
       "id": "acce3b0.yt_id::ytsearch:video",
-      "name": "Video",
       "type": "YouTube",
-      "enabled": true,
+      "name": "Video",
       "shuffle": false,
+      "enabled": true,
       "rpdb": false,
       "hideable": false,
       "searchable": false,
@@ -811,10 +806,10 @@
     },
     {
       "id": "acce3b0.yt_id::ytsearch:channel",
-      "name": "Channel",
       "type": "YouTube",
-      "enabled": true,
+      "name": "Channel",
       "shuffle": false,
+      "enabled": true,
       "rpdb": false,
       "hideable": false,
       "searchable": false,
