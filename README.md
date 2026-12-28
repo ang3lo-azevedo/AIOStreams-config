@@ -98,9 +98,8 @@ An imported configuration doesn't update itself. To get the latest version, down
 
 | Addon | Main | Free |
 |---|:-:|:-:|
-| Sports Streams | ✅ | ✅ |
 | TvVoo | ✅ | ✅ |
-| 🏆 Nuvio Live Sports | ✅ | ✅ |
+| StremVerse | ✅ | ✅ |
 | TV Portuguesa | ✅ | ✅ |
 
 ### Subtitles

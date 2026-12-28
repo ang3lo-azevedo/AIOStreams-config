@@ -44,27 +44,25 @@
   "includedLanguages": [],
   "requiredLanguages": [],
   "preferredLanguages": [
-    "English",
     "Original",
-    "Dual Audio",
-    "Multi",
-    "Dubbed",
     "Japanese",
     "Korean",
+    "English",
+    "Dual Audio",
+    "Multi",
     "Portuguese",
+    "Dubbed",
     "Unknown"
   ],
   "excludedSubtitles": [],
   "includedSubtitles": [],
   "requiredSubtitles": [],
   "preferredSubtitles": [
+    "Portuguese",
     "English"
   ],
   "excludedVisualTags": [],
-  "includedVisualTags": [
-    "3D",
-    "IMAX"
-  ],
+  "includedVisualTags": [],
   "requiredVisualTags": [],
   "preferredVisualTags": [
     "3D",
@@ -1138,7 +1136,9 @@
       }
     }
   },
-  "resultLimits": {},
+  "resultLimits": {
+    "resolution": 8
+  },
   "size": {
     "global": {
       "movies": [
@@ -1437,18 +1437,6 @@
       "addonName": "One Pace"
     },
     {
-      "id": "77ae3b0.seriesCatalog",
-      "type": "series",
-      "name": "One Pace",
-      "shuffle": false,
-      "enabled": true,
-      "usePosterService": true,
-      "hideable": true,
-      "genreRequired": false,
-      "searchable": true,
-      "addonName": "One Pace"
-    },
-    {
       "id": "aiostreams.merged.1779216186439",
       "type": "anime",
       "name": "One Pace",
@@ -1531,71 +1519,6 @@
       "addonName": "Cotonet"
     },
     {
-      "id": "80ae3b0.kidspt_filmes",
-      "type": "movie",
-      "name": "Animação PT-PT (Sites Externos)",
-      "shuffle": false,
-      "onlyOnDiscover": true,
-      "enabled": true,
-      "usePosterService": false,
-      "overrideType": "movie",
-      "hideable": true,
-      "searchable": true,
-      "addonName": "Kids Filmes e Series de Animacao PT-PT Addon Stremio"
-    },
-    {
-      "id": "80ae3b0.kidspt_series",
-      "type": "series",
-      "name": "Animação PT-PT (Sites Externos)",
-      "shuffle": false,
-      "onlyOnDiscover": true,
-      "enabled": true,
-      "usePosterService": false,
-      "overrideType": "series",
-      "hideable": true,
-      "searchable": true,
-      "addonName": "Kids Filmes e Series de Animacao PT-PT Addon Stremio"
-    },
-    {
-      "id": "da8e3b0.novelaspt_filmes",
-      "type": "movie",
-      "name": "Filmes Portugueses (Sites Externos)",
-      "shuffle": false,
-      "onlyOnDiscover": true,
-      "enabled": true,
-      "usePosterService": false,
-      "overrideType": "movie",
-      "hideable": true,
-      "searchable": true,
-      "addonName": "Filmes, Series e Novelas Portuguesas Addon Stremio"
-    },
-    {
-      "id": "da8e3b0.novelaspt_series",
-      "type": "series",
-      "name": "Series Portuguesas (Sites Externos)",
-      "shuffle": false,
-      "onlyOnDiscover": true,
-      "enabled": true,
-      "usePosterService": false,
-      "overrideType": "series",
-      "hideable": true,
-      "searchable": true,
-      "addonName": "Filmes, Series e Novelas Portuguesas Addon Stremio"
-    },
-    {
-      "id": "da8e3b0.novelaspt_novelas",
-      "type": "series",
-      "name": "Novelas Portuguesas (Sites Externos)",
-      "shuffle": false,
-      "onlyOnDiscover": true,
-      "enabled": true,
-      "usePosterService": false,
-      "overrideType": "series",
-      "hideable": true,
-      "searchable": true,
-      "addonName": "Filmes, Series e Novelas Portuguesas Addon Stremio"
-    },
-    {
       "id": "275e3b0.kitsu-anime-trending",
       "type": "anime",
       "name": "Kitsu Trending",
@@ -1657,16 +1580,6 @@
       "genreRequired": false,
       "searchable": false,
       "addonName": "TvVoo"
-    },
-    {
-      "id": "769e3b0.minhatv_channels",
-      "type": "tv",
-      "name": "Minha TV",
-      "onlyOnDiscover": true,
-      "usePosterService": true,
-      "hideable": true,
-      "searchable": false,
-      "addonName": "Minha TV"
     },
     {
       "id": "aiostreams.merged.1778772157823",
@@ -3000,6 +2913,12 @@
       "genreRequired": false,
       "searchable": false,
       "addonName": "CotonetKids"
+    },
+    {
+      "id": "db1e3b0.stremverse_iptv",
+      "type": "tv",
+      "name": "StremVerse IPTV",
+      "enabled": false
     }
   ],
   "mergedCatalogs": [
@@ -3011,9 +2930,7 @@
         "id=7dae3b0.vavoo_search_pt&type=tv",
         "id=7dae3b0.vavoo_search_uk&type=tv",
         "id=7dae3b0.vavoo_tv_pt&type=tv",
-        "id=7dae3b0.vavoo_tv_uk&type=tv",
-        "id=769e3b0.minhatv_channels&type=tv",
-        "id=5b0e3b0.meufutebol_channels&type=tv"
+        "id=7dae3b0.vavoo_tv_uk&type=tv"
       ],
       "enabled": true,
       "deduplicationMethods": [
@@ -3027,8 +2944,7 @@
       "type": "anime",
       "catalogIds": [
         "id=545e3b0.seriesCatalog&type=series",
-        "id=a2ce3b0.seriesCatalog&type=anime",
-        "id=77ae3b0.seriesCatalog&type=series"
+        "id=a2ce3b0.seriesCatalog&type=anime"
       ],
       "enabled": true,
       "deduplicationMethods": [
@@ -3137,22 +3053,6 @@
       }
     },
     {
-      "type": "custom",
-      "instanceId": "77a",
-      "enabled": true,
-      "category": "One Pace",
-      "options": {
-        "name": "One Pace",
-        "manifestUrl": "https://fedew04.github.io/OnePaceStremio/manifest.json",
-        "timeout": 5000,
-        "resources": [],
-        "mediaTypes": [],
-        "libraryAddon": false,
-        "formatPassthrough": true,
-        "resultPassthrough": true
-      }
-    },
-    {
       "type": "anime-catalogs",
       "instanceId": "032",
       "enabled": true,
@@ -3198,39 +3098,6 @@
         "resources": [],
         "mediaTypes": [],
         "timeout": 5000
-      }
-    },
-    {
-      "type": "custom",
-      "instanceId": "23f",
-      "enabled": false,
-      "category": "meta_catalogs",
-      "options": {
-        "name": "Anime Filler Checker",
-        "manifestUrl": "https://www.animefillerchecker.com/stremio/%7B%22showCanon%22%3A%22on%22%2C%22showFiller%22%3A%22on%22%2C%22showMixed%22%3A%22on%22%2C%22showAnimeCanon%22%3A%22on%22%2C%22hideNextTitle%22%3A%22on%22%7D/manifest.json",
-        "timeout": 5000,
-        "resources": [],
-        "mediaTypes": [],
-        "pinPosition": "top",
-        "libraryAddon": false,
-        "formatPassthrough": true,
-        "resultPassthrough": true
-      }
-    },
-    {
-      "type": "custom",
-      "instanceId": "162",
-      "enabled": false,
-      "category": "meta_catalogs",
-      "options": {
-        "name": "Cast Search",
-        "manifestUrl": "https://stremio-cast-search.onrender.com/manifest.json",
-        "formatPassthrough": true,
-        "resultPassthrough": true,
-        "resources": [],
-        "mediaTypes": [],
-        "timeout": 5000,
-        "pinPosition": "bottom"
       }
     },
     {
@@ -3297,38 +3164,6 @@
         "mediaTypes": [],
         "timeout": 5000,
         "pinPosition": "top"
-      }
-    },
-    {
-      "type": "custom",
-      "instanceId": "da8",
-      "enabled": false,
-      "category": "Tuga",
-      "options": {
-        "name": "Filmes, Series e Novelas Portuguesas Addon Stremio",
-        "manifestUrl": "https://filme-series-e-novelas-portuguesas.vercel.app/manifest.json",
-        "timeout": 5000,
-        "resources": [],
-        "mediaTypes": [],
-        "libraryAddon": false,
-        "formatPassthrough": true,
-        "resultPassthrough": true
-      }
-    },
-    {
-      "type": "custom",
-      "instanceId": "80a",
-      "enabled": false,
-      "category": "Tuga",
-      "options": {
-        "name": "Kids Filmes e Series de Animacao PT-PT Addon Stremio",
-        "manifestUrl": "https://anima-o-pt-pt-addon-stremio-6dzv.vercel.app/manifest.json",
-        "timeout": 5000,
-        "resources": [],
-        "mediaTypes": [],
-        "libraryAddon": false,
-        "formatPassthrough": true,
-        "resultPassthrough": true
       }
     },
     {
@@ -3609,7 +3444,7 @@
     {
       "type": "custom",
       "instanceId": "b7a",
-      "enabled": true,
+      "enabled": false,
       "category": "IPTV",
       "options": {
         "name": "Sports Streams",
@@ -3639,22 +3474,6 @@
     },
     {
       "type": "custom",
-      "instanceId": "769",
-      "enabled": false,
-      "category": "IPTV",
-      "options": {
-        "name": "Minha TV",
-        "manifestUrl": "https://da5f663b4690-minhatv.baby-beamup.club/manifest.json",
-        "resources": [],
-        "mediaTypes": [],
-        "timeout": 5000,
-        "formatPassthrough": true,
-        "resultPassthrough": true,
-        "pinPosition": "top"
-      }
-    },
-    {
-      "type": "custom",
       "instanceId": "5b0",
       "enabled": false,
       "category": "IPTV",
@@ -3671,7 +3490,7 @@
     {
       "type": "custom",
       "instanceId": "db1",
-      "enabled": false,
+      "enabled": true,
       "category": "IPTV",
       "options": {
         "name": "StremVerse",
@@ -3700,22 +3519,6 @@
     },
     {
       "type": "custom",
-      "instanceId": "0cf",
-      "enabled": false,
-      "category": "IPTV",
-      "options": {
-        "name": "FrostView TV",
-        "manifestUrl": "https://frostview.up.railway.app/manifest.json",
-        "timeout": 5000,
-        "resources": [],
-        "mediaTypes": [],
-        "libraryAddon": false,
-        "resultPassthrough": true,
-        "formatPassthrough": true
-      }
-    },
-    {
-      "type": "custom",
       "instanceId": "9d2",
       "enabled": true,
       "category": "One Pace",
@@ -3738,8 +3541,8 @@
         "name": "OpenSubtitles V3+",
         "timeout": 5000,
         "language": [
-          "en",
-          "pm"
+          "pt-pt",
+          "en"
         ],
         "sources": "all",
         "includeAiTranslated": true,
@@ -3806,7 +3609,7 @@
     {
       "type": "custom",
       "instanceId": "3c6",
-      "enabled": true,
+      "enabled": false,
       "options": {
         "name": "🏆 Nuvio Live Sports",
         "manifestUrl": "https://nuviosports.xyz/eyJ0aW1lem9uZSI6IkV1cm9wZS9MaXNib24iLCJsYW5ndWFnZXMiOiJQb3J0dWd1ZXNlIn0/manifest.json",
