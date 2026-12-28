@@ -127,7 +127,7 @@ Releases are ranked with regex patterns and stream expressions from **[Vidhin05/
 
 [`scripts/sync.py`](./scripts/sync.py) publishes only fields, addon options and links it knows to be safe. It then checks the result against every private value in the original, and publishes nothing if it finds one. [Gitleaks](https://github.com/gitleaks/gitleaks) also checks every sync and push for leaked keys.
 
-The full configurations are in `private-configs`, a private repository that only I can open and that updates itself every day too.
+The full configurations are in `private-configs`, a private repository that only I can open and that updates itself every day too. Changes I push there are sent to my AIOStreams instance.
 
 It reads these repository secrets:
 
