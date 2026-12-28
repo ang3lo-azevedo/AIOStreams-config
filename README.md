@@ -24,8 +24,9 @@ In the AIOStreams app, each person can have their own profile and use the `debri
 
 - **Order, main configuration:** streams already cached on your debrid service come first, then the highest resolution, starting at 4K.
 - **Order, free configuration:** direct links come before torrents, then the streams with the most seeders.
-- **Quality:** every resolution is kept. Cinema recordings and screeners (CAM, TS, TC and SCR) are left out.
-- **Languages:** English is preferred over Portuguese, for audio and subtitles. No language is filtered out. To put Portuguese first, move it to the top of the preferred languages under **Filters**.
+- **Quality:** every resolution is kept, with up to 8 results each. Cinema recordings and screeners (CAM, TS, TC and SCR) are left out.
+- **Audio:** the title's original language is preferred, then Japanese, Korean and English. Portuguese audio comes mostly from the addons under [Portuguese content](#portuguese-content). No language is filtered out.
+- **Subtitles:** Portuguese is preferred, then English.
 
 ## How to use
 
