@@ -1,8 +1,10 @@
 # AIOStreams Configuration
 
-<img width="2880" height="1800" alt="Streams in Stremio with this configuration" src="https://github.com/user-attachments/assets/37a69ed0-167c-46ac-93ff-e614298a2fc4" />
+<img width="2880" height="1800" alt="Streams in Stremio with this configuration" src="./images/streams.png" />
 
-My **[AIOStreams](https://github.com/Viren070/AIOStreams)** configuration for **[Stremio](https://www.stremio.com/)**, made for Portuguese and English content in high quality. A GitHub Action copies it from my AIOStreams instance every day, without my keys and personal addons.
+My **[AIOStreams](https://github.com/Viren070/AIOStreams)** configuration for the **[AIOStreams app](https://aiostreams.org/download)** and **[Stremio](https://www.stremio.com/)**, made for Portuguese and English content in high quality. A GitHub Action copies it from my AIOStreams instance every day, without my keys and personal addons.
+
+I recommend using it with the AIOStreams app, available for computers, phones, tablets and TVs.
 
 ## Configurations
 
@@ -13,16 +15,33 @@ My **[AIOStreams](https://github.com/Viren070/AIOStreams)** configuration for **
 
 The main configuration has a **`debrid` variant** with more torrent and Usenet sources. Pick it on the **Save/Install** page, or leave it out for a lighter setup.
 
+In the AIOStreams app, each person can have their own profile and use the `debrid` variant.
+
+> [!WARNING]
+> With the free configuration, torrents play directly from other people, who can see your IP address. Your internet provider can see the traffic too. Use a VPN.
+
+### What to expect
+
+- **Order, main configuration:** streams already cached on your debrid service come first, then the highest resolution, starting at 4K.
+- **Order, free configuration:** direct links come before torrents, then the streams with the most seeders.
+- **Quality:** every resolution is kept. Cinema recordings and screeners (CAM, TS, TC and SCR) are left out.
+- **Languages:** English is preferred over Portuguese, for audio and subtitles. No language is filtered out. To put Portuguese first, move it to the top of the preferred languages under **Filters**.
+
 ## How to use
 
-1. **Import** a file into AIOStreams, on the **Save/Install** page.
-<img width="2880" height="1800" alt="Importing a configuration into AIOStreams" src="https://github.com/user-attachments/assets/2aa6dbd8-3ebf-4d1e-bc6e-2edc7593fac6" />
+1. **Get an AIOStreams instance**: pick a [public one](https://aiostreams.org/getting-started/public-instances) or [host your own](https://aiostreams.org/getting-started/deployment). Some public instances turn off torrents, direct links or the app.
+2. **Import** a file into AIOStreams, on the **Save/Install** page.
+<img width="2880" height="1800" alt="Importing a configuration into AIOStreams" src="./images/import.png" />
 
-2. **Add your debrid key** under **Services**, for the main configuration.
-3. **Set up the addons marked 🔑** below, if you want them. They need a link or key of your own, so they come turned off.
-4. **Save and install** the addon in Stremio.
+3. **Add your debrid key** under **Services**, for the main configuration. Only TorBox is turned on: if you use another service, turn it on and TorBox off.
+4. **Set up the addons marked 🔑** below, if you want them. They need a link or key of your own, so they come turned off.
+5. **Save**, then sign in to your instance in the [AIOStreams app](https://aiostreams.org/download) (recommended), or install the addon in Stremio.
 
 Your instance needs AIOStreams 2.39 or newer. It may also limit how many addons you can use: turn some off, or raise `MAX_ADDONS` if you host it yourself.
+
+### Updating
+
+An imported configuration doesn't update itself. To get the latest version, download the file and import it again. This replaces your services and addons, so you have to add your keys and your own changes again. Export a backup first.
 
 ## Addons
 
@@ -30,29 +49,37 @@ Your instance needs AIOStreams 2.39 or newer. It may also limit how many addons 
 
 <!-- addons:start -->
 
+### Catalogs and metadata
+
 | Addon | Main | Free |
 |---|:-:|:-:|
 | Cinemeta | ✅ | ✅ |
-| One Pace | ✅ | ✅ |
-| One Pace RD Premium | 🔑 | 🔑 |
 | Anime Catalogs | ✅ | ✅ |
 | Anime Kitsu | ✅ | ✅ |
 | Stremio Stinger Pro | 🔑 | 🔑 |
+
+### Portuguese content
+
+| Addon | Main | Free |
+|---|:-:|:-:|
 | Cotonet | ✅ | ✅ |
 | TugaKids | 🔑 | 🔑 |
 | Tugaflix | ✅ | ✅ |
-| StremThru Torz | ✅ | ✅ |
-| WebStreamr | ✅ | ✅ |
-| HdHub | ✅ | ✅ |
-| Sports Streams | ✅ | ✅ |
-| TvVoo | ✅ | ✅ |
-| One Pace PT-BR Subs | ✅ | ✅ |
-| OpenSubtitles V3+ | ✅ | ✅ |
-| SubSource | 🔑 | 🔑 |
-| 🏆 Nuvio Live Sports | ✅ | ✅ |
-| TV Portuguesa | ✅ | ✅ |
 | CotonetKids | ✅ | ✅ |
-| 🍿 Subtitles: Extended | ✅ | ✅ |
+
+### One Pace
+
+| Addon | Main | Free |
+|---|:-:|:-:|
+| One Pace | ✅ | ✅ |
+| One Pace RD Premium | 🔑 | 🔑 |
+| One Pace PT-BR Subs | ✅ | ✅ |
+
+### Torrents and Usenet
+
+| Addon | Main | Free |
+|---|:-:|:-:|
+| StremThru Torz | ✅ | ✅ |
 | SeaDex | 🔀 |  |
 | AnimeTosho | 🔀 |  |
 | Meteor | 🔀 |  |
@@ -60,6 +87,30 @@ Your instance needs AIOStreams 2.39 or newer. It may also limit how many addons 
 | nekoBT | 🔀 |  |
 | Torrentio |  | ✅ |
 | Comet |  | ✅ |
+
+### Direct links
+
+| Addon | Main | Free |
+|---|:-:|:-:|
+| WebStreamr | ✅ | ✅ |
+| HdHub | ✅ | ✅ |
+
+### Live TV and sports
+
+| Addon | Main | Free |
+|---|:-:|:-:|
+| Sports Streams | ✅ | ✅ |
+| TvVoo | ✅ | ✅ |
+| 🏆 Nuvio Live Sports | ✅ | ✅ |
+| TV Portuguesa | ✅ | ✅ |
+
+### Subtitles
+
+| Addon | Main | Free |
+|---|:-:|:-:|
+| OpenSubtitles V3+ | ✅ | ✅ |
+| SubSource | 🔑 | 🔑 |
+| 🍿 Subtitles: Extended | ✅ | ✅ |
 
 <!-- addons:end -->
 
@@ -73,18 +124,11 @@ The configuration started from the work of **[Tamtaro](https://discord.com/chann
 
 Releases are ranked with regex patterns and stream expressions from **[Vidhin05/Releases-Regex](https://github.com/Vidhin05/Releases-Regex)**, with 3D and IMAX versions scored higher. If you don't have a 3D display, exclude the `3D` visual tag under **Filters**.
 
-## Playing in mpv on Linux
-
-- **[Open Stremio Links on MPV](https://github.com/ang3lo-azevedo/open-stremio-links-on-mpv)**: a userscript for [Stremio Web](https://web.stremio.com) that opens streams in mpv
-- **[My mpv configuration](https://github.com/ang3lo-azevedo/mpv)**
-
-## Older configurations
-
-[`archive/`](./archive) has the 2025 versions for Real-Debrid, including the English, Brazilian Portuguese and French ones, and the script that generated them. They are no longer updated, and some of their addons are gone.
-
 ## How the sync works
 
-[`scripts/sync.py`](./scripts/sync.py) publishes only fields, addon options and links it knows to be safe. It then checks the result against every private value in the original, and publishes nothing if it finds one.
+[`scripts/sync.py`](./scripts/sync.py) publishes only fields, addon options and links it knows to be safe. It then checks the result against every private value in the original, and publishes nothing if it finds one. [Gitleaks](https://github.com/gitleaks/gitleaks) also checks every sync and push for leaked keys.
+
+The full configurations are in `private-configs`, a private repository that only I can open and that updates itself every day too.
 
 It reads these repository secrets:
 

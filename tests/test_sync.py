@@ -98,5 +98,21 @@ class Check(unittest.TestCase):
             self.assertNotIn(text, str(caught.exception))
 
 
+class AddonTable(unittest.TestCase):
+    def test_groups_by_type(self):
+        presets = [
+            {**addon("1", "Finder"), "category": "Torrents"},
+            {**addon("2", "Captions"), "category": "Subs"},
+            {**addon("3", "Mystery"), "category": "Something new"},
+            {**addon("4", "Hidden", enabled=False), "category": "HTTP"},
+        ]
+        table = sync.addon_table([({"presets": presets}, []), ({"presets": presets[:1]}, [])])
+        headings = [line[4:] for line in table.splitlines() if line.startswith("### ")]
+        self.assertEqual(headings, ["Torrents and Usenet", "Subtitles", "Other"])
+        self.assertIn("| Finder | ✅ | ✅ |", table)
+        self.assertIn("| Captions | ✅ |  |", table)
+        self.assertNotIn("Hidden", table)
+
+
 if __name__ == "__main__":
     unittest.main()

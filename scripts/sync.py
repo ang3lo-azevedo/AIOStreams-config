@@ -35,6 +35,30 @@ PRIVATE_ADDONS = {"Floppy", "Waypoint", "AIOMetadata", "Stremboxd", "MAL-Stremio
 # No longer used
 REMOVED_ADDONS = {"Youtubio"}
 
+# The README's addon types, in order -> the AIOStreams categories they cover
+ADDON_TYPES = {
+    "Catalogs and metadata": {"Cinemeta", "meta_catalogs"},
+    "Portuguese content": {"Tuga"},
+    "One Pace": {"One Pace"},
+    "Torrents and Usenet": {"Torrents", "Debrid"},
+    "Direct links": {"HTTP"},
+    "Live TV and sports": {"IPTV"},
+    "Subtitles": {"Subs"},
+}
+OTHER_TYPE = "Other"
+
+# Types of addons that have no category in AIOStreams
+UNCATEGORISED = {
+    "Anime Catalogs": "Catalogs and metadata",
+    "Anime Kitsu": "Catalogs and metadata",
+    "CotonetKids": "Portuguese content",
+    "Torrentio": "Torrents and Usenet",
+    "Comet": "Torrents and Usenet",
+    "TV Portuguesa": "Live TV and sports",
+    "🏆 Nuvio Live Sports": "Live TV and sports",
+    "🍿 Subtitles: Extended": "Subtitles",
+}
+
 # Rating Poster Database's shared free key, meant to be public
 PUBLIC_VALUES = {"t0-free-rpdb"}
 
@@ -353,9 +377,17 @@ def fetch(base, uuid, password):
     return config
 
 
+def addon_type(preset, name):
+    for title, categories in ADDON_TYPES.items():
+        if preset.get("category") in categories:
+            return title
+    return UNCATEGORISED.get(name, OTHER_TYPE)
+
+
 def addon_table(files):
-    """The README's addon list, one row per addon and one column per config."""
+    """The README's addon list: a table per type, a row per addon, a column per config."""
     rows = {}
+    types = {}
     for column, (config, incomplete) in enumerate(files):
         debrid = set()
         for variant in config.get("variants") or []:
@@ -370,10 +402,16 @@ def addon_table(files):
             elif preset["instanceId"] in debrid:
                 state = "🔀"
             if state:
+                types.setdefault(name.replace("|", "\\|"), addon_type(preset, name))
                 rows.setdefault(name.replace("|", "\\|"), [""] * len(files))[column] = state
-    lines = ["| Addon | Main | Free |", "|---|:-:|:-:|"]
-    lines += [f"| {name} | {' | '.join(states)} |" for name, states in rows.items()]
-    return "\n".join(lines)
+    sections = []
+    for title in [*ADDON_TYPES, OTHER_TYPE]:
+        names = [name for name in rows if types[name] == title]
+        if names:
+            lines = [f"### {title}", "", "| Addon | Main | Free |", "|---|:-:|:-:|"]
+            lines += [f"| {name} | {' | '.join(rows[name])} |" for name in names]
+            sections.append("\n".join(lines))
+    return "\n\n".join(sections)
 
 
 def readme_with(table):

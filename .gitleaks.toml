@@ -1,0 +1,28 @@
+title = "AIOStreams-config"
+
+[extend]
+useDefault = true
+
+# Fields that only a full AIOStreams export has. The published files never do.
+[[rules]]
+id = "aiostreams-credentials"
+description = "Service credentials from a full AIOStreams export"
+path = '''\.json$'''
+regex = '''"credentials"\s*:\s*(?:\{\s*"[^"]+"|"[^"]+")'''
+
+[[rules]]
+id = "aiostreams-private-field"
+description = "Key, password or lock code from a full AIOStreams export"
+path = '''\.json$'''
+regex = '''"(?:apiKey|password|encryptedPassword|accessToken|tmdbApiKey|tmdbAccessToken|tvdbApiKey|lock)"\s*:\s*"[^"]+"'''
+
+[[rules]]
+id = "aiostreams-profiles"
+description = "People's profiles from a full AIOStreams export"
+path = '''\.json$'''
+regex = '''"profiles"\s*:\s*\[\s*\{'''
+
+[[allowlists]]
+description = "Made-up key in the tests"
+regexTarget = "match"
+regexes = ['''9f1c2d3e-aaaa-4bbb-8ccc-1234567890ab''']

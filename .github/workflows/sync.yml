@@ -30,9 +30,14 @@ jobs:
           AIOSTREAMS_FREE_PASSWORD: ${{ secrets.AIOSTREAMS_FREE_PASSWORD }}
         run: python3 scripts/sync.py
 
+      - name: Install gitleaks
+        run: scripts/install-gitleaks.sh
+
+      # Commits made here don't start the leak check workflow, so check before committing
       - name: Commit changes
         run: |
           git add aiostreams-config.json aiostreams-config-free.json README.md
+          gitleaks git . --staged --redact --verbose --no-banner
           if git diff --cached --quiet; then
             echo "Nothing changed"
             exit 0

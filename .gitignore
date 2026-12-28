@@ -1,1 +1,4 @@
 __pycache__/
+
+# Full AIOStreams exports have private keys: they belong in private-configs
+/aiostreams-config-20*.json
