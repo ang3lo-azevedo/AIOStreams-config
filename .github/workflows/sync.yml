@@ -1,0 +1,43 @@
+name: Sync configs
+
+on:
+  schedule:
+    - cron: "23 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Test the secret filter
+        run: python3 -m unittest discover -s tests
+
+      - name: Fetch and clean the configs
+        env:
+          AIOSTREAMS_URL: ${{ secrets.AIOSTREAMS_URL }}
+          AIOSTREAMS_UUID: ${{ secrets.AIOSTREAMS_UUID }}
+          AIOSTREAMS_PASSWORD: ${{ secrets.AIOSTREAMS_PASSWORD }}
+          AIOSTREAMS_FREE_UUID: ${{ secrets.AIOSTREAMS_FREE_UUID }}
+          AIOSTREAMS_FREE_PASSWORD: ${{ secrets.AIOSTREAMS_FREE_PASSWORD }}
+        run: python3 scripts/sync.py
+
+      - name: Commit changes
+        run: |
+          git add aiostreams-config.json aiostreams-config-free.json README.md
+          if git diff --cached --quiet; then
+            echo "Nothing changed"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update configs from AIOStreams"
+          git push

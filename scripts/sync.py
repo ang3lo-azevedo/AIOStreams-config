@@ -1,0 +1,433 @@
+#!/usr/bin/env python3
+"""Publish the live AIOStreams configs without anything private in them.
+
+Only what is listed here is published: unknown fields, options and link parts are
+left out. A final check compares the result with every private value that came in
+and refuses to write anything if one got through. Logs are public, so they name
+where something was found and never what it was.
+"""
+
+import base64
+import binascii
+import copy
+import ipaddress
+import json
+import os
+import re
+import sys
+import urllib.error
+import urllib.request
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+
+ROOT = Path(__file__).resolve().parent.parent
+
+# output file -> (uuid variable, password variable)
+CONFIGS = {
+    "aiostreams-config.json": ("AIOSTREAMS_UUID", "AIOSTREAMS_PASSWORD"),
+    "aiostreams-config-free.json": ("AIOSTREAMS_FREE_UUID", "AIOSTREAMS_FREE_PASSWORD"),
+}
+
+# Never published, along with any addon only they turn on
+PRIVATE_VARIANTS = {"private", "primary"}
+PRIVATE_ADDONS = {"Floppy", "Waypoint", "AIOMetadata", "Stremboxd", "MAL-Stremio Addon"}
+
+# No longer used
+REMOVED_ADDONS = {"Youtubio"}
+
+# Rating Poster Database's shared free key, meant to be public
+PUBLIC_VALUES = {"t0-free-rpdb"}
+
+# Links here name a public repository or file, not an account
+PUBLIC_HOSTS = {"github.com", "raw.githubusercontent.com"}
+
+_KINDS = (
+    "Resolutions Qualities Languages Subtitles VisualTags AudioTags AudioChannels StreamTypes "
+    "Encodes RegexPatterns StreamExpressions Keywords ReleaseGroups"
+).split()
+SAFE_FIELDS = {
+    f"{verb}{kind}" for verb in ("excluded", "included", "required", "preferred") for kind in _KINDS
+} | set(
+    """
+    addonName addonDescription addonLogo addonBackground addonCategoryColors showChanges
+    rankedRegexPatterns rankedStreamExpressions regexOverrides selOverrides
+    syncedRankedRegexUrls syncedRankedStreamExpressionUrls syncedPreferredRegexUrls
+    excludeSeederRange includeSeederRange requiredSeederRange seederRangeTypes
+    excludeAgeRange includeAgeRange requiredAgeRange ageRangeTypes
+    enableSeadex excludeSeasonPacks digitalReleaseFilter
+    excludeCached excludeCachedFromAddons excludeCachedFromServices
+    excludeCachedFromStreamTypes excludeCachedMode
+    excludeUncached excludeUncachedFromAddons excludeUncachedFromServices
+    excludeUncachedFromStreamTypes excludeUncachedMode
+    dynamicAddonFetching groups sortCriteria formatter resultLimits size bitrate
+    hideErrors hideErrorsForResources statistics yearMatching titleMatching
+    seasonEpisodeMatching episodeTitleMatching deduplicator autoPlay areYouStillThere
+    precacheNextEpisode precacheSelector precacheSingleStream preloadStreams
+    catalogModifications mergedCatalogs newCatalogsDisabled upstreamCatalogOrder
+    externalDownloads cacheAndPlay autoRemoveDownloads checkOwned failover serviceWrap
+    usePosterRedirectApi usePosterServiceForMeta
+    """.split()
+)
+
+SAFE_OPTIONS = set(
+    """
+    name timeout resources mediaTypes libraryAddon formatPassthrough resultPassthrough
+    pinPosition useMultipleInstances providers httpProviders services language languages
+    sources subtitleTypes hearingImpairment searchMode paginate seasonEpisodeStrategy
+    includeP2P removeTrash yourMedia usenet enabled showStreams customSearchEngines
+    manifestUrl url api
+    """.split()
+)
+
+# Link parts that hold settings, checked by hand. Anything else that is not a plain
+# word makes the link private.
+SAFE_LINK_PARTS = {
+    "manifest.json",
+    "OnePaceStremio",
+    "cfg-uk-pt",
+}
+SAFE_LINK_SETTINGS = {
+    "showCanon", "showFiller", "showMixed", "showAnimeCanon", "hideNextTitle",
+    "includeSports", "timezone", "languages", "langs", "source", "aiTranslated",
+    "autoAdjustment",
+}  # fmt: skip
+SAFE_LINK_QUERY = {"langs", "skip", "intro", "similar"}
+
+PRIVATE_KEY = re.compile(
+    r"api_?key|token|passw|secret|credential|uuid|cookie|\bauth|email|username|access_?key|encrypted",
+    re.I,
+)
+SUSPICIOUS = {
+    "a UUID": re.compile(r"[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}", re.I),
+    "a signed token": re.compile(r"eyJ[\w-]{10,}\.[\w-]{10,}"),
+    "a long hex value": re.compile(r"(?<![0-9a-f])[0-9a-f]{32,}(?![0-9a-f])", re.I),
+    "an email address": re.compile(r"[\w.+-]+@[\w-]+\.[a-z]{2,}", re.I),
+    "a private address": re.compile(
+        r"(?<![\d.])(?:10\.\d+|127\.\d+|192\.168|172\.(?:1[6-9]|2\d|3[01]))\.\d+\.\d+|localhost"
+    ),
+}
+
+
+class Leak(Exception):
+    pass
+
+
+def decode_settings(part):
+    """The JSON object a link part holds, written plainly or in base64."""
+    text = unquote(part)
+    candidates = [text]
+    for altchars in (b"+/", b"-_"):
+        try:
+            raw = base64.b64decode(text + "=" * (-len(text) % 4), altchars, validate=True)
+            candidates.append(raw.decode())
+        except (binascii.Error, ValueError):
+            pass
+    for candidate in candidates:
+        try:
+            value = json.loads(candidate)
+        except ValueError:
+            continue
+        if isinstance(value, dict):
+            return value
+    return None
+
+
+def is_safe_part(part):
+    text = unquote(part)
+    if text in SAFE_LINK_PARTS or re.fullmatch(r"[a-z]{1,20}(?:-[a-z]{1,20}){0,3}|v\d", text):
+        return True
+    settings = decode_settings(part)
+    if settings is not None:
+        return set(settings) <= SAFE_LINK_SETTINGS
+    pairs = [pair.partition("=") for pair in text.split("&")]
+    if all(sep and key in SAFE_LINK_QUERY for key, sep, _ in pairs):
+        return all(re.fullmatch(r"[a-z,]*", value) for _, _, value in pairs)
+    # a list of plain words, such as the catalogues to show
+    return "," in text and bool(re.fullmatch(r"[a-z]{1,20}(?:[,:-][a-z]{1,20})+", text))
+
+
+def split_link(link):
+    return urlsplit(re.sub(r"^stremio://", "https://", link.strip()))
+
+
+def is_local(host):
+    try:
+        return not ipaddress.ip_address(host).is_global
+    except ValueError:
+        return "." not in host or host.endswith((".local", ".lan", ".home", ".internal", ".arpa"))
+
+
+def is_safe_link(link):
+    url = split_link(link)
+    return (
+        url.scheme in ("http", "https")
+        and not (url.username or url.password or url.query or url.fragment)
+        and all(is_safe_part(part) for part in url.path.split("/") if part)
+    )
+
+
+def clean_options(options):
+    """Returns the public options, and whether the addon still needs a link or key."""
+    public, incomplete = {}, False
+    for key, value in options.items():
+        if isinstance(value, bool) or re.fullmatch(r"[a-z]+_catalogs", key):
+            public[key] = value
+        elif key not in SAFE_OPTIONS:
+            incomplete |= bool(PRIVATE_KEY.search(key)) and value not in (None, "")
+        elif isinstance(value, dict):
+            public[key], inner = clean_options(value)
+            incomplete |= inner
+        elif key in ("manifestUrl", "url") and isinstance(value, str) and value:
+            url = split_link(value)
+            if is_safe_link(value):
+                public[key] = value.strip()
+            else:
+                public[key] = f"https://{url.hostname}/manifest.json"
+                incomplete = True
+        else:
+            public[key] = value
+    return public, incomplete
+
+
+def links_in(value):
+    if isinstance(value, dict):
+        for key, item in value.items():
+            if key in ("manifestUrl", "url") and isinstance(item, str) and item:
+                yield item
+            else:
+                yield from links_in(item)
+
+
+def script_targets(script):
+    return set(re.findall(r'enable\s+presets\[instanceId\s*=\s*"?([\w-]+)"?\]', script))
+
+
+def is_private_addon(preset, private_only, own_hosts):
+    options = preset.get("options") or {}
+    if preset.get("instanceId") in private_only or options.get("name") in PRIVATE_ADDONS | REMOVED_ADDONS:
+        return True
+    hosts = {split_link(link).hostname or "" for link in links_in(options)}
+    return any(is_local(host) or host in own_hosts for host in hosts)
+
+
+def clean_variant(variant, removed):
+    """Keeps only lines that turn a published addon on or off, or rename the addon."""
+    lines = []
+    for line in variant["script"].splitlines():
+        code = line.split("#")[0].strip()
+        target = re.fullmatch(r'(?:enable|disable)\s+presets\[instanceId\s*=\s*"?([\w-]+)"?\]', code)
+        if (target and target[1] not in removed) or re.fullmatch(r'set addonName = "[^"]*"', code):
+            lines.append(line.rstrip())
+    return {
+        **{key: variant[key] for key in ("id", "name", "enabled") if key in variant},
+        "script": "\n".join(lines),
+    }
+
+
+def sanitise(config, own_hosts=frozenset()):
+    """Returns the public config and the names of addons people must set up themselves."""
+    config = copy.deepcopy(config)
+    variants = [v for v in config.get("variants") or [] if v.get("enabled") is not False]
+    public_variants = [v for v in variants if v["id"] not in PRIVATE_VARIANTS and not v.get("when")]
+    presets = config.get("presets") or []
+
+    shown = {p["instanceId"] for p in presets if p.get("enabled")}
+    for variant in public_variants:
+        shown |= script_targets(variant["script"])
+    private_only = set()
+    for variant in variants:
+        if variant not in public_variants:
+            private_only |= script_targets(variant["script"]) - shown
+
+    removed, incomplete, public_presets = set(), [], []
+    for preset in presets:
+        if is_private_addon(preset, private_only, own_hosts):
+            removed.add(preset["instanceId"])
+            continue
+        options, needs_setup = clean_options(preset.get("options") or {})
+        public = {key: preset[key] for key in ("type", "instanceId", "enabled", "category") if key in preset}
+        public["options"] = options
+        if needs_setup:
+            public["enabled"] = False
+            if preset["instanceId"] in shown:
+                incomplete.append(options.get("name", preset["type"]))
+        public_presets.append(public)
+
+    result = {key: value for key, value in config.items() if key in SAFE_FIELDS}
+    result["presets"] = public_presets
+    result["services"] = [
+        {"id": s["id"], "enabled": bool(s.get("enabled")), "credentials": {}} for s in config.get("services") or []
+    ]
+    result["posterService"] = "rpdb"
+    result["rpdbApiKey"] = "t0-free-rpdb"
+
+    def from_removed(catalog_id):
+        return any(catalog_id.startswith(instance) for instance in removed)
+
+    result["catalogModifications"] = [
+        c for c in config.get("catalogModifications") or [] if not from_removed(c["id"])
+    ]
+    merged = []
+    for catalog in config.get("mergedCatalogs") or []:
+        catalog["catalogIds"] = [
+            i for i in catalog["catalogIds"] if not from_removed(i.removeprefix("id="))
+        ]
+        if catalog["catalogIds"]:
+            merged.append(catalog)
+    result["mergedCatalogs"] = merged
+
+    needs_setup = {p["instanceId"] for p in public_presets if p["options"].get("name") in incomplete}
+    public_variants = [clean_variant(v, removed | needs_setup) for v in public_variants]
+    if public_variants:
+        result["variants"] = public_variants
+    return result, incomplete
+
+
+def private_values(value, key="", found=None):
+    """Every private value in a config, including ones packed inside links."""
+    found = set() if found is None else found
+    if isinstance(value, dict):
+        for name, item in value.items():
+            inherits = PRIVATE_KEY.search(key) and key != "key"
+            private_values(item, key if inherits else str(name), found)
+    elif isinstance(value, list):
+        for item in value:
+            private_values(item, key, found)
+    elif isinstance(value, str):
+        value = value.strip()
+        if PRIVATE_KEY.search(key) and not value.startswith("http"):
+            found.add(value)
+        for link in re.findall(r"(?:https?|stremio)://[^\s\"']+", value):
+            url = split_link(link)
+            if url.hostname in PUBLIC_HOSTS and not url.query:
+                continue
+            for part in [*url.path.split("/"), *re.split(r"[&=]", url.query)]:
+                if not part or is_safe_part(part):
+                    continue
+                found |= {part, unquote(part)}
+                settings = decode_settings(part) or {}
+                for name, item in settings.items():
+                    if name not in SAFE_LINK_SETTINGS and isinstance(item, str):
+                        found.add(item)
+    return {item for item in found if len(item) >= 6} - PUBLIC_VALUES
+
+
+def strings_in(value, path="config"):
+    if isinstance(value, dict):
+        for key, item in value.items():
+            yield from strings_in(item, f"{path}.{key}")
+    elif isinstance(value, list):
+        for index, item in enumerate(value):
+            yield from strings_in(item, f"{path}[{index}]")
+    elif isinstance(value, str):
+        yield path, value
+
+
+def check(public, private):
+    """Raises Leak when anything private is left in a public config."""
+    for path, text in strings_in(public):
+        readable = [text, unquote(text)]
+        for link in re.findall(r"https?://[^\s\"']+", text):
+            for part in split_link(link).path.split("/"):
+                settings = decode_settings(part) if part else None
+                if settings:
+                    readable.append(json.dumps(settings))
+        for version in readable:
+            if any(value in version for value in private):
+                raise Leak(f"{path} contains a private value")
+            for what, pattern in SUSPICIOUS.items():
+                if pattern.search(version):
+                    raise Leak(f"{path} looks like it contains {what}")
+
+
+def fetch(base, uuid, password):
+    token = base64.b64encode(f"{uuid}:{password}".encode()).decode()
+    request = urllib.request.Request(
+        f"{base.rstrip('/')}/api/v1/user",
+        headers={"Authorization": f"Basic {token}", "User-Agent": "aiostreams-config-sync"},
+    )
+    with urllib.request.urlopen(request, timeout=60) as response:
+        config = json.load(response)["data"]["userData"]
+    if not config or not config.get("presets"):
+        raise ValueError("the server returned an empty config")
+    return config
+
+
+def addon_table(files):
+    """The README's addon list, one row per addon and one column per config."""
+    rows = {}
+    for column, (config, incomplete) in enumerate(files):
+        debrid = set()
+        for variant in config.get("variants") or []:
+            debrid |= script_targets(variant["script"])
+        for preset in config["presets"]:
+            name = preset["options"].get("name") or preset["type"]
+            state = ""
+            if preset.get("enabled"):
+                state = "✅"
+            elif name in incomplete:
+                state = "🔑"
+            elif preset["instanceId"] in debrid:
+                state = "🔀"
+            if state:
+                rows.setdefault(name.replace("|", "\\|"), [""] * len(files))[column] = state
+    lines = ["| Addon | Main | Free |", "|---|:-:|:-:|"]
+    lines += [f"| {name} | {' | '.join(states)} |" for name, states in rows.items()]
+    return "\n".join(lines)
+
+
+def readme_with(table):
+    text = (ROOT / "README.md").read_text()
+    updated, count = re.subn(
+        r"(<!-- addons:start -->\n).*?(<!-- addons:end -->)",
+        lambda m: f"{m[1]}\n{table}\n\n{m[2]}",
+        text,
+        flags=re.S,
+    )
+    if count != 1:
+        raise ValueError("README.md is missing its addon markers")
+    return updated
+
+
+def main():
+    base = os.environ.get("AIOSTREAMS_URL", "")
+    names = ["AIOSTREAMS_URL", *(name for pair in CONFIGS.values() for name in pair)]
+    missing = [name for name in names if not os.environ.get(name)]
+    if missing:
+        sys.exit(f"Missing secrets: {', '.join(missing)}")
+    if not base.startswith(("https://", "http://127.0.0.1:")):
+        sys.exit("AIOSTREAMS_URL must start with https://")
+
+    raw = {}
+    for file, (uuid, password) in CONFIGS.items():
+        try:
+            raw[file] = fetch(base, os.environ[uuid], os.environ[password])
+        except urllib.error.HTTPError as error:
+            sys.exit(f"{file}: the server answered {error.code}")
+        except (urllib.error.URLError, TimeoutError, ValueError, KeyError) as error:
+            sys.exit(f"{file}: could not read the config ({type(error).__name__})")
+
+    # One config's secrets must not show up in another's file either
+    private = {os.environ[name] for pair in CONFIGS.values() for name in pair}
+    for config in raw.values():
+        private |= private_values(config)
+    host = urlsplit(base).hostname
+    own_hosts = {host}
+
+    results = {}
+    for file, config in raw.items():
+        results[file] = sanitise(config, own_hosts)
+        try:
+            check(results[file][0], private | {host})
+        except Leak as leak:
+            sys.exit(f"Nothing was published. {file}: {leak}")
+
+    readme = readme_with(addon_table(list(results.values())))
+    for file, (config, incomplete) in results.items():
+        (ROOT / file).write_text(json.dumps(config, ensure_ascii=False, indent=2) + "\n")
+        print(f"{file}: {len(config['presets'])} addons, {len(incomplete)} need a personal link or key")
+    (ROOT / "README.md").write_text(readme)
+
+
+if __name__ == "__main__":
+    main()

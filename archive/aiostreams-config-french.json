@@ -30,28 +30,6 @@
       }
     },
     {
-      "type": "custom",
-      "instanceId": "ecd",
-      "enabled": true,
-      "options": {
-        "name": "Tugaflix",
-        "manifestUrl": "stremio://tugaflix.vercel.app/manifest.json",
-        "formatPassthrough": true,
-        "resultPassthrough": true,
-        "forceToTop": true
-      }
-    },
-    {
-      "type": "custom",
-      "instanceId": "332",
-      "enabled": true,
-      "options": {
-        "name": "TugaKids",
-        "manifestUrl": "stremio://e1d6cc1ff4a7-tugakids-stremio.baby-beamup.club/REMOVED/manifest.json",
-        "resultPassthrough": true
-      }
-    },
-    {
       "type": "torrentio",
       "instanceId": "3d1",
       "enabled": true,
@@ -130,38 +108,11 @@
     },
     {
       "type": "custom",
-      "instanceId": "949",
-      "enabled": true,
-      "options": {
-        "name": "Brazuca Torrents",
-        "manifestUrl": "stremio://94c8cb9f702d-brazuca-torrents.baby-beamup.club/manifest.json"
-      }
-    },
-    {
-      "type": "custom",
-      "instanceId": "4e5",
-      "enabled": true,
-      "options": {
-        "name": "Reflux",
-        "manifestUrl": "stremio://rx.postclub.me/manifest.json"
-      }
-    },
-    {
-      "type": "custom",
       "instanceId": "acc",
       "enabled": true,
       "options": {
         "name": "Youtubio",
-        "manifestUrl": "stremio://youtubio.elfhosted.com/REMOVED/manifest.json"
-      }
-    },
-    {
-      "type": "custom",
-      "instanceId": "769",
-      "enabled": true,
-      "options": {
-        "name": "Minha TV",
-        "manifestUrl": "stremio://da5f663b4690-minhatv.baby-beamup.club/manifest.json"
+        "manifestUrl": "stremio://youtubio.elfhosted.com/manifest.json"
       }
     },
     {
@@ -170,7 +121,7 @@
       "enabled": true,
       "options": {
         "name": "TvVoo",
-        "manifestUrl": "stremio://tvvoo.hayd.uk/cfg-uk-pt/manifest.json"
+        "manifestUrl": "stremio://tvvoo.hayd.uk/cfg-uk-fr/manifest.json"
       }
     },
     {
@@ -199,8 +150,8 @@
         "name": "OpenSubtitles V3+",
         "timeout": 15000,
         "language": [
-          "en",
-          "pm"
+          "fr",
+          "en"
         ],
         "sources": "all",
         "includeAiTranslated": true,
@@ -216,8 +167,9 @@
         "timeout": 15000,
         "language": [
           "English",
-          "Portuguese",
-          "Brazillian Portuguese"
+          "French",
+          "French (Canada)",
+          "French (France)"
         ],
         "hearingImpairment": "hiInclude"
       }
@@ -230,9 +182,8 @@
         "name": "SubHero",
         "timeout": 15000,
         "languages": [
-          "en",
-          "pt",
-          "pb"
+          "fr",
+          "en"
         ]
       }
     },
@@ -244,8 +195,8 @@
         "name": "AIOSubtitle",
         "timeout": 15000,
         "languages": [
-          "english",
-          "portuguese"
+          "french",
+          "english"
         ]
       }
     }
@@ -583,6 +534,13 @@
       "pattern": "/\\b(?<=\\b[12]\\d{3}\\b).*\\b(Extras|Bonus|Extended[ ._-]Clip|Sing[-_. ]Along)\\b|\\bAV1\\b|\\b(\\$tore-Chill|0neshot|A-Destiny|AceAres|AhmadDev|AnimeDynastyEN|AnimeKuro|AnimeRG|Animesubs|AnimeTR|Anitsu|AniVoid|ArataEnc|AREY|ASW|BJX|BlackLuster|bonkai77|CameEsp|Cat66|CBBCerberus|CuaP|DARKFLiX|DBArabic|Deadmau[ .-]?[ .-]?RAWS|DKB|DP|DsunS|ExREN|(Baked|Dead|Space)Fish|FunArts|GERMini|Hakata[ .-]?Ramen|Hall_of_C|HAV1T|HENiL|HollowRoxas|ICEBLUE|iPUNISHER|JacobSwaggedUp|Johnny-englishsubs|Kanjouteki|KEKMASTERS|Kirion|KQRM|KRP|LoliHouse|M@nI|mal[ .-]lu[ .-]zen|Man\\.KMaximus|mdcx|Metaljerk|MGD|Mites|Modders[ .-]?Bay|Mr\\.Deadpool|NemDiggers|neoHEVC|Nokou|N[eo][wo]b[ ._-]?Subs|NS|Nyanpasu|OldCastle|phazer11|Plex[ .-]?Friendly|PnPSubs|Polarwindz|Project-gxs|PuyaSubs|QAS|QCE|Rando235Ranger|M2TS|BDMV|BDVD|Reaktor|RightShiftBy2|Rip[ .-]?Time|Salieri|Samir755|SanKyuu|sekkusu&ok|SHFS|shincaps|SLAX|SRW|SSA|StrayGods|TeamTurquoize|Tenrai[ .-]?Sensei|TnF|TOPKEK|U3-Web|Valenciano|VipapkStudios|WtF[ ._-]?Anime|xiao-av1|Yabai_Desu_NeRandomRemux|YakuboEncodes|youshikibi|YuiSubs|Anime[ .-]?(Chap|Land|Time)|Mini(Freeza|MTBB|sCuba|Theatre)|-(224|Ari|Cerberus|Cleo|Daddy(Subs)?|Emmid|FAV|Hatsuyuki|Hitoki|HR|Kallango|Maximus|MD|Pantsu|Pao|Pixel|Ranger|Rapta|Raze|SAD|SEiN|Sokudo|Suki[ .-]?Desu|Trix|UNBIASED|USD|Wardevil|Yun|zza))\\b|\\[(224|Ari|Cerberus|Cleo|Daddy(Subs)?|DB|Emmid|FAV|Hatsuyuki|Hitoku|HR|Kallango|Maximus|MD|Pantsu|Pao|Pixel|Ranger|Rapta|Raze|SAD|SEiN|Sokudo|Suki[ .-]?Desu|Trix|UNBIASED|uP|USD|Wardevil|Yun|zza)\\]|\\b(Asuka|Beatrice|Daddy|Fumi|Iriza|Kawaiika|Koi|Lilith|LowPower|Nanako|NC|neko|New|Ohys|Pandoratv|Scryous|Seicher|Shiniori)[ ._-]?(Raws)\\b|\\b(Moozzi2|Raws-Maji|ReinForce)\\b|\\[km\\]|-km\\b|\\b(alfaHD.*|BAT|BlackBit|BNd|C\\.A\\.A|Cory|EXTREME|FF|FOXX|G4RiS|GUEIRA|LCD|N3G4N|ONLYMOViE|PD|PTHome|RiPER|RK|SiGLA|Tars|tokar86a|TvR|vnlls|WTV|Yatogam1|YusukeFLA|ZigZag|ZNM)\\b|\\b(Golumpa|KamiFS|torenter69)\\b|\\[Yameii\\]|-Yameii\\b|^(?!.*(Dual|Multi)[-_. ]?Audio).*((?<!multi-)\\b(dub(bed)?)\\b|(funi|eng(lish)?)_?dub)|^(?!.*(dual[ ._-]?audio|(JA|ZH|KO)\\\\+EN|EN\\+(JA|ZH|KO))).*\\b(KaiDubs|KS)\\b|\\b(BiOMA|BiTOR|DepraveD|SasukeducK|tarunk9c|VD0N|VECTOR)\\b|\\b(BRiNK|BTM|CHX|CTFOH|d3g|DepraveD|EVO|Feranki1980|FGT|FMD|GHOSTS|HiQVE|iNTENSO|iVy|JFF|KC|MeGusta|nhanc3|OFT|Pahe(\\.(ph|in))?|PSA|SasukeducK|SHD|ShieldBearer|TBS|TG|VIDEOHOLE|worldmkv|XLF|Zero00)\\b|\\b(1XBET|2160p.*BiTOR|BEN[ ._-]THE[ ._-]MEN|CREATiVE24|Feranki1980|GalaxyRG|(?<!-)\\bjennaortega(UHD)?|READ(\\s|\\.)+NOTE|SWTYBLZ|TeeWee|TEKNO3D|Will1869)\\b|\\b(24xHD|41RGB|4K4U|AOC|AROMA|aXXo|AZAZE|BARC0DE|BAUCKLEY|BdC|beAst|BTM|C1NEM4|C4K|CDDHD|CHAOS|CHD|CiNE|COLLECTiVE|CREATiVE24|CrEwSaDe|CTFOH|d3g|DDR|DNL|EPiC|EuReKA|FaNGDiNG0|Feranki1980|FGT|FMD|FRDS|FZHD|GalaxyRG|GHD|GPTHD|HDHUB4U|HDS|HDT|HDTime|HDWinG|iNTENSO|iPlanet|iVy|jennaortega(UHD)?|JFF|KC|KiNGDOM|KIRA|L0SERNIGHT|LAMA|Leffe|Liber8|LiGaS|LUCY|MarkII|mHD|mSD|MTeam|MT|MySiLU|NhaNc3|nHD|nikt0|NoGr(ou)?p|nSD|OFT|Pahe(\\.(ph|in))?|PATOMiEL|PRODJi|PSA|PTNK|RARBG|RDN|Rifftrax|RU4HD|SANTi|Scene|SHD|ShieldBearer|STUTTERSHIT|SUNSCREEN|TBS|TEKNO3D|Tigole|TIKO|VISIONPLUSHDR(-X|1000)?|WAF|WiKi|x0r|YIFY|YTS(.(MX|LT|AG))?|Zeus)\\b|\\b(VOST.*?FR(E|A)?|SUBFR(A|ENCH)?)\\b|\\b(-D3US|D3US-|DRX|E|Flights)\\b/i"
     }
   ],
+  "excludedStreamExpressions": [
+    "negate(regexMatched(streams, '3D', 'IMAX'), count(cached(negate(quality(streams,'CAM','TS','TC','SCR'),quality(streams,'Bluray REMUX','Bluray','WEB-DL','WEBRip','HDRip','HC HD-Rip','DVDRip','HDTV')))) > 0 ? quality(streams,'CAM','TS','TC','SCR') : [])",
+    "negate(regexMatched(streams, '3D', 'IMAX'), count(cached(type(negate(regexMatched(streams, 'Bad'),streams), 'debrid','usenet'))) >= 5 ? regexMatched(streams, 'Bad') : [])",
+    "negate(regexMatched(streams, '3D', 'IMAX'), count(type(cached(streams), 'debrid','usenet')) >= 5 ? count(resolution(cached(streams), '2160p','1440p','1080p')) >= 10 ? resolution(streams, '720p','576p','480p','360p','240p','144p','Unknown') : count(resolution(cached(streams), '2160p','1440p','1080p')) >= 10 ? resolution(streams, '720p','576p','480p','360p','240p','144p','Unknown'): count(resolution(cached(streams), '2160p','1440p','1080p','720p')) >= 10 ? resolution(streams, '576p','480p','360p','240p','144p','Unknown') : [] : [])",
+    "negate(regexMatched(streams, '3D', 'IMAX'), merge(count(cached(resolution(quality(streams,'Bluray REMUX'),'2160p'))) > 2 ? slice(resolution(quality(streams,'Bluray REMUX'),'2160p'), 2) : [], count(cached(resolution(quality(streams,'Bluray REMUX'),'1440p','1080p'))) > 2 ? slice(resolution(quality(streams,'Bluray REMUX'),'1440p','1080p'), 2) : [], count(cached(resolution(quality(streams,'Bluray REMUX'),'720p','Unknown'))) > 2 ? slice(resolution(quality(streams,'Bluray REMUX'),'720p','Unknown'), 2) : [], count(cached(resolution(quality(streams,'Bluray'),'2160p'))) > 2 ? slice(resolution(quality(streams,'Bluray'),'2160p'), 2) : [], count(cached(resolution(quality(streams,'Bluray'),'1440p','1080p'))) > 2 ? slice(resolution(quality(streams,'Bluray'),'1440p','1080p'), 2) : [], count(cached(resolution(quality(streams,'Bluray'),'720p','Unknown'))) > 2 ? slice(resolution(quality(streams,'Bluray'),'720p','Unknown'), 2) : [], count(cached(resolution(quality(streams,'WEB-DL'),'2160p'))) > 2 ? slice(resolution(quality(streams,'WEB-DL'),'2160p'), 2) : [], count(cached(resolution(quality(streams,'WEB-DL'),'1440p','1080p'))) > 2 ? slice(resolution(quality(streams,'WEB-DL'),'1440p','1080p'), 2) : [], count(cached(resolution(quality(streams,'WEB-DL'),'720p','Unknown'))) > 2 ? slice(resolution(quality(streams,'WEB-DL'),'720p','Unknown'), 2) : []))",
+    "negate(regexMatched(streams, '3D', 'IMAX'), merge(count(cached(resolution(quality(streams,'WEBRip'),'2160p'))) > 2 ? slice(resolution(quality(streams,'WEBRip'),'2160p'), 2) : [], count(cached(resolution(quality(streams,'WEBRip'),'1440p','1080p'))) > 2 ? slice(resolution(quality(streams,'WEBRip'),'1440p','1080p'), 2) : [], count(cached(resolution(quality(streams,'WEBRip'),'720p','Unknown'))) > 2 ? slice(resolution(quality(streams,'WEBRip'),'720p','Unknown'), 2) : [], count(cached(resolution(quality(streams,'HDRip','HC HD-Rip','DVDRip','HDTV'),'1080p'))) > 2 ? slice(resolution(quality(streams,'HDRip','HC HD-Rip','DVDRip','HDTV'),'1080p'), 2) : [], count(cached(resolution(quality(streams,'HDRip','HC HD-Rip','DVDRip','HDTV'),'720p','Unknown'))) > 2 ? slice(resolution(quality(streams,'HDRip','HC HD-Rip','DVDRip','HDTV'),'720p','Unknown'), 2) : [], count(cached(resolution(quality(streams,'Unknown'),'2160p'))) > 2 ? slice(resolution(quality(streams,'Unknown'),'2160p'), 2) : [], count(cached(resolution(quality(streams,'Unknown'),'1440p','1080p'))) > 2 ? slice(resolution(quality(streams,'Unknown'),'1440p','1080p'), 2) : [], count(cached(resolution(quality(streams,'Unknown'),'720p','Unknown'))) > 2 ? slice(resolution(quality(streams,'Unknown'),'720p','Unknown'), 2) : []))"
+  ],
   "rpdbApiKey": "t0-free-rpdb",
   "showStatistics": true,
   "titleMatching": {
@@ -624,30 +582,12 @@
       "addonName": "Sagas and Marathons"
     },
     {
-      "id": "332e3b0.tugakids-movies",
-      "type": "movie",
-      "name": "Animação em PT-PT",
-      "rpdb": true,
-      "hideable": true,
-      "searchable": true,
-      "addonName": "TugaKids"
-    },
-    {
-      "id": "7dae3b0.vavoo_tv_pt",
+      "id": "7dae3b0.vavoo_tv_fr",
       "type": "tv",
-      "name": "TvVoo • Portugal",
+      "name": "Vavoo TV • France",
       "rpdb": true,
       "hideable": true,
       "addonName": "TvVoo"
-    },
-    {
-      "id": "769e3b0.minhatv_channels",
-      "type": "tv",
-      "name": "Minha TV",
-      "onlyOnDiscover": true,
-      "rpdb": true,
-      "hideable": true,
-      "addonName": "Minha TV"
     },
     {
       "id": "f87e3b0.all",
@@ -714,80 +654,6 @@
       "rpdb": true,
       "hideable": true,
       "addonName": "MediaFusion"
-    },
-    {
-      "id": "4e5e3b0.reflux.ALL",
-      "type": "movie",
-      "name": "Reflux - Todos",
-      "onlyOnDiscover": true,
-      "rpdb": true,
-      "hideable": true,
-      "searchable": true,
-      "addonName": "Reflux"
-    },
-    {
-      "id": "4e5e3b0.reflux.ALL",
-      "type": "series",
-      "name": "Reflux - Todos",
-      "onlyOnDiscover": true,
-      "rpdb": true,
-      "hideable": true,
-      "searchable": true,
-      "addonName": "Reflux"
-    },
-    {
-      "id": "4e5e3b0.reflux.POPULAR",
-      "type": "movie",
-      "name": "Reflux - Em alta",
-      "onlyOnDiscover": true,
-      "rpdb": true,
-      "hideable": true,
-      "addonName": "Reflux"
-    },
-    {
-      "id": "4e5e3b0.reflux.POPULAR",
-      "type": "series",
-      "name": "Reflux - Em alta",
-      "onlyOnDiscover": true,
-      "rpdb": true,
-      "hideable": true,
-      "addonName": "Reflux"
-    },
-    {
-      "id": "4e5e3b0.reflux.TOP_RATED",
-      "type": "movie",
-      "name": "Reflux - Mais avaliados",
-      "onlyOnDiscover": true,
-      "rpdb": true,
-      "hideable": true,
-      "addonName": "Reflux"
-    },
-    {
-      "id": "4e5e3b0.reflux.TOP_RATED",
-      "type": "series",
-      "name": "Reflux - Mais avaliados",
-      "onlyOnDiscover": true,
-      "rpdb": true,
-      "hideable": true,
-      "addonName": "Reflux"
-    },
-    {
-      "id": "4e5e3b0.reflux.THEATHER",
-      "type": "movie",
-      "name": "Reflux - Lançamentos",
-      "onlyOnDiscover": true,
-      "rpdb": true,
-      "hideable": true,
-      "addonName": "Reflux"
-    },
-    {
-      "id": "4e5e3b0.reflux.THEATHER",
-      "type": "series",
-      "name": "Reflux - Lançamentos",
-      "onlyOnDiscover": true,
-      "rpdb": true,
-      "hideable": true,
-      "addonName": "Reflux"
     }
   ]
 }
