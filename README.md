@@ -63,6 +63,7 @@ Your instance needs AIOStreams 2.39 or newer. It may also limit how many addons 
 | Top releases | The best release groups, and the best anime releases on [SeaDex](https://releases.moe) |
 | Special cuts | Director's Cut, Extended, Final Cut, IMAX and similar |
 | Ready light | Cached versions under 8 Mbps, for mobile data or slow Wi-Fi |
+| Usenet | Versions from Usenet, if you have set it up |
 | SeaDex | Anime releases recommended by SeaDex |
 | Dual audio | Releases with two audio languages, mostly anime |
 | Português | Portuguese audio, from Portugal or Brazil |

@@ -8,6 +8,7 @@
     {"name": "Top releases", "query": "/\\b(BD|Web|Bluray|Remux) T1\\b|SeaDex Best/"},
     {"name": "Special cuts", "query": "/🎬 \\[|final.?cut|imax|open.?matte|uncut|criterion/"},
     {"name": "Ready light", "query": "/⚡[\\s\\S]*?\\| ([0-7](\\.\\d+)? Mbps|\\d+(\\.\\d+)? Kbps)/"},
+    {"name": "Usenet", "query": "📰"},
     {"name": "SeaDex", "query": "/SeaDex (Best|Alt)/"},
     {"name": "Dual audio", "query": "/\\bdual\\b/"},
     {"name": "Português", "query": "/🇵🇹|português/"}
