@@ -10,6 +10,7 @@ where something was found and never what it was.
 import base64
 import binascii
 import copy
+import datetime
 import ipaddress
 import json
 import os
@@ -28,9 +29,50 @@ CONFIGS = {
     "aiostreams-config-free.json": ("AIOSTREAMS_FREE_UUID", "AIOSTREAMS_FREE_PASSWORD"),
 }
 
+# The same configs as AIOStreams templates, which ask people for their own keys:
+# output file -> (config file, metadata)
+AUTHOR = "ang3lo-azevedo"
+RAW_FILES = f"https://raw.githubusercontent.com/{AUTHOR}/AIOStreams-config/main"
+_ABOUT = (
+    "European Portuguese films, series, novelas, kids' content and live TV, together with anime, "
+    "Korean and English titles in high quality.\n\n"
+    "- Rows grouped by theme: films, series, anime, Portuguese, kids and live\n"
+    "- Portuguese subtitles first, then English\n"
+    "- Original audio first, with up to 8 results for each resolution\n\n"
+)
+TEMPLATES = {
+    "template.json": (
+        "aiostreams-config.json",
+        {
+            "id": f"{AUTHOR}.portuguese-debrid",
+            "name": "Ângelo's Portuguese + Anime (Debrid)",
+            "description": _ABOUT + "Needs a debrid service; made with TorBox. Pick the `debrid` variant on the "
+            "Save/Install page for more torrent sources.",
+            "category": "Debrid",
+            "tags": ["debrid", "portuguese", "anime", "live tv"],
+            "serviceRequired": True,
+        },
+    ),
+    "template-free.json": (
+        "aiostreams-config-free.json",
+        {
+            "id": f"{AUTHOR}.portuguese-free",
+            "name": "Ângelo's Portuguese + Anime (Free)",
+            "description": _ABOUT + "Works without a debrid service, through direct links and torrents. "
+            "**Torrents show your IP address to other people: use a VPN.**",
+            "category": "Free",
+            "tags": ["free", "p2p", "portuguese", "anime", "live tv"],
+            "services": [],
+        },
+    ),
+}
+
+# The key each of these addons needs; custom addons need a link instead
+KEY_OPTIONS = {"subsource": "subSourceApiKey"}
+
 # Never published, along with any addon only they turn on
 PRIVATE_VARIANTS = {"private", "primary"}
-PRIVATE_ADDONS = {"Floppy", "Waypoint", "AIOMetadata", "Stremboxd", "MAL-Stremio Addon"}
+PRIVATE_ADDONS = {"Floppy", "Waypoint", "AIOMetadata", "Stremboxd", "MAL-Stremio Addon", "librarySync Watchlists"}
 
 # No longer used
 REMOVED_ADDONS = {"Youtubio"}
@@ -418,6 +460,80 @@ def addon_table(files):
     return "\n\n".join(sections)
 
 
+def template(config, incomplete, metadata, file):
+    """The public config as a template. Addons that need a link or key are only added if people give one."""
+    config = copy.deepcopy(config)
+    targets = set()
+    for variant in config.get("variants") or []:
+        targets |= script_targets(variant["script"])
+
+    inputs, presets = [], []
+    for preset in config["presets"]:
+        name = preset["options"].get("name")
+        if name in incomplete:
+            option = "manifestUrl" if preset["type"] == "custom" else KEY_OPTIONS.get(preset["type"])
+            if not option:
+                continue
+            field = f"addon_{preset['instanceId']}"
+            link = option == "manifestUrl"
+            inputs.append(
+                {
+                    "id": field,
+                    "name": f"{name} {'link' if link else 'API key'}",
+                    "description": (
+                        f"Optional. Set it up at https://{split_link(preset['options'][option]).hostname} and paste "
+                        "your manifest link. Leave it empty to go without this addon."
+                        if link
+                        else "Optional. Leave it empty to go without this addon."
+                    ),
+                    "type": "url" if link else "password",
+                    "required": False,
+                }
+            )
+            preset = {"__if": f"inputs.{field}", **preset, "enabled": True}
+            preset["options"][option] = f"{{{{inputs.{field}}}}}"
+        elif not preset.get("enabled") and preset["instanceId"] not in targets:
+            continue
+        presets.append(preset)
+    config["presets"] = presets
+
+    kept = {p["instanceId"] for p in presets}
+    config["catalogModifications"] = [
+        c
+        for c in config["catalogModifications"]
+        if c["id"].startswith("aiostreams.") or any(c["id"].startswith(i) for i in kept)
+    ]
+    # Asked for when the template is loaded
+    for key in ("services", "posterService", "rpdbApiKey"):
+        config.pop(key, None)
+    return {
+        "metadata": {
+            **metadata,
+            "author": AUTHOR,
+            "source": "external",
+            "sourceUrl": f"{RAW_FILES}/{file}",
+            "inputs": inputs,
+        },
+        "config": config,
+    }
+
+
+def with_version(new, old, today):
+    """A version from the date (2026.1229.0), only raised when something else changed."""
+    before = (old or {}).get("metadata", {}).get("version")
+    if before:
+        new["metadata"]["version"] = before
+        if new == old:
+            return new
+    version = [today.year, today.month * 100 + today.day, 0]
+    if before:
+        last = [int(part) for part in before.split(".")]
+        if last >= version:
+            version = [*last[:2], last[2] + 1]
+    new["metadata"]["version"] = ".".join(map(str, version))
+    return new
+
+
 def readme_with(table):
     text = (ROOT / "README.md").read_text()
     updated, count = re.subn(
@@ -464,10 +580,24 @@ def main():
         except Leak as leak:
             sys.exit(f"Nothing was published. {file}: {leak}")
 
+    templates = {}
+    for file, (source, metadata) in TEMPLATES.items():
+        new = template(*results[source], metadata, file)
+        try:
+            check(new, private | {host})
+        except Leak as leak:
+            sys.exit(f"Nothing was published. {file}: {leak}")
+        path = ROOT / file
+        old = json.loads(path.read_text()) if path.exists() else None
+        templates[file] = with_version(new, old, datetime.datetime.now(datetime.UTC).date())
+
     readme = readme_with(addon_table(list(results.values())))
     for file, (config, incomplete) in results.items():
         (ROOT / file).write_text(json.dumps(config, ensure_ascii=False, indent=2) + "\n")
         print(f"{file}: {len(config['presets'])} addons, {len(incomplete)} need a personal link or key")
+    for file, content in templates.items():
+        (ROOT / file).write_text(json.dumps(content, ensure_ascii=False, indent=2) + "\n")
+        print(f"{file}: version {content['metadata']['version']}")
     (ROOT / "README.md").write_text(readme)
 
 

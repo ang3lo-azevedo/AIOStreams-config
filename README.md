@@ -30,6 +30,15 @@ In the AIOStreams app, each person can have their own profile and use the `debri
 
 ## How to use
 
+The easiest way is a **template**: AIOStreams asks for your keys and leaves out what you don't have. Open the templates in your AIOStreams instance and import one of these links:
+
+| Template | Link |
+|---|---|
+| With a debrid service | `https://raw.githubusercontent.com/ang3lo-azevedo/AIOStreams-config/main/template.json` |
+| Without one | `https://raw.githubusercontent.com/ang3lo-azevedo/AIOStreams-config/main/template-free.json` |
+
+Or import the full configuration by hand:
+
 1. **Get an AIOStreams instance**: pick a [public one](https://aiostreams.org/getting-started/public-instances) or [host your own](https://aiostreams.org/getting-started/deployment). Some public instances turn off torrents, direct links or the app.
 2. **Import** a file into AIOStreams, on the **Save/Install** page.
 <img width="2880" height="1800" alt="Importing a configuration into AIOStreams" src="./images/import.png" />

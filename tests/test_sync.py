@@ -1,4 +1,5 @@
 import base64
+import datetime
 import json
 import sys
 import unittest
@@ -96,6 +97,41 @@ class Check(unittest.TestCase):
             with self.subTest(text), self.assertRaises(sync.Leak) as caught:
                 sync.check({"field": text}, {SECRET})
             self.assertNotIn(text, str(caught.exception))
+
+
+class Template(unittest.TestCase):
+    def setUp(self):
+        raw = config()
+        raw["presets"].append(addon("ggg", "Unused", False, manifestUrl="https://unused.example.com/manifest.json"))
+        self.public, self.incomplete = sync.sanitise(raw, {"aio.example.org"})
+        self.built = sync.template(self.public, self.incomplete, {"id": "a.b", "name": "Test"}, "template.json")
+
+    def test_asks_for_missing_links(self):
+        self.assertEqual([i["id"] for i in self.built["metadata"]["inputs"]], ["addon_bbb"])
+        packed = self.built["config"]["presets"][1]
+        self.assertEqual(packed["__if"], "inputs.addon_bbb")
+        self.assertEqual(packed["options"]["manifestUrl"], "{{inputs.addon_bbb}}")
+        self.assertTrue(packed["enabled"])
+
+    def test_leaves_out_unused_addons_and_services(self):
+        names = [p["options"]["name"] for p in self.built["config"]["presets"]]
+        self.assertEqual(names, ["Open", "Packed"])
+        self.assertNotIn("services", self.built["config"])
+
+    def test_does_not_change_the_config(self):
+        self.assertIn("Unused", [p["options"]["name"] for p in self.public["presets"]])
+        self.assertFalse(self.public["presets"][1]["enabled"])
+
+    def test_version_only_changes_with_the_content(self):
+        def build(day, old, **extra):
+            return sync.with_version({"metadata": {}, "config": extra}, old, datetime.date(2026, 1, day))
+
+        first = build(5, None)
+        self.assertEqual(first["metadata"]["version"], "2026.105.0")
+        self.assertEqual(build(6, first)["metadata"]["version"], "2026.105.0")
+        second = build(5, first, a=1)
+        self.assertEqual(second["metadata"]["version"], "2026.105.1")
+        self.assertEqual(build(7, second, a=2)["metadata"]["version"], "2026.107.0")
 
 
 class AddonTable(unittest.TestCase):

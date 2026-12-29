@@ -36,7 +36,7 @@ jobs:
       # Commits made here don't start the leak check workflow, so check before committing
       - name: Commit changes
         run: |
-          git add aiostreams-config.json aiostreams-config-free.json README.md
+          git add aiostreams-config.json aiostreams-config-free.json template.json template-free.json README.md
           gitleaks git . --staged --redact --verbose --no-banner
           if git diff --cached --quiet; then
             echo "Nothing changed"
