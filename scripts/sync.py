@@ -68,7 +68,7 @@ TEMPLATES = {
 }
 
 # The key each of these addons needs; custom addons need a link instead
-KEY_OPTIONS = {"subsource": "subSourceApiKey"}
+KEY_OPTIONS = {"subsource": "subSourceApiKey", "subdl": "subDlApiKey"}
 
 # Never published, along with any addon only they turn on
 PRIVATE_VARIANTS = {"private", "primary"}
@@ -103,6 +103,7 @@ UNCATEGORISED = {
     "TV Portuguesa": "Live TV and sports",
     "🏆 Nuvio Live Sports": "Live TV and sports",
     "🍿 Subtitles: Extended": "Subtitles",
+    "SubDL": "Subtitles",
 }
 
 # Rating Poster Database's shared free key, meant to be public
