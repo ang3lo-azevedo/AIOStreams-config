@@ -77,6 +77,9 @@ PRIVATE_ADDONS = {"Floppy", "Waypoint", "AIOMetadata", "Stremboxd", "MAL-Stremio
 # No longer used
 REMOVED_ADDONS = {"Youtubio"}
 
+# These only work with a Usenet setup on your own AIOStreams server
+OWN_SERVER_SERVICES = {"aiostreams"}
+
 # The README's addon types, in order -> the AIOStreams categories they cover
 ADDON_TYPES = {
     "Catalogs and metadata": {"Cinemeta", "meta_catalogs"},
@@ -316,6 +319,8 @@ def sanitise(config, own_hosts=frozenset()):
             removed.add(preset["instanceId"])
             continue
         options, needs_setup = clean_options(preset.get("options") or {})
+        services = options.get("services")
+        needs_setup |= bool(services) and set(services) <= OWN_SERVER_SERVICES
         public = {key: preset[key] for key in ("type", "instanceId", "enabled", "category") if key in preset}
         public["options"] = options
         if needs_setup:
@@ -327,7 +332,12 @@ def sanitise(config, own_hosts=frozenset()):
     result = {key: value for key, value in config.items() if key in SAFE_FIELDS}
     result["presets"] = public_presets
     result["services"] = [
-        {"id": s["id"], "enabled": bool(s.get("enabled")), "credentials": {}} for s in config.get("services") or []
+        {
+            "id": s["id"],
+            "enabled": bool(s.get("enabled")) and s["id"] not in OWN_SERVER_SERVICES,
+            "credentials": {},
+        }
+        for s in config.get("services") or []
     ]
     result["posterService"] = "rpdb"
     result["rpdbApiKey"] = "t0-free-rpdb"

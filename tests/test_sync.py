@@ -76,6 +76,16 @@ class Sanitise(unittest.TestCase):
         self.assertFalse(packed["enabled"])
         self.assertEqual(packed["options"]["manifestUrl"], "https://packed.example.com/manifest.json")
 
+    def test_own_server_usenet_is_turned_off(self):
+        source = config(
+            services=[{"id": "aiostreams", "enabled": True, "credentials": {"aiostreamsAuth": SECRET}}],
+            presets=[addon("ddd", "Anime", False, "newznab", api={"url": "https://nzb.example.com/api"}, services=["aiostreams"])],
+        )
+        public, incomplete = sync.sanitise(source)
+        self.assertEqual(public["services"], [{"id": "aiostreams", "enabled": False, "credentials": {}}])
+        self.assertEqual(incomplete, ["Anime"])
+        self.assertEqual(public["variants"][0]["script"], "")
+
     def test_variants(self):
         self.assertEqual([v["id"] for v in self.public["variants"]], ["debrid"])
         self.assertNotIn("credentials", self.public["variants"][0]["script"])
