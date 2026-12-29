@@ -349,42 +349,6 @@
   ],
   "catalogModifications": [
     {
-      "id": "780e3b0.in_progress_shows",
-      "type": "series",
-      "name": "In Progress",
-      "shuffle": false,
-      "onlyOnDiscover": false,
-      "enabled": true,
-      "usePosterService": true,
-      "hideable": true,
-      "searchable": false,
-      "addonName": "librarySync Watchlists"
-    },
-    {
-      "id": "780e3b0.watchlist_movies",
-      "type": "movie",
-      "name": "Watchlist Movies",
-      "shuffle": false,
-      "onlyOnDiscover": true,
-      "enabled": true,
-      "usePosterService": true,
-      "hideable": true,
-      "searchable": false,
-      "addonName": "librarySync Watchlists"
-    },
-    {
-      "id": "780e3b0.watchlist_shows",
-      "type": "series",
-      "name": "Watchlist Shows",
-      "shuffle": false,
-      "onlyOnDiscover": false,
-      "enabled": true,
-      "usePosterService": true,
-      "hideable": true,
-      "searchable": false,
-      "addonName": "librarySync Watchlists"
-    },
-    {
       "id": "b90e3b0.top",
       "type": "movie",
       "name": "Popular",
@@ -2134,7 +2098,8 @@
   "failover": {
     "enabled": true,
     "contentTypes": [
-      "usenet"
+      "usenet",
+      "debrid"
     ],
     "allowCrossType": false,
     "parallel": 1
@@ -3089,19 +3054,6 @@
         "searchMode": "both",
         "useMultipleInstances": true,
         "leaveAutoTitleTagsInFilename": true
-      }
-    },
-    {
-      "type": "custom",
-      "instanceId": "780",
-      "enabled": false,
-      "options": {
-        "name": "librarySync Watchlists",
-        "manifestUrl": "https://librarysync.pi.at.eu.org/manifest.json",
-        "timeout": 15000,
-        "mediaTypes": [],
-        "libraryAddon": false,
-        "resultPassthrough": false
       }
     },
     {

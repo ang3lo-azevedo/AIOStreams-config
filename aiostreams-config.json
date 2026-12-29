@@ -2190,7 +2190,8 @@
   "failover": {
     "enabled": true,
     "contentTypes": [
-      "usenet"
+      "usenet",
+      "debrid"
     ],
     "allowCrossType": false,
     "parallel": 1
