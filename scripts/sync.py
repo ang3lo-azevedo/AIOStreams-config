@@ -55,6 +55,7 @@ UNCATEGORISED = {
     "RTP Play": "Portuguese content",
     "SIC": "Portuguese content",
     "TVI Player": "Portuguese content",
+    "TVs de Portugal": "Portuguese content",
     "Torrentio": "Torrents and Usenet",
     "Comet": "Torrents and Usenet",
     "TV Portuguesa": "Live TV and sports",
