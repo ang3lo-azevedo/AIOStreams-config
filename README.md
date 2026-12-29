@@ -120,9 +120,11 @@ An imported configuration doesn't update itself. To get the latest version, down
 
 | Addon | Main | Free |
 |---|:-:|:-:|
+| 🍿 Subtitles: Extended | ✅ | ✅ |
 | OpenSubtitles V3+ | ✅ | ✅ |
 | SubSource | 🔑 | 🔑 |
-| 🍿 Subtitles: Extended | ✅ | ✅ |
+| OpenSubtitles V3+ Backup | ✅ | ✅ |
+| SubDL | 🔑 | 🔑 |
 
 <!-- addons:end -->
 

@@ -42,9 +42,16 @@
         "description": "Optional. Leave it empty to go without this addon.",
         "type": "password",
         "required": false
+      },
+      {
+        "id": "addon_9e6",
+        "name": "SubDL API key",
+        "description": "Optional. Leave it empty to go without this addon.",
+        "type": "password",
+        "required": false
       }
     ],
-    "version": "2026.1229.1"
+    "version": "2026.1229.2"
   },
   "config": {
     "showChanges": true,
@@ -2479,19 +2486,32 @@
         }
       },
       {
+        "type": "custom",
+        "instanceId": "6f4",
+        "enabled": true,
+        "options": {
+          "name": "🍿 Subtitles: Extended",
+          "manifestUrl": "https://popcorn-notes.lsoares.workers.dev/langs=por,eng&skip=facts,trivia,goofs,ratings,characters,recap,noises&intro=on&similar=on/manifest.json",
+          "timeout": 15000,
+          "mediaTypes": [],
+          "libraryAddon": false,
+          "resultPassthrough": false
+        }
+      },
+      {
         "type": "opensubtitles-v3-plus",
         "instanceId": "08d",
         "enabled": true,
         "category": "Subs",
         "options": {
           "name": "OpenSubtitles V3+",
-          "timeout": 5000,
+          "timeout": 10000,
           "language": [
             "pt-pt",
             "en"
           ],
           "sources": "all",
-          "includeAiTranslated": true,
+          "includeAiTranslated": false,
           "movieHashPlusAutoAdjustment": true,
           "resources": [
             "subtitles"
@@ -2506,7 +2526,7 @@
         "category": "Subs",
         "options": {
           "name": "SubSource",
-          "timeout": 5000,
+          "timeout": 10000,
           "resources": [
             "subtitles"
           ],
@@ -2523,6 +2543,26 @@
           ],
           "hearingImpairment": "hiInclude",
           "subSourceApiKey": "{{inputs.addon_296}}"
+        }
+      },
+      {
+        "type": "opensubtitles-v3-plus",
+        "instanceId": "b7e",
+        "enabled": true,
+        "category": "Subs",
+        "options": {
+          "name": "OpenSubtitles V3+ Backup",
+          "timeout": 10000,
+          "language": [
+            "pt-br",
+            "pt-pt"
+          ],
+          "sources": "all",
+          "includeAiTranslated": true,
+          "movieHashPlusAutoAdjustment": true,
+          "resources": [
+            "subtitles"
+          ]
         }
       },
       {
@@ -2597,19 +2637,6 @@
         "options": {
           "name": "TVs de Portugal",
           "manifestUrl": "https://tvs-de-portugal.fly.dev/tv/manifest.json",
-          "timeout": 15000,
-          "mediaTypes": [],
-          "libraryAddon": false,
-          "resultPassthrough": false
-        }
-      },
-      {
-        "type": "custom",
-        "instanceId": "6f4",
-        "enabled": true,
-        "options": {
-          "name": "🍿 Subtitles: Extended",
-          "manifestUrl": "https://popcorn-notes.lsoares.workers.dev/langs=por,eng&skip=facts,trivia,goofs,ratings,characters,recap,noises&intro=on&similar=on/manifest.json",
           "timeout": 15000,
           "mediaTypes": [],
           "libraryAddon": false,
@@ -2697,6 +2724,26 @@
           "searchMode": "both",
           "useMultipleInstances": true,
           "leaveAutoTitleTagsInFilename": true
+        }
+      },
+      {
+        "__if": "inputs.addon_9e6",
+        "type": "subdl",
+        "instanceId": "9e6",
+        "enabled": true,
+        "options": {
+          "name": "SubDL",
+          "timeout": 15000,
+          "resources": [
+            "subtitles"
+          ],
+          "language": [
+            "PT",
+            "BR_PT",
+            "EN"
+          ],
+          "hearingImpairment": "hiInclude",
+          "subDlApiKey": "{{inputs.addon_9e6}}"
         }
       }
     ],

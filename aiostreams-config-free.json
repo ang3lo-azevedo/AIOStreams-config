@@ -2796,16 +2796,74 @@
       }
     },
     {
+      "type": "custom",
+      "instanceId": "6f4",
+      "enabled": true,
+      "options": {
+        "name": "🍿 Subtitles: Extended",
+        "manifestUrl": "https://popcorn-notes.lsoares.workers.dev/langs=por,eng&skip=facts,trivia,goofs,ratings,characters,recap,noises&intro=on&similar=on/manifest.json",
+        "timeout": 15000,
+        "mediaTypes": [],
+        "libraryAddon": false,
+        "resultPassthrough": false
+      }
+    },
+    {
       "type": "opensubtitles-v3-plus",
       "instanceId": "08d",
       "enabled": true,
       "category": "Subs",
       "options": {
         "name": "OpenSubtitles V3+",
-        "timeout": 5000,
+        "timeout": 10000,
         "language": [
           "pt-pt",
           "en"
+        ],
+        "sources": "all",
+        "includeAiTranslated": false,
+        "movieHashPlusAutoAdjustment": true,
+        "resources": [
+          "subtitles"
+        ]
+      }
+    },
+    {
+      "type": "subsource",
+      "instanceId": "296",
+      "enabled": false,
+      "category": "Subs",
+      "options": {
+        "name": "SubSource",
+        "timeout": 10000,
+        "resources": [
+          "subtitles"
+        ],
+        "language": [
+          "English",
+          "Portuguese",
+          "Brazillian Portuguese"
+        ],
+        "subtitleTypes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "hearingImpairment": "hiInclude"
+      }
+    },
+    {
+      "type": "opensubtitles-v3-plus",
+      "instanceId": "b7e",
+      "enabled": true,
+      "category": "Subs",
+      "options": {
+        "name": "OpenSubtitles V3+ Backup",
+        "timeout": 10000,
+        "language": [
+          "pt-br",
+          "pt-pt"
         ],
         "sources": "all",
         "includeAiTranslated": true,
@@ -2829,31 +2887,6 @@
         "timeout": 5000,
         "resources": [],
         "mediaTypes": []
-      }
-    },
-    {
-      "type": "subsource",
-      "instanceId": "296",
-      "enabled": false,
-      "category": "Subs",
-      "options": {
-        "name": "SubSource",
-        "timeout": 5000,
-        "resources": [
-          "subtitles"
-        ],
-        "language": [
-          "English",
-          "Portuguese",
-          "Brazillian Portuguese"
-        ],
-        "subtitleTypes": [
-          1,
-          2,
-          3,
-          4
-        ],
-        "hearingImpairment": "hiInclude"
       }
     },
     {
@@ -2961,19 +2994,6 @@
       }
     },
     {
-      "type": "custom",
-      "instanceId": "6f4",
-      "enabled": true,
-      "options": {
-        "name": "🍿 Subtitles: Extended",
-        "manifestUrl": "https://popcorn-notes.lsoares.workers.dev/langs=por,eng&skip=facts,trivia,goofs,ratings,characters,recap,noises&intro=on&similar=on/manifest.json",
-        "timeout": 15000,
-        "mediaTypes": [],
-        "libraryAddon": false,
-        "resultPassthrough": false
-      }
-    },
-    {
       "type": "seadex",
       "instanceId": "38b",
       "enabled": false,
@@ -3054,6 +3074,24 @@
         "searchMode": "both",
         "useMultipleInstances": true,
         "leaveAutoTitleTagsInFilename": true
+      }
+    },
+    {
+      "type": "subdl",
+      "instanceId": "9e6",
+      "enabled": false,
+      "options": {
+        "name": "SubDL",
+        "timeout": 15000,
+        "resources": [
+          "subtitles"
+        ],
+        "language": [
+          "PT",
+          "BR_PT",
+          "EN"
+        ],
+        "hearingImpairment": "hiInclude"
       }
     },
     {
