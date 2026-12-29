@@ -57,6 +57,8 @@ Your instance needs AIOStreams 2.39 or newer. It may also limit how many addons 
 |---|---|
 | Ready | Versions cached on your debrid service, which start right away |
 | Ready 4K | The same, in 4K |
+| Ready 4K light | The same, in 4K under 30 Mbps, for smaller files |
+| Ready 1080p | The same, in 1080p |
 | Ready Remux | The same, in the best picture quality |
 | Top releases | The best release groups, and the best anime releases on [SeaDex](https://releases.moe) |
 | Special cuts | Director's Cut, Extended, Final Cut, IMAX and similar |
