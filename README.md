@@ -70,6 +70,7 @@ An imported configuration doesn't update itself. To get the latest version, down
 | RTP Play | ✅ | ✅ |
 | SIC | ✅ | ✅ |
 | TVI Player | ✅ | ✅ |
+| TVs de Portugal | ✅ | ✅ |
 
 ### One Pace
 

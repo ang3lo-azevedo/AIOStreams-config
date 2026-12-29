@@ -1431,6 +1431,14 @@
       "addonName": "One Pace RD Premium"
     },
     {
+      "id": "aiostreams.merged.1798506000001",
+      "type": "movie",
+      "name": "Filmes Portugueses",
+      "shuffle": false,
+      "enabled": true,
+      "usePosterService": false
+    },
+    {
       "id": "c17e3b0.portuguesa-filmes",
       "type": "movie",
       "name": "TV Portuguesa · Filmes",
@@ -1442,6 +1450,26 @@
       "genreRequired": false,
       "searchable": true,
       "addonName": "TV Portuguesa"
+    },
+    {
+      "id": "a72e3b0.opto-filmes",
+      "type": "movie",
+      "name": "Opto · Filmes",
+      "shuffle": false,
+      "onlyOnDiscover": false,
+      "enabled": true,
+      "usePosterService": false,
+      "hideable": true,
+      "searchable": false,
+      "addonName": "SIC"
+    },
+    {
+      "id": "aiostreams.merged.1798506000002",
+      "type": "series",
+      "name": "Séries Portuguesas",
+      "shuffle": false,
+      "enabled": true,
+      "usePosterService": false
     },
     {
       "id": "c17e3b0.portuguesa-series",
@@ -1457,46 +1485,9 @@
       "addonName": "TV Portuguesa"
     },
     {
-      "id": "c17e3b0.portuguesa-novelas",
-      "type": "series",
-      "name": "TV Portuguesa · Novelas",
-      "shuffle": false,
-      "onlyOnDiscover": false,
-      "enabled": true,
-      "usePosterService": true,
-      "hideable": true,
-      "genreRequired": false,
-      "searchable": true,
-      "addonName": "TV Portuguesa"
-    },
-    {
-      "id": "a71e3b0.rtp-destaques",
-      "type": "series",
-      "name": "RTP Play · Destaques",
-      "shuffle": false,
-      "onlyOnDiscover": false,
-      "enabled": true,
-      "usePosterService": false,
-      "hideable": true,
-      "searchable": false,
-      "addonName": "RTP Play"
-    },
-    {
       "id": "a71e3b0.rtp-series-abertas",
       "type": "series",
       "name": "RTP Play · Séries",
-      "shuffle": false,
-      "onlyOnDiscover": false,
-      "enabled": true,
-      "usePosterService": false,
-      "hideable": true,
-      "searchable": false,
-      "addonName": "RTP Play"
-    },
-    {
-      "id": "a71e3b0.rtp-recentes",
-      "type": "series",
-      "name": "RTP Play · Programas recentes",
       "shuffle": false,
       "onlyOnDiscover": false,
       "enabled": true,
@@ -1518,16 +1509,49 @@
       "addonName": "SIC"
     },
     {
-      "id": "a72e3b0.opto-filmes",
-      "type": "movie",
-      "name": "Opto · Filmes",
+      "id": "c17e3b0.portuguesa-novelas",
+      "type": "series",
+      "name": "TV Portuguesa · Novelas",
+      "shuffle": false,
+      "onlyOnDiscover": false,
+      "enabled": true,
+      "usePosterService": true,
+      "hideable": true,
+      "genreRequired": false,
+      "searchable": true,
+      "addonName": "TV Portuguesa"
+    },
+    {
+      "id": "aiostreams.merged.1798506000003",
+      "type": "series",
+      "name": "Programas RTP e TVI",
+      "shuffle": false,
+      "enabled": true,
+      "usePosterService": false
+    },
+    {
+      "id": "a71e3b0.rtp-destaques",
+      "type": "series",
+      "name": "RTP Play · Destaques",
       "shuffle": false,
       "onlyOnDiscover": false,
       "enabled": true,
       "usePosterService": false,
       "hideable": true,
       "searchable": false,
-      "addonName": "SIC"
+      "addonName": "RTP Play"
+    },
+    {
+      "id": "a71e3b0.rtp-recentes",
+      "type": "series",
+      "name": "RTP Play · Programas recentes",
+      "shuffle": false,
+      "onlyOnDiscover": false,
+      "enabled": true,
+      "usePosterService": false,
+      "hideable": true,
+      "searchable": false,
+      "addonName": "RTP Play"
     },
     {
       "id": "a73e3b0.tvi-programas",
@@ -1664,6 +1688,14 @@
       "addonName": "CotonetKids"
     },
     {
+      "id": "aiostreams.merged.1798506000004",
+      "type": "series",
+      "name": "Séries para Crianças em PT-PT",
+      "shuffle": false,
+      "enabled": true,
+      "usePosterService": false
+    },
+    {
       "id": "970e3b0.cotonet-series",
       "type": "series",
       "name": "CotonetKids · Séries por chegada",
@@ -1742,50 +1774,24 @@
       "addonName": "Cotonet"
     },
     {
-      "id": "970e3b0.kids-canais",
+      "id": "aiostreams.merged.1798506000005",
       "type": "tv",
-      "name": "CotonetKids · Canais em direto",
+      "name": "Canais Portugueses",
       "shuffle": false,
-      "onlyOnDiscover": false,
       "enabled": true,
-      "usePosterService": true,
-      "hideable": true,
-      "genreRequired": false,
-      "searchable": false,
-      "addonName": "CotonetKids"
+      "usePosterService": false
     },
     {
-      "id": "aiostreams.merged.1778772157823",
+      "id": "a74e3b0.tv-pt",
       "type": "tv",
-      "name": "IPTV",
+      "name": "TVs de Portugal",
       "shuffle": false,
-      "reverse": false,
+      "onlyOnDiscover": false,
       "enabled": true,
       "usePosterService": false,
       "hideable": true,
-      "searchable": true
-    },
-    {
-      "id": "7dae3b0.vavoo_tv_pt",
-      "type": "tv",
-      "name": "TvVoo • Portugal",
-      "onlyOnDiscover": false,
-      "usePosterService": true,
-      "hideable": true,
-      "genreRequired": false,
       "searchable": false,
-      "addonName": "TvVoo"
-    },
-    {
-      "id": "7dae3b0.vavoo_tv_uk",
-      "type": "tv",
-      "name": "TvVoo • United Kingdom",
-      "onlyOnDiscover": true,
-      "usePosterService": true,
-      "hideable": true,
-      "genreRequired": false,
-      "searchable": false,
-      "addonName": "TvVoo"
+      "addonName": "TVs de Portugal"
     },
     {
       "id": "a72e3b0.sic",
@@ -1822,6 +1828,52 @@
       "hideable": true,
       "searchable": false,
       "addonName": "RTP Play"
+    },
+    {
+      "id": "aiostreams.merged.1778772157823",
+      "type": "tv",
+      "name": "IPTV",
+      "shuffle": false,
+      "reverse": false,
+      "enabled": true,
+      "usePosterService": false,
+      "hideable": true,
+      "searchable": true
+    },
+    {
+      "id": "7dae3b0.vavoo_tv_pt",
+      "type": "tv",
+      "name": "TvVoo • Portugal",
+      "onlyOnDiscover": false,
+      "usePosterService": true,
+      "hideable": true,
+      "genreRequired": false,
+      "searchable": false,
+      "addonName": "TvVoo"
+    },
+    {
+      "id": "7dae3b0.vavoo_tv_uk",
+      "type": "tv",
+      "name": "TvVoo • United Kingdom",
+      "onlyOnDiscover": true,
+      "usePosterService": true,
+      "hideable": true,
+      "genreRequired": false,
+      "searchable": false,
+      "addonName": "TvVoo"
+    },
+    {
+      "id": "970e3b0.kids-canais",
+      "type": "tv",
+      "name": "CotonetKids · Canais em direto",
+      "shuffle": false,
+      "onlyOnDiscover": false,
+      "enabled": true,
+      "usePosterService": true,
+      "hideable": true,
+      "genreRequired": false,
+      "searchable": false,
+      "addonName": "CotonetKids"
     },
     {
       "id": "db1e3b0.stremverse_live_events",
@@ -2036,7 +2088,8 @@
       "type": "movie",
       "catalogIds": [
         "id=332e3b0.tugakids-movies&type=movie",
-        "id=e14e3b0.cotonet_todos&type=movie"
+        "id=e14e3b0.cotonet_todos&type=movie",
+        "id=970e3b0.tugakids-latest&type=movie"
       ],
       "enabled": true,
       "deduplicationMethods": [
@@ -2044,6 +2097,84 @@
         "title"
       ],
       "mergeMethod": "interleave"
+    },
+    {
+      "id": "aiostreams.merged.1798506000001",
+      "name": "Filmes Portugueses",
+      "type": "movie",
+      "catalogIds": [
+        "id=c17e3b0.portuguesa-filmes&type=movie",
+        "id=a72e3b0.opto-filmes&type=movie"
+      ],
+      "enabled": true,
+      "deduplicationMethods": [
+        "id",
+        "title"
+      ],
+      "mergeMethod": "interleave"
+    },
+    {
+      "id": "aiostreams.merged.1798506000002",
+      "name": "Séries Portuguesas",
+      "type": "series",
+      "catalogIds": [
+        "id=c17e3b0.portuguesa-series&type=series",
+        "id=a71e3b0.rtp-series-abertas&type=series",
+        "id=a72e3b0.opto-series&type=series"
+      ],
+      "enabled": true,
+      "deduplicationMethods": [
+        "id",
+        "title"
+      ],
+      "mergeMethod": "interleave"
+    },
+    {
+      "id": "aiostreams.merged.1798506000003",
+      "name": "Programas RTP e TVI",
+      "type": "series",
+      "catalogIds": [
+        "id=a71e3b0.rtp-destaques&type=series",
+        "id=a73e3b0.tvi-programas&type=series",
+        "id=a71e3b0.rtp-recentes&type=series"
+      ],
+      "enabled": true,
+      "deduplicationMethods": [
+        "id",
+        "title"
+      ],
+      "mergeMethod": "interleave"
+    },
+    {
+      "id": "aiostreams.merged.1798506000004",
+      "name": "Séries para Crianças em PT-PT",
+      "type": "series",
+      "catalogIds": [
+        "id=970e3b0.cotonet-series&type=series",
+        "id=e14e3b0.cotonet_series_todas&type=series"
+      ],
+      "enabled": true,
+      "deduplicationMethods": [
+        "id",
+        "title"
+      ],
+      "mergeMethod": "interleave"
+    },
+    {
+      "id": "aiostreams.merged.1798506000005",
+      "name": "Canais Portugueses",
+      "type": "tv",
+      "catalogIds": [
+        "id=a74e3b0.tv-pt&type=tv",
+        "id=a72e3b0.sic&type=tv",
+        "id=a73e3b0.tvi&type=tv"
+      ],
+      "enabled": true,
+      "deduplicationMethods": [
+        "id",
+        "title"
+      ],
+      "mergeMethod": "sequential"
     }
   ],
   "externalDownloads": false,
@@ -2755,6 +2886,19 @@
       "options": {
         "name": "TVI Player",
         "manifestUrl": "https://tvs-de-portugal.fly.dev/tvi/manifest.json",
+        "timeout": 15000,
+        "mediaTypes": [],
+        "libraryAddon": false,
+        "resultPassthrough": false
+      }
+    },
+    {
+      "type": "custom",
+      "instanceId": "a74",
+      "enabled": true,
+      "options": {
+        "name": "TVs de Portugal",
+        "manifestUrl": "https://tvs-de-portugal.fly.dev/tv/manifest.json",
         "timeout": 15000,
         "mediaTypes": [],
         "libraryAddon": false,
