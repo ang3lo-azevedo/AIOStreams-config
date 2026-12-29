@@ -82,7 +82,7 @@ ADDON_TYPES = {
     "Catalogs and metadata": {"Cinemeta", "meta_catalogs"},
     "Portuguese content": {"Tuga"},
     "One Pace": {"One Pace"},
-    "Torrents and Usenet": {"Torrents", "Debrid"},
+    "Torrents and Usenet": {"Torrents", "Debrid", "Usenet"},
     "Direct links": {"HTTP"},
     "Live TV and sports": {"IPTV"},
     "Subtitles": {"Subs"},
