@@ -67,6 +67,9 @@ An imported configuration doesn't update itself. To get the latest version, down
 | TugaKids | 🔑 | 🔑 |
 | Tugaflix | ✅ | ✅ |
 | CotonetKids | ✅ | ✅ |
+| RTP Play | ✅ | ✅ |
+| SIC | ✅ | ✅ |
+| TVI Player | ✅ | ✅ |
 
 ### One Pace
 
