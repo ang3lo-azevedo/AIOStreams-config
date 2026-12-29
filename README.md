@@ -1,6 +1,6 @@
 # AIOStreams Configuration
 
-<img width="1568" height="882" alt="Versions of a film in the AIOStreams app with this configuration" src="./images/streams.png" />
+<img width="1568" height="882" alt="Versions of a film in the AIOStreams app with this configuration and its quick filters" src="./images/streams.png" />
 
 My **[AIOStreams](https://github.com/Viren070/AIOStreams)** configuration for the **[AIOStreams app](https://aiostreams.org/download)** and **[Stremio](https://www.stremio.com/)**, made for Portuguese and English content in high quality. A GitHub Action copies it from my AIOStreams instance every day, without my keys and personal addons.
 
