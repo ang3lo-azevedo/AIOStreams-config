@@ -49,9 +49,35 @@ Or import the full configuration by hand:
 
 Your instance needs AIOStreams 2.39 or newer. It may also limit how many addons you can use: turn some off, or raise `MAX_ADDONS` if you host it yourself.
 
+### Quick filters
+
+[`quick-filters.json`](./quick-filters.json) adds buttons above the version list in the AIOStreams app, to show only some versions:
+
+| Filter | Shows |
+|---|---|
+| Ready | Versions cached on your debrid service, which start right away |
+| Ready 4K | The same, in 4K |
+| Ready Remux | The same, in the best picture quality |
+| Top releases | The best release groups, and the best anime releases on [SeaDex](https://releases.moe) |
+| Special cuts | Director's Cut, Extended, Final Cut, IMAX and similar |
+| Ready light | Cached versions under 8 Mbps, for mobile data or slow Wi-Fi |
+| SeaDex | Anime releases recommended by SeaDex |
+| Dual audio | Releases with two audio languages, mostly anime |
+| Português | Portuguese audio, from Portugal or Brazil |
+
+They are saved in your app account, so importing a configuration doesn't add them. In the app, open **Settings → Playback → Versions**, choose **Import** under quick filters and paste this link:
+
+```text
+https://raw.githubusercontent.com/ang3lo-azevedo/AIOStreams-config/main/quick-filters.json
+```
+
+They read the text this configuration writes for each version, so some won't work with another formatter. The **Ready** filters need a debrid service.
+
 ### Updating
 
 An imported configuration doesn't update itself. To get the latest version, download the file and import it again. This replaces your services and addons, so you have to add your keys and your own changes again. Export a backup first.
+
+Quick filters added by link update themselves.
 
 ## Addons
 
@@ -130,7 +156,7 @@ An imported configuration doesn't update itself. To get the latest version, down
 
 The files also include other addons that are turned off.
 
-Some addons can't be shared because they are tied to an account. These are worth adding yourself: [AIOMetadata](https://github.com/cedya77/aiometadata) for metadata, [Stremboxd](https://stremboxd.com) for Letterboxd and [MAL-Stremio](https://github.com/SageTendo/mal-stremio-addon) for MyAnimeList.
+Some addons can't be shared because they are tied to an account. These are worth adding yourself: [AIOMetadata](https://github.com/cedya77/aiometadata) for metadata and filler episode marks, [Watchly](https://github.com/TimilsinaBimal/Watchly) for recommendations, [Stremboxd](https://stremboxd.com) for Letterboxd and [MAL-Stremio](https://github.com/SageTendo/mal-stremio-addon) for MyAnimeList.
 
 ## Ranking and credits
 
