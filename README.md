@@ -90,7 +90,6 @@ Quick filters added by link update themselves.
 | Addon | Main | Free |
 |---|:-:|:-:|
 | Cinemeta | ✅ | ✅ |
-| Anime Catalogs | ✅ | ✅ |
 | Anime Kitsu | ✅ | ✅ |
 | Stremio Stinger Pro | 🔑 | 🔑 |
 
@@ -120,19 +119,20 @@ Quick filters added by link update themselves.
 | Addon | Main | Free |
 |---|:-:|:-:|
 | StremThru Torz | ✅ | ✅ |
+| Comet | 🔀 | ✅ |
 | SeaDex | 🔀 |  |
-| AnimeTosho | 🔀 |  |
 | Meteor | 🔀 |  |
 | Knaben | 🔀 |  |
 | nekoBT | 🔀 |  |
 | Torrentio |  | ✅ |
-| Comet |  | ✅ |
 
 ### Direct links
 
 | Addon | Main | Free |
 |---|:-:|:-:|
 | HdHub | ✅ | ✅ |
+| yastream |  | ✅ |
+| Sootio |  | ✅ |
 
 ### Live TV and sports
 
@@ -149,8 +149,8 @@ Quick filters added by link update themselves.
 | 🍿 Subtitles: Extended | ✅ | ✅ |
 | OpenSubtitles V3+ | ✅ | ✅ |
 | SubSource | 🔑 | 🔑 |
-| OpenSubtitles V3+ Backup | ✅ | ✅ |
 | SubDL | 🔑 | 🔑 |
+| OpenSubtitles V3+ Backup | ✅ | ✅ |
 
 <!-- addons:end -->
 

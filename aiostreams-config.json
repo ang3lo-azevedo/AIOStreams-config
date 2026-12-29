@@ -1115,7 +1115,68 @@
     ],
     "movies": [],
     "series": [],
-    "anime": [],
+    "anime": [
+      {
+        "key": "cached",
+        "direction": "desc"
+      },
+      {
+        "key": "seadex",
+        "direction": "desc"
+      },
+      {
+        "key": "streamExpressionMatched",
+        "direction": "desc"
+      },
+      {
+        "key": "streamExpressionScore",
+        "direction": "desc"
+      },
+      {
+        "key": "resolution",
+        "direction": "desc"
+      },
+      {
+        "key": "size",
+        "direction": "desc"
+      },
+      {
+        "key": "bitrate",
+        "direction": "desc"
+      },
+      {
+        "key": "language",
+        "direction": "desc"
+      },
+      {
+        "key": "quality",
+        "direction": "desc"
+      },
+      {
+        "key": "visualTag",
+        "direction": "desc"
+      },
+      {
+        "key": "audioTag",
+        "direction": "desc"
+      },
+      {
+        "key": "encode",
+        "direction": "desc"
+      },
+      {
+        "key": "age",
+        "direction": "asc"
+      },
+      {
+        "key": "seeders",
+        "direction": "desc"
+      },
+      {
+        "key": "subtitle",
+        "direction": "desc"
+      }
+    ],
     "cached": [],
     "uncached": [],
     "cachedMovies": [],
@@ -1132,7 +1193,7 @@
     "definitions": {
       "custom": {
         "name": "{stream.proxied::istrue[\"| 🛡️ \"||\"\"]}{stream.library::istrue[\"| ☁️ \"||\"\"]}\n{stream.type::=http[\"| 🌐 {stream.resolution::exists[\"\"||\"{addon.name}\"]}\"||\"\"]}{stream.type::=live[\"| 📺 {addon.name}\"||\"\"]}{stream.type::=external[\"| ↗️ {addon.name}\"||\"\"]}{service.cached::istrue[\"| ⚡ \"||\"\"]}{service.cached::isfalse[\"| ⏳ \"||\"\"]}{stream.type::=usenet[\"📰 \"||\"\"]}{stream.type::=p2p[\"🔗 \"||\"\"]}\n{stream.regexMatched::=3D[\"| {stream.regexMatched} \"||\"\"]}{stream.regexMatched::=IMAX[\"| {stream.regexMatched} \"||\"\"]}\n{stream.resolution::=2160p[\"| 4K\"||\"\"]}{stream.resolution::=1440p[\"| 2K\"||\"\"]}{stream.resolution::=1080p[\"| 1080p\"||\"\"]}{stream.resolution::=720p[\"| 720p\"||\"\"]}{stream.resolution::=576p[\"| 576p\"||\"\"]}{stream.resolution::=540p[\"| 540p\"||\"\"]}{stream.resolution::=480p[\"| 480p\"||\"\"]}{stream.resolution::=360p[\"| 360p\"||\"\"]}{stream.resolution::=240p[\"| 240p\"||\"\"]}{stream.resolution::=144p[\"| 144p\"||\"\"]}\n{stream.seScore::>0[\"| ★ {stream.seScore}\"||\"\"]}\n{stream.bitrate::exists[\"| {stream.bitrate::bitrate}\"||\"\"]}",
-        "description": "{stream.quality::exists[\"{stream.quality::title}\"||\" \"]}\n{stream.rseMatched::remove('No-RlsGroup')::exists[\"{stream.rseMatched::remove('No-RlsGroup')::join(', ')}\"||\"\"]}\n{stream.filename::~Extended[\" 🎬 [Extended Cut]\"||\"\"]}{stream.filename::~Theatrical[\" 🎬 [Theatrical Cut]\"||\"\"]}{stream.filename::~Director[\" 🎬 [Director's Cut]\"||\"\"]}{stream.filename::~DC[\" 🎬 [Director's Cut]\"||\"\"]}{stream.filename::~Ultimate[\" 🎬 [Ultimate Edition]\"||\"\"]}{stream.filename::~Special[\" 🎬 [Special Edition]\"||\"\"]}{stream.filename::~Alternate[\" 🎬 [Alternate Edition]\"||\"\"]}{stream.filename::~Redux[\" 🎬 [Redux]\"||\"\"]}\n{stream.message::exists[\"ℹ️ {stream.message}\"||\"\"]}\n{stream.encode::exists[\"🧪 {stream.encode} \"||\"\"]}{stream.visualTags::exists[\"🎨 {stream.visualTags::join(' · ')} \"||\"\"]}\n{stream.audioTags::exists[\"🎵 {stream.audioTags::join(' · ')} \"||\"\"]}{stream.audioChannels::exists[\"🎧 {stream.audioChannels}\"||\"\"]}\n{stream.size::>0[\"🗄️ {stream.size::bytes}\"||\"\"]}{stream.seeders::>0[\" · ⇋ {stream.seeders} 🌱\"||\"\"]}{stream.duration::>0[\" · {stream.duration::time}\"||\"\"]}{stream.age::exists[\" · {stream.age}\"||\"\"]}{stream.size::>0::and::stream.languageEmojis::exists[\" · \"||\"\"]}{stream.languageEmojis::exists[\"{stream.languageEmojis::join(' ')}\"||\"\"]}\n{stream.type::=External[\"\"||\"📁 {addon.name}\"]}{addon.name::=Cotonet::or::addon.name::=TugaKids[\" · 🇵🇹 Áudio em português\"||\"\"]}{stream.releaseGroup::exists[\" · {stream.releaseGroup}\"||\"\"]}{stream.indexer::exists[\" · {stream.indexer}\"||\"\"]}\n{stream.filename::exists[\"📄 {stream.filename}\"||\"\"]}"
+        "description": "{stream.quality::exists[\"{stream.quality::title}\"||\" \"]}\n{stream.rseMatched::remove('No-RlsGroup', '4K', 'FHD', 'HD', 'HDR', 'DV', 'SDR', '10bit', 'x264', 'x265', 'x266', 'TrueHD ATMOS', 'DD+ ATMOS', 'ATMOS', 'TrueHD', 'DTS X', 'DTS-HD MA', 'DTS-HD HRA', 'DTS-ES', 'DTS', 'DD+', 'DD', 'FLAC', 'AAC', 'Opus')::unique::exists[\"{stream.rseMatched::remove('No-RlsGroup', '4K', 'FHD', 'HD', 'HDR', 'DV', 'SDR', '10bit', 'x264', 'x265', 'x266', 'TrueHD ATMOS', 'DD+ ATMOS', 'ATMOS', 'TrueHD', 'DTS X', 'DTS-HD MA', 'DTS-HD HRA', 'DTS-ES', 'DTS', 'DD+', 'DD', 'FLAC', 'AAC', 'Opus')::unique::join(', ')}\"||\"\"]}\n{stream.filename::~Extended[\" 🎬 [Extended Cut]\"||\"\"]}{stream.filename::~Theatrical[\" 🎬 [Theatrical Cut]\"||\"\"]}{stream.filename::~Director[\" 🎬 [Director's Cut]\"||\"\"]}{stream.filename::~DC[\" 🎬 [Director's Cut]\"||\"\"]}{stream.filename::~Ultimate[\" 🎬 [Ultimate Edition]\"||\"\"]}{stream.filename::~Special[\" 🎬 [Special Edition]\"||\"\"]}{stream.filename::~Alternate[\" 🎬 [Alternate Edition]\"||\"\"]}{stream.filename::~Redux[\" 🎬 [Redux]\"||\"\"]}\n{stream.message::exists[\"ℹ️ {stream.message}\"||\"\"]}\n{stream.encode::exists[\"🧪 {stream.encode} \"||\"\"]}{stream.visualTags::exists[\"🎨 {stream.visualTags::join(' · ')} \"||\"\"]}\n{stream.audioTags::exists[\"🎵 {stream.audioTags::join(' · ')} \"||\"\"]}{stream.audioChannels::exists[\"🎧 {stream.audioChannels}\"||\"\"]}\n{stream.size::>0[\"🗄️ {stream.size::bytes}\"||\"\"]}{stream.seeders::>0[\" · ⇋ {stream.seeders} 🌱\"||\"\"]}{stream.duration::>0[\" · {stream.duration::time}\"||\"\"]}{stream.age::exists[\" · {stream.age}\"||\"\"]}{stream.size::>0::and::stream.languageEmojis::exists[\" · \"||\"\"]}{stream.languageEmojis::exists[\"{stream.languageEmojis::join(' ')}\"||\"\"]}\n{stream.type::=External[\"\"||\"📁 {addon.name}\"]}{addon.name::=Cotonet::or::addon.name::=TugaKids[\" · 🇵🇹 Áudio em português\"||\"\"]}{stream.releaseGroup::exists[\" · {stream.releaseGroup}\"||\"\"]}{stream.indexer::exists[\" · {stream.indexer}\"||\"\"]}\n{stream.filename::exists[\"📄 {stream.filename}\"||\"\"]}"
       }
     }
   },
@@ -1183,7 +1244,7 @@
   },
   "titleMatching": {
     "mode": "exact",
-    "similarityThreshold": 1,
+    "similarityThreshold": 0.97,
     "enabled": true,
     "requestTypes": [
       "movie",
@@ -1251,19 +1312,13 @@
     "enabled": true
   },
   "addonCategoryColors": {
-    "Streams": "blue",
-    "Torrents": "emerald",
-    "Anime Torrents": "teal",
-    "Anime Web Streams": "indigo",
-    "Web Streams": "cyan",
-    "IPTV": "indigo",
-    "One Pace": "red",
     "Tuga": "lime",
-    "Torrent": "emerald",
-    "Mix": "indigo",
+    "One Pace": "red",
+    "Torrents": "emerald",
     "HTTP": "cyan",
-    "Subs": "purple",
-    "Cinemeta": "orange"
+    "Debrid": "teal",
+    "IPTV": "indigo",
+    "Personal": "pink"
   },
   "catalogModifications": [
     {
@@ -1347,7 +1402,7 @@
       "type": "anime",
       "name": "Kitsu Trending",
       "shuffle": false,
-      "onlyOnDiscover": false,
+      "onlyOnDiscover": true,
       "enabled": true,
       "usePosterService": true,
       "hideable": true,
@@ -1360,7 +1415,7 @@
       "type": "anime",
       "name": "Kitsu Top Airing",
       "shuffle": false,
-      "onlyOnDiscover": false,
+      "onlyOnDiscover": true,
       "enabled": true,
       "usePosterService": true,
       "hideable": true,
@@ -1373,7 +1428,7 @@
       "type": "anime",
       "name": "Kitsu Highest Rated",
       "shuffle": false,
-      "onlyOnDiscover": false,
+      "onlyOnDiscover": true,
       "enabled": true,
       "usePosterService": true,
       "hideable": true,
@@ -1665,7 +1720,7 @@
     {
       "id": "970e3b0.tugakids-epoca",
       "type": "movie",
-      "name": "CotonetKids · Esta semana: Espaço",
+      "name": "CotonetKids · Tema da semana",
       "shuffle": false,
       "onlyOnDiscover": false,
       "enabled": true,
@@ -1930,18 +1985,6 @@
       "addonName": "Cinemeta"
     },
     {
-      "id": "032e3b0.anime-catalogs-search",
-      "type": "anime",
-      "name": "Search",
-      "shuffle": false,
-      "enabled": true,
-      "usePosterService": true,
-      "hideable": false,
-      "genreRequired": false,
-      "searchable": false,
-      "addonName": "Anime Catalogs"
-    },
-    {
       "id": "275e3b0.kitsu-anime-list",
       "type": "anime",
       "name": "Kitsu",
@@ -2048,6 +2091,66 @@
       "hideable": true,
       "searchable": false,
       "addonName": "SIC"
+    },
+    {
+      "id": "db1e3b0.stremverse_replays",
+      "type": "tv",
+      "name": "Replays",
+      "enabled": true
+    },
+    {
+      "id": "db1e3b0.stremverse_highlights",
+      "type": "tv",
+      "name": "Highlights",
+      "enabled": true
+    },
+    {
+      "id": "596791b.meteor-library",
+      "type": "movie",
+      "name": "Meteor - Your Media",
+      "shuffle": false,
+      "onlyOnDiscover": true,
+      "enabled": true,
+      "usePosterService": true,
+      "hideable": true,
+      "searchable": false,
+      "addonName": "Meteor"
+    },
+    {
+      "id": "596791b.meteor-library",
+      "type": "series",
+      "name": "Meteor - Your Media",
+      "shuffle": false,
+      "onlyOnDiscover": true,
+      "enabled": true,
+      "usePosterService": true,
+      "hideable": true,
+      "searchable": false,
+      "addonName": "Meteor"
+    },
+    {
+      "id": "596791b.meteor-library",
+      "type": "anime",
+      "name": "Meteor - Your Media",
+      "shuffle": false,
+      "onlyOnDiscover": true,
+      "enabled": true,
+      "usePosterService": true,
+      "hideable": true,
+      "searchable": false,
+      "addonName": "Meteor"
+    },
+    {
+      "id": "596791b.meteor-library",
+      "type": "other",
+      "name": "Meteor - Your Files",
+      "shuffle": false,
+      "onlyOnDiscover": true,
+      "enabled": true,
+      "usePosterService": true,
+      "hideable": true,
+      "searchable": false,
+      "addonName": "Meteor"
     }
   ],
   "mergedCatalogs": [
@@ -2089,7 +2192,8 @@
       "catalogIds": [
         "id=332e3b0.tugakids-movies&type=movie",
         "id=e14e3b0.cotonet_todos&type=movie",
-        "id=970e3b0.tugakids-latest&type=movie"
+        "id=970e3b0.tugakids-latest&type=movie",
+        "id=970e3b0.tugakids-epoca&type=movie"
       ],
       "enabled": true,
       "deduplicationMethods": [
@@ -2205,7 +2309,7 @@
       "type": "custom",
       "instanceId": "b90",
       "enabled": true,
-      "category": "Cinemeta",
+      "category": "meta_catalogs",
       "options": {
         "name": "Cinemeta",
         "manifestUrl": "https://v3-cinemeta.strem.io/manifest.json",
@@ -2217,76 +2321,10 @@
       }
     },
     {
-      "type": "custom",
-      "instanceId": "5c1",
-      "enabled": false,
-      "category": "meta_catalogs",
-      "options": {
-        "name": "stremio-addons.net",
-        "manifestUrl": "https://stremio-addons.net/api/manifest.json",
-        "resources": [],
-        "mediaTypes": [],
-        "timeout": 5000
-      }
-    },
-    {
-      "type": "custom",
-      "instanceId": "545",
-      "enabled": true,
-      "category": "One Pace",
-      "options": {
-        "name": "One Pace",
-        "manifestUrl": "https://onepace.arl.sh/manifest.json",
-        "timeout": 5000,
-        "resources": [],
-        "mediaTypes": [],
-        "libraryAddon": false,
-        "formatPassthrough": true,
-        "resultPassthrough": true
-      }
-    },
-    {
-      "type": "custom",
-      "instanceId": "a2c",
-      "enabled": false,
-      "category": "One Pace",
-      "options": {
-        "name": "One Pace RD Premium",
-        "manifestUrl": "https://onepace-premium.1102011.xyz/manifest.json",
-        "timeout": 5000,
-        "resources": [],
-        "mediaTypes": [],
-        "libraryAddon": false,
-        "formatPassthrough": true,
-        "resultPassthrough": true
-      }
-    },
-    {
-      "type": "anime-catalogs",
-      "instanceId": "032",
-      "enabled": true,
-      "options": {
-        "name": "Anime Catalogs",
-        "timeout": 5000,
-        "resources": [
-          "catalog"
-        ],
-        "dubbed": false,
-        "cinemeta": true,
-        "search": true,
-        "mal_catalogs": [],
-        "anidb_catalogs": [],
-        "anilist_catalogs": [],
-        "kitsu_catalogs": [],
-        "anisearch_catalogs": [],
-        "livechart_catalogs": [],
-        "notifymoe_catalogs": []
-      }
-    },
-    {
       "type": "anime-kitsu",
       "instanceId": "275",
       "enabled": true,
+      "category": "meta_catalogs",
       "options": {
         "name": "Anime Kitsu",
         "timeout": 5000,
@@ -2294,19 +2332,6 @@
           "catalog",
           "meta"
         ]
-      }
-    },
-    {
-      "type": "custom",
-      "instanceId": "f19",
-      "enabled": false,
-      "category": "meta_catalogs",
-      "options": {
-        "name": "Sagas and Marathons",
-        "manifestUrl": "https://www.figarocorso.info/stremio/manifest.json",
-        "resources": [],
-        "mediaTypes": [],
-        "timeout": 5000
       }
     },
     {
@@ -2324,6 +2349,32 @@
         "libraryAddon": false,
         "formatPassthrough": true,
         "resultPassthrough": true
+      }
+    },
+    {
+      "type": "custom",
+      "instanceId": "5c1",
+      "enabled": false,
+      "category": "meta_catalogs",
+      "options": {
+        "name": "stremio-addons.net",
+        "manifestUrl": "https://stremio-addons.net/api/manifest.json",
+        "resources": [],
+        "mediaTypes": [],
+        "timeout": 5000
+      }
+    },
+    {
+      "type": "custom",
+      "instanceId": "f19",
+      "enabled": false,
+      "category": "meta_catalogs",
+      "options": {
+        "name": "Sagas and Marathons",
+        "manifestUrl": "https://www.figarocorso.info/stremio/manifest.json",
+        "resources": [],
+        "mediaTypes": [],
+        "timeout": 5000
       }
     },
     {
@@ -2373,6 +2424,123 @@
         "mediaTypes": [],
         "timeout": 5000,
         "pinPosition": "top"
+      }
+    },
+    {
+      "type": "custom",
+      "instanceId": "970",
+      "enabled": true,
+      "category": "Tuga",
+      "options": {
+        "name": "CotonetKids",
+        "manifestUrl": "https://tvs-de-portugal.fly.dev/kids/canais,filmes,filmes-tematico:aleatoria,series/manifest.json",
+        "timeout": 15000,
+        "mediaTypes": [],
+        "libraryAddon": false,
+        "resultPassthrough": true
+      }
+    },
+    {
+      "type": "custom",
+      "instanceId": "a71",
+      "enabled": true,
+      "category": "Tuga",
+      "options": {
+        "name": "RTP Play",
+        "manifestUrl": "https://tvs-de-portugal.fly.dev/rtp/manifest.json",
+        "timeout": 15000,
+        "mediaTypes": [],
+        "libraryAddon": false,
+        "resultPassthrough": false
+      }
+    },
+    {
+      "type": "custom",
+      "instanceId": "a72",
+      "enabled": true,
+      "category": "Tuga",
+      "options": {
+        "name": "SIC",
+        "manifestUrl": "https://tvs-de-portugal.fly.dev/sic/manifest.json",
+        "timeout": 15000,
+        "mediaTypes": [],
+        "libraryAddon": false,
+        "resultPassthrough": false
+      }
+    },
+    {
+      "type": "custom",
+      "instanceId": "a73",
+      "enabled": true,
+      "category": "Tuga",
+      "options": {
+        "name": "TVI Player",
+        "manifestUrl": "https://tvs-de-portugal.fly.dev/tvi/manifest.json",
+        "timeout": 15000,
+        "mediaTypes": [],
+        "libraryAddon": false,
+        "resultPassthrough": false
+      }
+    },
+    {
+      "type": "custom",
+      "instanceId": "a74",
+      "enabled": true,
+      "category": "Tuga",
+      "options": {
+        "name": "TVs de Portugal",
+        "manifestUrl": "https://tvs-de-portugal.fly.dev/tv/manifest.json",
+        "timeout": 15000,
+        "mediaTypes": [],
+        "libraryAddon": false,
+        "resultPassthrough": false
+      }
+    },
+    {
+      "type": "custom",
+      "instanceId": "545",
+      "enabled": true,
+      "category": "One Pace",
+      "options": {
+        "name": "One Pace",
+        "manifestUrl": "https://onepace.arl.sh/manifest.json",
+        "timeout": 5000,
+        "resources": [],
+        "mediaTypes": [],
+        "libraryAddon": false,
+        "formatPassthrough": true,
+        "resultPassthrough": true
+      }
+    },
+    {
+      "type": "custom",
+      "instanceId": "a2c",
+      "enabled": false,
+      "category": "One Pace",
+      "options": {
+        "name": "One Pace RD Premium",
+        "manifestUrl": "https://onepace-premium.1102011.xyz/manifest.json",
+        "timeout": 5000,
+        "resources": [],
+        "mediaTypes": [],
+        "libraryAddon": false,
+        "formatPassthrough": true,
+        "resultPassthrough": true
+      }
+    },
+    {
+      "type": "custom",
+      "instanceId": "9d2",
+      "enabled": true,
+      "category": "One Pace",
+      "options": {
+        "name": "One Pace PT-BR Subs",
+        "manifestUrl": "https://3715ec511f6d-onepace-ptbr-addon.baby-beamup.club/manifest.json",
+        "timeout": 5000,
+        "resources": [],
+        "mediaTypes": [],
+        "libraryAddon": false,
+        "resultPassthrough": false
       }
     },
     {
@@ -2475,7 +2643,7 @@
       "type": "sootio",
       "instanceId": "0f4",
       "enabled": false,
-      "category": "Mix",
+      "category": "Torrents",
       "options": {
         "name": "Sootio",
         "timeout": 15000,
@@ -2501,48 +2669,6 @@
       }
     },
     {
-      "type": "webstreamr",
-      "instanceId": "e31",
-      "enabled": false,
-      "category": "HTTP",
-      "options": {
-        "name": "WebStreamr",
-        "timeout": 15000,
-        "resources": [
-          "stream"
-        ],
-        "url": "https://87d6a6ef6b58-webstreamrmbg.baby-beamup.club",
-        "mediaTypes": [],
-        "providers": [
-          "multi",
-          "en",
-          "de",
-          "es",
-          "fr",
-          "hi",
-          "it",
-          "mx"
-        ],
-        "includeExternalUrls": false,
-        "showErrors": false
-      }
-    },
-    {
-      "type": "hdhub",
-      "instanceId": "b4a",
-      "enabled": true,
-      "category": "HTTP",
-      "options": {
-        "name": "HdHub",
-        "timeout": 15000,
-        "resources": [
-          "stream"
-        ],
-        "mediaTypes": [],
-        "tb_only": false
-      }
-    },
-    {
       "type": "zilean",
       "instanceId": "75e",
       "enabled": false,
@@ -2552,21 +2678,6 @@
         "timeout": 5000,
         "mediaTypes": [],
         "useMultipleInstances": false
-      }
-    },
-    {
-      "type": "custom",
-      "instanceId": "7b2",
-      "enabled": false,
-      "category": "Torrents",
-      "options": {
-        "name": "LimonTorrents",
-        "manifestUrl": "https://renoviana.com.br/stremio/manifest.json",
-        "timeout": 5000,
-        "resources": [],
-        "mediaTypes": [],
-        "libraryAddon": false,
-        "resultPassthrough": false
       }
     },
     {
@@ -2651,18 +2762,118 @@
       }
     },
     {
-      "type": "custom",
-      "instanceId": "b7a",
-      "enabled": false,
-      "category": "IPTV",
+      "type": "hdhub",
+      "instanceId": "b4a",
+      "enabled": true,
+      "category": "HTTP",
       "options": {
-        "name": "Sports Streams",
-        "manifestUrl": "https://sports.highfly.dev/eyJpbmNsdWRlU3BvcnRzIjpbImJhc2tldGJhbGwiLCJmb290YmFsbCIsImFtZXJpY2FuLWZvb3RiYWxsIiwiaG9ja2V5IiwiZmlnaHQiLCJtb3Rvci1zcG9ydHMiLCJiYXNlYmFsbCIsInRlbm5pcyIsInJ1Z2J5IiwiZ29sZiIsImJpbGxpYXJkcyIsImFmbCIsImRhcnRzIiwiY3JpY2tldCIsIm90aGVyIl19/manifest.json",
+        "name": "HdHub",
         "timeout": 5000,
-        "resources": [],
+        "resources": [
+          "stream"
+        ],
         "mediaTypes": [],
-        "libraryAddon": false,
-        "resultPassthrough": false
+        "tb_only": false
+      }
+    },
+    {
+      "type": "webstreamr",
+      "instanceId": "e31",
+      "enabled": false,
+      "category": "HTTP",
+      "options": {
+        "name": "WebStreamr",
+        "timeout": 15000,
+        "resources": [
+          "stream"
+        ],
+        "url": "https://87d6a6ef6b58-webstreamrmbg.baby-beamup.club",
+        "mediaTypes": [],
+        "providers": [
+          "multi",
+          "en",
+          "de",
+          "es",
+          "fr",
+          "hi",
+          "it",
+          "mx"
+        ],
+        "includeExternalUrls": false,
+        "showErrors": false
+      }
+    },
+    {
+      "type": "seadex",
+      "instanceId": "38b",
+      "enabled": false,
+      "category": "Debrid",
+      "options": {
+        "name": "SeaDex",
+        "timeout": 5000,
+        "mediaTypes": [
+          "anime"
+        ]
+      }
+    },
+    {
+      "type": "meteor",
+      "instanceId": "596",
+      "enabled": false,
+      "category": "Debrid",
+      "options": {
+        "name": "Meteor",
+        "timeout": 15000,
+        "resources": [
+          "stream",
+          "meta",
+          "catalog"
+        ],
+        "mediaTypes": [],
+        "yourMedia": {
+          "sources": [
+            "torrent",
+            "webdl",
+            "usenet"
+          ],
+          "enabled": true,
+          "showStreams": true
+        },
+        "usenet": {
+          "enabled": true,
+          "customSearchEngines": true
+        },
+        "includeP2P": true,
+        "removeTrash": false,
+        "useMultipleInstances": true
+      }
+    },
+    {
+      "type": "knaben",
+      "instanceId": "d96",
+      "enabled": false,
+      "category": "Debrid",
+      "options": {
+        "name": "Knaben",
+        "timeout": 5000,
+        "mediaTypes": [],
+        "useMultipleInstances": false
+      }
+    },
+    {
+      "type": "neko-bt",
+      "instanceId": "f20",
+      "enabled": false,
+      "category": "Debrid",
+      "options": {
+        "name": "nekoBT",
+        "timeout": 5000,
+        "mediaTypes": [
+          "anime"
+        ],
+        "searchMode": "both",
+        "useMultipleInstances": true,
+        "leaveAutoTitleTagsInFilename": true
       }
     },
     {
@@ -2683,12 +2894,12 @@
     },
     {
       "type": "custom",
-      "instanceId": "5b0",
-      "enabled": false,
+      "instanceId": "db1",
+      "enabled": true,
       "category": "IPTV",
       "options": {
-        "name": "Meu Futebol",
-        "manifestUrl": "https://meufutebol.oneplayhd.com/manifest.json",
+        "name": "StremVerse",
+        "manifestUrl": "https://stremverse1.alwaysdata.net/manifest.json",
         "timeout": 5000,
         "resources": [],
         "mediaTypes": [],
@@ -2698,12 +2909,41 @@
     },
     {
       "type": "custom",
-      "instanceId": "db1",
+      "instanceId": "c17",
       "enabled": true,
       "category": "IPTV",
       "options": {
-        "name": "StremVerse",
-        "manifestUrl": "https://stremverse1.alwaysdata.net/manifest.json",
+        "name": "TV Portuguesa",
+        "manifestUrl": "https://tvs-de-portugal.fly.dev/portuguesa/manifest.json",
+        "timeout": 15000,
+        "mediaTypes": [],
+        "libraryAddon": false,
+        "resultPassthrough": true
+      }
+    },
+    {
+      "type": "custom",
+      "instanceId": "b7a",
+      "enabled": false,
+      "category": "IPTV",
+      "options": {
+        "name": "Sports Streams",
+        "manifestUrl": "https://sports.highfly.dev/eyJpbmNsdWRlU3BvcnRzIjpbImJhc2tldGJhbGwiLCJmb290YmFsbCIsImFtZXJpY2FuLWZvb3RiYWxsIiwiaG9ja2V5IiwiZmlnaHQiLCJtb3Rvci1zcG9ydHMiLCJiYXNlYmFsbCIsInRlbm5pcyIsInJ1Z2J5IiwiZ29sZiIsImJpbGxpYXJkcyIsImFmbCIsImRhcnRzIiwiY3JpY2tldCIsIm90aGVyIl19/manifest.json",
+        "timeout": 5000,
+        "resources": [],
+        "mediaTypes": [],
+        "libraryAddon": false,
+        "resultPassthrough": false
+      }
+    },
+    {
+      "type": "custom",
+      "instanceId": "5b0",
+      "enabled": false,
+      "category": "IPTV",
+      "options": {
+        "name": "Meu Futebol",
+        "manifestUrl": "https://meufutebol.oneplayhd.com/manifest.json",
         "timeout": 5000,
         "resources": [],
         "mediaTypes": [],
@@ -2728,14 +2968,13 @@
     },
     {
       "type": "custom",
-      "instanceId": "9d2",
-      "enabled": true,
-      "category": "One Pace",
+      "instanceId": "3c6",
+      "enabled": false,
+      "category": "IPTV",
       "options": {
-        "name": "One Pace PT-BR Subs",
-        "manifestUrl": "https://3715ec511f6d-onepace-ptbr-addon.baby-beamup.club/manifest.json",
-        "timeout": 5000,
-        "resources": [],
+        "name": "🏆 Nuvio Live Sports",
+        "manifestUrl": "https://nuviosports.xyz/eyJ0aW1lem9uZSI6IkV1cm9wZS9MaXNib24iLCJsYW5ndWFnZXMiOiJQb3J0dWd1ZXNlIn0/manifest.json",
+        "timeout": 15000,
         "mediaTypes": [],
         "libraryAddon": false,
         "resultPassthrough": false
@@ -2745,6 +2984,7 @@
       "type": "custom",
       "instanceId": "6f4",
       "enabled": true,
+      "category": "Subs",
       "options": {
         "name": "🍿 Subtitles: Extended",
         "manifestUrl": "https://popcorn-notes.lsoares.workers.dev/langs=por,eng&skip=facts,trivia,goofs,ratings,characters,recap,noises&intro=on&similar=on/manifest.json",
@@ -2800,6 +3040,25 @@
       }
     },
     {
+      "type": "subdl",
+      "instanceId": "9e6",
+      "enabled": false,
+      "category": "Subs",
+      "options": {
+        "name": "SubDL",
+        "timeout": 15000,
+        "resources": [
+          "subtitles"
+        ],
+        "language": [
+          "PT",
+          "BR_PT",
+          "EN"
+        ],
+        "hearingImpairment": "hiInclude"
+      }
+    },
+    {
       "type": "opensubtitles-v3-plus",
       "instanceId": "b7e",
       "enabled": true,
@@ -2846,198 +3105,6 @@
         "resources": [
           "subtitles"
         ]
-      }
-    },
-    {
-      "type": "custom",
-      "instanceId": "3c6",
-      "enabled": false,
-      "options": {
-        "name": "🏆 Nuvio Live Sports",
-        "manifestUrl": "https://nuviosports.xyz/eyJ0aW1lem9uZSI6IkV1cm9wZS9MaXNib24iLCJsYW5ndWFnZXMiOiJQb3J0dWd1ZXNlIn0/manifest.json",
-        "timeout": 15000,
-        "mediaTypes": [],
-        "libraryAddon": false,
-        "resultPassthrough": false
-      }
-    },
-    {
-      "type": "custom",
-      "instanceId": "c17",
-      "enabled": true,
-      "options": {
-        "name": "TV Portuguesa",
-        "manifestUrl": "https://tvs-de-portugal.fly.dev/portuguesa/manifest.json",
-        "timeout": 15000,
-        "mediaTypes": [],
-        "libraryAddon": false,
-        "resultPassthrough": true
-      }
-    },
-    {
-      "type": "custom",
-      "instanceId": "970",
-      "enabled": true,
-      "options": {
-        "name": "CotonetKids",
-        "manifestUrl": "https://tvs-de-portugal.fly.dev/kids/canais,filmes,filmes-tematico:aleatoria,series/manifest.json",
-        "timeout": 15000,
-        "mediaTypes": [],
-        "libraryAddon": false,
-        "resultPassthrough": true
-      }
-    },
-    {
-      "type": "custom",
-      "instanceId": "a71",
-      "enabled": true,
-      "options": {
-        "name": "RTP Play",
-        "manifestUrl": "https://tvs-de-portugal.fly.dev/rtp/manifest.json",
-        "timeout": 15000,
-        "mediaTypes": [],
-        "libraryAddon": false,
-        "resultPassthrough": false
-      }
-    },
-    {
-      "type": "custom",
-      "instanceId": "a72",
-      "enabled": true,
-      "options": {
-        "name": "SIC",
-        "manifestUrl": "https://tvs-de-portugal.fly.dev/sic/manifest.json",
-        "timeout": 15000,
-        "mediaTypes": [],
-        "libraryAddon": false,
-        "resultPassthrough": false
-      }
-    },
-    {
-      "type": "custom",
-      "instanceId": "a73",
-      "enabled": true,
-      "options": {
-        "name": "TVI Player",
-        "manifestUrl": "https://tvs-de-portugal.fly.dev/tvi/manifest.json",
-        "timeout": 15000,
-        "mediaTypes": [],
-        "libraryAddon": false,
-        "resultPassthrough": false
-      }
-    },
-    {
-      "type": "custom",
-      "instanceId": "a74",
-      "enabled": true,
-      "options": {
-        "name": "TVs de Portugal",
-        "manifestUrl": "https://tvs-de-portugal.fly.dev/tv/manifest.json",
-        "timeout": 15000,
-        "mediaTypes": [],
-        "libraryAddon": false,
-        "resultPassthrough": false
-      }
-    },
-    {
-      "type": "seadex",
-      "instanceId": "38b",
-      "enabled": false,
-      "category": "Debrid",
-      "options": {
-        "name": "SeaDex",
-        "timeout": 5000,
-        "mediaTypes": [
-          "anime"
-        ]
-      }
-    },
-    {
-      "type": "animetosho",
-      "instanceId": "6bb",
-      "enabled": false,
-      "category": "Debrid",
-      "options": {
-        "name": "AnimeTosho",
-        "timeout": 15000,
-        "mediaTypes": [],
-        "useMultipleInstances": true
-      }
-    },
-    {
-      "type": "meteor",
-      "instanceId": "596",
-      "enabled": false,
-      "category": "Debrid",
-      "options": {
-        "name": "Meteor",
-        "timeout": 15000,
-        "resources": [
-          "stream",
-          "meta",
-          "catalog"
-        ],
-        "mediaTypes": [],
-        "yourMedia": {
-          "sources": [
-            "torrent",
-            "webdl",
-            "usenet"
-          ],
-          "enabled": true,
-          "showStreams": true
-        },
-        "usenet": {
-          "enabled": true,
-          "customSearchEngines": true
-        },
-        "includeP2P": true,
-        "removeTrash": false,
-        "useMultipleInstances": true
-      }
-    },
-    {
-      "type": "knaben",
-      "instanceId": "d96",
-      "enabled": false,
-      "category": "Debrid",
-      "options": {
-        "name": "Knaben",
-        "timeout": 5000,
-        "mediaTypes": [],
-        "useMultipleInstances": false
-      }
-    },
-    {
-      "type": "neko-bt",
-      "instanceId": "f20",
-      "enabled": false,
-      "category": "Debrid",
-      "options": {
-        "name": "nekoBT",
-        "timeout": 5000,
-        "mediaTypes": [],
-        "searchMode": "both",
-        "useMultipleInstances": true,
-        "leaveAutoTitleTagsInFilename": true
-      }
-    },
-    {
-      "type": "subdl",
-      "instanceId": "9e6",
-      "enabled": false,
-      "options": {
-        "name": "SubDL",
-        "timeout": 15000,
-        "resources": [
-          "subtitles"
-        ],
-        "language": [
-          "PT",
-          "BR_PT",
-          "EN"
-        ],
-        "hearingImpairment": "hiInclude"
       }
     }
   ],
@@ -3140,7 +3207,7 @@
       "id": "debrid",
       "name": "Debrid",
       "enabled": true,
-      "script": "set addonName = \"AIOStreams Ângelo's Debrid Config\"\nenable presets[instanceId=\"38b\"] # SeaDex\nenable presets[instanceId=\"6bb\"] # AnimeTosho\nenable presets[instanceId=\"596\"] # Meteor\nenable presets[instanceId=\"d96\"] # Knaben\nenable presets[instanceId=\"f20\"] # nekoBT"
+      "script": "set addonName = \"AIOStreams Ângelo's Debrid Config\"\nenable presets[instanceId=\"38b\"] # SeaDex\nenable presets[instanceId=\"986\"] # Comet\nenable presets[instanceId=\"596\"] # Meteor\nenable presets[instanceId=\"d96\"] # Knaben\nenable presets[instanceId=\"f20\"] # nekoBT"
     }
   ]
 }
