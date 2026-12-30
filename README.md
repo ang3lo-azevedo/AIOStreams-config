@@ -57,17 +57,17 @@ Your instance needs AIOStreams 2.39 or newer. It may also limit how many addons 
 |---|---|
 | After credits | Whether a film has scenes during or after the credits |
 | Ready | Versions cached on your debrid service, which start right away |
+| Ready Remux | The same, in the best picture quality |
 | Ready 4K | The same, in 4K |
 | Ready 4K light | The same, in 4K under 30 Mbps, for smaller files |
 | Ready 1080p | The same, in 1080p |
-| Ready Remux | The same, in the best picture quality |
-| Top releases | The best release groups, and the best anime releases on [SeaDex](https://releases.moe) |
-| Special cuts | Director's Cut, Extended, Final Cut, IMAX and similar |
 | Ready light | Cached versions under 8 Mbps, for mobile data or slow Wi-Fi |
-| Usenet | Versions from Usenet, if you have set it up |
+| Top releases | The best release groups, and the best anime releases on [SeaDex](https://releases.moe) |
 | SeaDex | Anime releases recommended by SeaDex |
 | Dual audio | Releases with two audio languages, mostly anime |
 | Português | Portuguese audio, from Portugal or Brazil |
+| Special cuts | Director's Cut, Extended, Final Cut, IMAX and similar |
+| Usenet | Versions from Usenet, if you have set it up |
 
 They are saved in your app account, so importing a configuration doesn't add them. In the app, open **Settings → Playback → Versions**, choose **Import** under quick filters and paste this link:
 
