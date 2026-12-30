@@ -27,6 +27,13 @@
    "name": "Dragon Ball Watch Guide",
    "poster": "https://raw.githubusercontent.com/ang3lo-azevedo/AIOStreams-config/main/anime-edits/posters/dragonballguide.jpg",
    "description": "Dragon Ball without filler from start to finish: both Recuts, the TV specials, the films, Super and Daima."
+  },
+  {
+   "id": "berserkguide",
+   "type": "series",
+   "name": "Berserk Watch Guide",
+   "poster": "https://raw.githubusercontent.com/ang3lo-azevedo/AIOStreams-config/main/anime-edits/posters/berserkguide.jpg",
+   "description": "The 1997 series, then The Dark Age, its fan-animated continuation."
   }
  ]
 }

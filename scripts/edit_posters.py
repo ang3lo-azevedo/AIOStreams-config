@@ -137,6 +137,9 @@ POSTERS = {
     "bleachguide": (METAHUB.format("tt0434665"), "Bleach", "WATCH GUIDE", GUIDE),
     "hollowedbleach": (METAHUB.format("tt0434665"), "Hollowed\nBleach", "FAN EDIT", EDIT),
     "dragonballguide": (METAHUB.format("tt0088509"), "Dragon Ball", "WATCH GUIDE", GUIDE),
+    "berserkguide": (METAHUB.format("tt0318871"), "Berserk", "WATCH GUIDE", GUIDE),
+    # A fan animation, with its first episode's picture
+    "seasons/berserkguide/the_dark_age": ("https://i.ytimg.com/vi/mkTZrt7xgrU/maxresdefault.jpg", "The Dark\nAge", "FAN ANIMATION", EDIT, 0),
     "berserkkai": (METAHUB.format("tt0318871"), "Berserk\nKai", "FAN EDIT", EDIT),
 }
 
@@ -160,6 +163,7 @@ def main():
 
         def draw(item):
             name, (url, title, small, colour, *cut) = item
+            (OUT / name).parent.mkdir(parents=True, exist_ok=True)
             lines = title.count("\n") + 1
             size = min(84, int(690 / max(map(len, title.split("\n")))))
             # The panel covers the show's own logo, which most posters have there
@@ -243,7 +247,7 @@ def main():
             urls = {*COVERS.values(), *still.values(), DBZ_SHEET, DB_GUIDE, Z_LOGO} | {p[0] for p in [*POSTERS.values(), *READY.values(), *SEASONS.values()]} | {u for images, _ in ART.values() for u in images}
             art = dict(pool.map(fetch, urls))
             for make, edits in ((draw, POSTERS), (compose, ART), (copy, READY), (seasons, SEASONS), (cover, COVERS), (saga, SAGAS), (scenes, SCENES)):
-                list(pool.map(make, ((k, v) for k, v in edits.items() if not sys.argv[1:] or k.split("/")[0] in sys.argv[1:])))
+                list(pool.map(make, ((k, v) for k, v in edits.items() if not sys.argv[1:] or {*k.split("/")} & {*sys.argv[1:]})))
 
 
 if __name__ == "__main__":

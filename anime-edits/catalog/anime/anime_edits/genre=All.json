@@ -120,6 +120,13 @@
    "description": "Black Clover without filler: the edit up to the Seabed Temple for now, then the original episodes."
   },
   {
+   "id": "berserkguide",
+   "type": "series",
+   "name": "Berserk Watch Guide",
+   "poster": "https://raw.githubusercontent.com/ang3lo-azevedo/AIOStreams-config/main/anime-edits/posters/berserkguide.jpg",
+   "description": "The 1997 series, then The Dark Age, its fan-animated continuation."
+  },
+  {
    "id": "berserkkai",
    "type": "series",
    "name": "Berserk Kai",

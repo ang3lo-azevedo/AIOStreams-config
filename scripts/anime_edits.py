@@ -50,10 +50,11 @@ EDITS = {
         ("blackcloverpace", "Black Clover Pace", POSTER.format("blackcloverpace"), "Black Clover without filler: the edit up to the Seabed Temple for now, then the original episodes."),
     ],
     "Berserk": [
+        ("berserkguide", "Berserk Watch Guide", POSTER.format("berserkguide"), "The 1997 series, then The Dark Age, its fan-animated continuation."),
         ("berserkkai", "Berserk Kai", POSTER.format("berserkkai"), "Berserk closer to the manga, from all its adaptations put together. English dub."),
     ],
 }  # fmt: skip
-GUIDES = ("opguide", "narutoguide", "bleachguide", "dragonballguide")
+GUIDES = ("opguide", "narutoguide", "bleachguide", "dragonballguide", "berserkguide")
 
 # The guide has these as episodes, as One Pace released them too, so they aren't among its films
 # (IMDb id, name, year, rating, description, the film it goes next to, 0 for before it or 1 for after)
