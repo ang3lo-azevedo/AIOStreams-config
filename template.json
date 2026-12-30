@@ -44,6 +44,13 @@
         "required": false
       },
       {
+        "id": "addon_ac0",
+        "name": "Anime Edits link",
+        "description": "Optional. Set it up at https://raw.githubusercontent.com and paste your manifest link. Leave it empty to go without this addon.",
+        "type": "url",
+        "required": false
+      },
+      {
         "id": "addon_296",
         "name": "SubSource API key",
         "description": "Optional. Leave it empty to go without this addon.",
@@ -58,7 +65,7 @@
         "required": false
       }
     ],
-    "version": "2026.1230.1"
+    "version": "2026.1230.2"
   },
   "config": {
     "showChanges": true,
@@ -811,11 +818,24 @@
         "addonName": "Anime Kitsu"
       },
       {
+        "id": "ac0e3b0.anime_edits",
+        "type": "anime",
+        "name": "Anime Edits",
+        "shuffle": false,
+        "onlyOnDiscover": false,
+        "enabled": true,
+        "usePosterService": false,
+        "hideable": false,
+        "genreRequired": true,
+        "searchable": false,
+        "addonName": "Anime Edits"
+      },
+      {
         "id": "aiostreams.merged.1779216186439",
         "type": "anime",
         "name": "One Pace",
         "shuffle": false,
-        "onlyOnDiscover": true,
+        "onlyOnSearch": true,
         "enabled": true,
         "usePosterService": false,
         "hideable": true,
@@ -866,7 +886,7 @@
         "name": "Naruto Watch Guide",
         "shuffle": false,
         "onlyOnDiscover": true,
-        "enabled": true,
+        "enabled": false,
         "usePosterService": false,
         "hideable": true,
         "genreRequired": false,
@@ -879,7 +899,7 @@
         "name": "Naruto Resealed",
         "shuffle": false,
         "onlyOnDiscover": true,
-        "enabled": true,
+        "enabled": false,
         "usePosterService": false,
         "hideable": true,
         "genreRequired": false,
@@ -892,7 +912,7 @@
         "name": "NaruCannon Recut",
         "shuffle": false,
         "onlyOnDiscover": true,
-        "enabled": true,
+        "enabled": false,
         "usePosterService": false,
         "hideable": true,
         "genreRequired": false,
@@ -900,17 +920,95 @@
         "addonName": "Naruto Recut"
       },
       {
-        "id": "ac2e3b0.bleach_paced_catalog",
+        "id": "ac2e3b0.bleachguide",
         "type": "series",
-        "name": "Bleach Concentrated + Hollowed",
+        "name": "Bleach Watch Guide",
         "shuffle": false,
         "onlyOnDiscover": true,
-        "enabled": true,
+        "enabled": false,
         "usePosterService": false,
         "hideable": true,
         "genreRequired": false,
         "searchable": false,
-        "addonName": "Bleach Concentrated + Hollowed"
+        "addonName": "Bleach Recut"
+      },
+      {
+        "id": "ac2e3b0.concentratedbleach",
+        "type": "series",
+        "name": "Concentrated Bleach",
+        "shuffle": false,
+        "onlyOnDiscover": true,
+        "enabled": false,
+        "usePosterService": false,
+        "hideable": true,
+        "genreRequired": false,
+        "searchable": false,
+        "addonName": "Bleach Recut"
+      },
+      {
+        "id": "ac2e3b0.hollowedbleach",
+        "type": "series",
+        "name": "Hollowed Bleach",
+        "shuffle": false,
+        "onlyOnDiscover": true,
+        "enabled": false,
+        "usePosterService": false,
+        "hideable": true,
+        "genreRequired": false,
+        "searchable": false,
+        "addonName": "Bleach Recut"
+      },
+      {
+        "id": "ac3e3b0.dragonballguide",
+        "type": "series",
+        "name": "Dragon Ball Watch Guide",
+        "shuffle": false,
+        "onlyOnDiscover": true,
+        "enabled": false,
+        "usePosterService": false,
+        "hideable": true,
+        "genreRequired": false,
+        "searchable": false,
+        "addonName": "Dragon Ball Recut"
+      },
+      {
+        "id": "ac3e3b0.dragonballrecut",
+        "type": "series",
+        "name": "Dragon Ball Recut",
+        "shuffle": false,
+        "onlyOnDiscover": true,
+        "enabled": false,
+        "usePosterService": false,
+        "hideable": true,
+        "genreRequired": false,
+        "searchable": false,
+        "addonName": "Dragon Ball Recut"
+      },
+      {
+        "id": "ac3e3b0.dragonballzrecut",
+        "type": "series",
+        "name": "Dragon Ball Z Recut",
+        "shuffle": false,
+        "onlyOnDiscover": true,
+        "enabled": false,
+        "usePosterService": false,
+        "hideable": true,
+        "genreRequired": false,
+        "searchable": false,
+        "addonName": "Dragon Ball Recut"
+      },
+      {
+        "id": "ac3e3b0.dragonballkaizcut",
+        "type": "series",
+        "name": "Dragon Ball Kai Z-Cut",
+        "shuffle": false,
+        "onlyOnDiscover": true,
+        "enabled": false,
+        "usePosterService": false,
+        "hideable": true,
+        "genreRequired": false,
+        "searchable": false,
+        "addonName": "Dragon Ball Recut"
       },
       {
         "id": "545e3b0.seriesCatalog",
@@ -2040,6 +2138,23 @@
         }
       },
       {
+        "__if": "inputs.addon_ac0",
+        "type": "custom",
+        "instanceId": "ac0",
+        "enabled": true,
+        "category": "Anime cuts",
+        "options": {
+          "name": "Anime Edits",
+          "manifestUrl": "{{inputs.addon_ac0}}",
+          "timeout": 15000,
+          "resources": [],
+          "mediaTypes": [],
+          "libraryAddon": false,
+          "formatPassthrough": false,
+          "resultPassthrough": false
+        }
+      },
+      {
         "type": "custom",
         "instanceId": "ac1",
         "enabled": true,
@@ -2061,8 +2176,8 @@
         "enabled": true,
         "category": "Anime cuts",
         "options": {
-          "name": "Bleach Concentrated + Hollowed",
-          "manifestUrl": "https://haidangvu3.github.io/bleach-paced-stremio/manifest.json",
+          "name": "Bleach Recut",
+          "manifestUrl": "https://ang3lo-azevedo.github.io/bleach-recut-addon/manifest.json",
           "timeout": 15000,
           "resources": [],
           "mediaTypes": [],
@@ -2077,14 +2192,14 @@
         "enabled": true,
         "category": "Anime cuts",
         "options": {
-          "name": "SelectaVision (Dragon Ball)",
-          "manifestUrl": "https://edersonff.github.io/selecta-vision-stremio/manifest.json",
+          "name": "Dragon Ball Recut",
+          "manifestUrl": "https://ang3lo-azevedo.github.io/dragon-ball-recut-addon/manifest.json",
           "timeout": 15000,
           "resources": [],
           "mediaTypes": [],
           "libraryAddon": false,
           "formatPassthrough": false,
-          "resultPassthrough": true
+          "resultPassthrough": false
         }
       },
       {

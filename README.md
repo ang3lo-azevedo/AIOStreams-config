@@ -125,9 +125,10 @@ Quick filters added by link update themselves.
 
 | Addon | Main | Free |
 |---|:-:|:-:|
+| Anime Edits | 🔑 | 🔑 |
 | Naruto Recut | ✅ | ✅ |
-| Bleach Concentrated + Hollowed | ✅ | ✅ |
-| SelectaVision (Dragon Ball) | ✅ | ✅ |
+| Bleach Recut | ✅ | ✅ |
+| Dragon Ball Recut | ✅ | ✅ |
 
 ### Torrents and Usenet
 
