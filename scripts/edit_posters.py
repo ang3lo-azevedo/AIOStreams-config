@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Write anime-edits/posters/: the edit's own poster, one made from its logo or banner, or else the
-show's poster with the edit's name on it, as many edits share one.
+show's poster with the edit's name on it, as many edits share one. The posters of the seasons, from the
+edits' sheets, go in posters/seasons/; the addons find them there by the arc's name.
 
 Run it after adding an edit to READY, ART or POSTERS, then scripts/anime_edits.py. Needs Nix, for ImageMagick and the font:
 nix shell nixpkgs#imagemagick -c python3 -I scripts/edit_posters.py
@@ -22,6 +23,7 @@ METAHUB = "https://images.metahub.space/poster/medium/{}/img"
 GUIDE, EDIT = "#f5b301", "#ff5a4f"
 
 CLOVER_SHEET = "https://docs.google.com/spreadsheets/d/1e7wgCg3vmj5NYSpe0zU7IINaTPAw898aahlGJAmCI28/export?format=xlsx"
+NARUCANNON_SHEET = "https://docs.google.com/spreadsheets/d/1_oOiH5PpxXkjzI5hr3Y1me1jP8tzgiuenajIH6cjs_E/export?format=xlsx"
 CONCENTRATED = "https://vexxxel.github.io/Concentrated_Bleach/images/"
 
 # id in its addon -> poster made for the edit, with its MD5 if it's inside a sheet, which renames its images
@@ -29,6 +31,36 @@ READY = {
     "narutoresealed": (CONCENTRATED + "Naruto-Resealed.webp", None),
     "concentratedbleach": (CONCENTRATED + "image.png", None),
     "blackcloverpace": (CLOVER_SHEET, "cc769bb61fc532a859c7f93f4c8e10ee"),
+}
+# id in its addon -> its sheet, and the MD5 of each arc's image there
+SEASONS = {
+    "blackcloverpace": (CLOVER_SHEET, {
+        "magic_knights_entrance": "3b27430987df47fe3b985d9778e25fbd",
+        "dungeon_exploration": "ccdb69efdd238603d8fcc26b7be976cc",
+        "royal_capital_assault": "e816935f4770ed3536f08c46b42776ee",
+        "eye_of_the_midnight_sun_encounter": "2f494bd35a548da8a73806b1ba738624",
+        "seabed_temple": "3ee27e1db9e2eb73f26a3f64958e9db8",
+        "witches_forest": "71216344579dae92bac762e0ddce9be7",
+        "royal_knights": "679de04acc362494197b8532c88a4c9a",
+        "elf_reincarnation": "8c885cd59165a53565b3d215db1402b4",
+        "heart_kingdom_joint_struggle": "511a7f2f31912890ac6208b9abb08ee1",
+        "spade_kingdom_raid": "e191bd5cb22e89dca1a8e1da4396bb0d",
+    }),
+    "narutorecut": (NARUCANNON_SHEET, {
+        "land_of_waves": "fffb37bb53c840c2acd9fec8886672bf",
+        "chunin_exams": "12e80b18272f914e25b351a745dadbb5",
+        "search_for_tsunade": "9abcc89a377516f0a4116eae4561a1bf",
+        "sasuke_retrieval_mission": "a7d7e8f073a65de74b4432697e379cf7",
+        "kakashi_chronicles": "2a7b48bf49d03d08eb055fce869c958c",
+        "kazekage_rescue_mission": "deeb114c2c405675182e441a21718e51",
+        "tenchi_bridge_mission": "0bb8fb851f21a1d4ab4d1f792dec1c7e",
+        "akatsuki_suppression_mission": "23796b34689fb3c7e911c30d349ee6b8",
+        "itachi_pursuit_mission": "e0288779a7688e8bb02b18f8b74e9581",
+        "pains_assault": "118b0d74b9ed98caff6b8affa3ef2606",
+        "five_kage_summit": "5a0b791fddfe1d4ffdc0e9231880a0d8",
+        "fourth_great_ninja_war": "669b6cf4586cab552ee3a806b8eec167",
+        "sarada_uchiha": "9303a001c321b01989dff71c905ccbff",
+    }),
 }
 # id in its addon -> images, and how ImageMagick makes a poster of them
 ART = {
@@ -106,20 +138,30 @@ def main():
             command = [shapes.get(a) or a.format(*(art[i] for i in images)) for a in recipe.split()]
             subprocess.run(["magick", *command, "-strip", "-quality", "88", OUT / f"{name}.jpg"], check=True)
 
+        def inside_sheet(url):
+            sheet = zipfile.ZipFile(io.BytesIO(art[url].read_bytes()))
+            return {hashlib.md5(data).hexdigest(): data for data in (sheet.read(n) for n in sheet.namelist() if "/media/" in n)}
+
+        def seasons(item):
+            name, (url, arcs) = item
+            images = inside_sheet(url)
+            (OUT / "seasons" / name).mkdir(parents=True, exist_ok=True)
+            for arc, inside in arcs.items():
+                command = ["magick", "-", "-resize", "500x750", "-background", "white", "-gravity", "center", "-extent", "500x750"]
+                subprocess.run([*command, "-strip", "-quality", "88", OUT / "seasons" / name / f"{arc}.jpg"], input=images[inside], check=True)
+
         def copy(item):
             name, (url, inside) = item
             file = art[url]
             if inside:
                 file = Path(folder) / name
-                sheet = zipfile.ZipFile(io.BytesIO(art[url].read_bytes()))
-                images = {hashlib.md5(data).hexdigest(): data for data in (sheet.read(n) for n in sheet.namelist() if "/media/" in n)}
-                file.write_bytes(images[inside])
+                file.write_bytes(inside_sheet(url)[inside])
             subprocess.run(["magick", file, "-resize", "500x750^", "-gravity", "center", "-extent", "500x750", "-strip", "-quality", "88", OUT / f"{name}.jpg"], check=True)
 
         with ThreadPoolExecutor(4) as pool:
-            urls = {p[0] for p in [*POSTERS.values(), *READY.values()]} | {u for images, _ in ART.values() for u in images}
+            urls = {p[0] for p in [*POSTERS.values(), *READY.values(), *SEASONS.values()]} | {u for images, _ in ART.values() for u in images}
             art = dict(pool.map(fetch, urls))
-            for make, edits in ((draw, POSTERS), (compose, ART), (copy, READY)):
+            for make, edits in ((draw, POSTERS), (compose, ART), (copy, READY), (seasons, SEASONS)):
                 list(pool.map(make, ((k, v) for k, v in edits.items() if k in (sys.argv[1:] or edits))))
 
 
