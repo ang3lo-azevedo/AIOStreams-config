@@ -53,14 +53,30 @@ EDITS = {
 }  # fmt: skip
 GUIDES = ("opguide", "narutoguide", "bleachguide", "dragonballguide")
 
+# The guide has it as an episode, as One Pace released it too, so it isn't among the guide's films
+FAN_LETTER = {
+    "id": "tt33998607",
+    "type": "movie",
+    "name": "TV Special 14 - One Piece Fan Letter (2024)",
+    "poster": METAHUB.format("tt33998607"),
+    "background": "https://images.metahub.space/background/medium/tt33998607/img",
+    "description": 'Watch after "Return to Sabaody 03 - Dive, Dive, Dive!"\n2024 special directed by Megumi Ishitani, from the novel Straw Hat Stories.',
+    "releaseInfo": "2024",
+    "imdbRating": "9.2",
+}
+BEFORE_FAN_LETTER = "tt5098548"  # 3D2Y
+
 
 def films():
-    """The films in the One Pace Viewing Guide, in its order."""
+    """The films in the One Pace Viewing Guide, in its order, with Fan Letter."""
     request = urllib.request.Request(f"{GUIDE}/catalog/movie/opguide-films.json", headers={"User-Agent": "Mozilla/5.0"})
     with urllib.request.urlopen(request, timeout=30) as response:
         found = json.load(response)["metas"]
     if not found:
         raise SystemExit("the guide has no films")
+    ids = [film["id"] for film in found]
+    if FAN_LETTER["id"] not in ids:
+        found.insert(ids.index(BEFORE_FAN_LETTER) + 1 if BEFORE_FAN_LETTER in ids else len(found), FAN_LETTER)
     return found
 
 
