@@ -128,6 +128,7 @@ ADDON_PAGES = {
     "One Pace Viewing Guide": "https://ang3lo-azevedo.github.io/one-pace-viewing-guide/",
     "Fun Pace": "https://github.com/ang3lo-azevedo/fun-pace-addon",
     "Anime Edits": "https://github.com/ang3lo-azevedo/AIOStreams-config/tree/main/anime-edits",
+    "Anime Edits Search": "https://github.com/ang3lo-azevedo/one-pace-viewing-guide/tree/main/worker",
     "Naruto Recut": "https://github.com/ang3lo-azevedo/naruto-recut-addon",
     "Bleach Recut": "https://github.com/ang3lo-azevedo/bleach-recut-addon",
     "Dragon Ball Recut": "https://github.com/ang3lo-azevedo/dragon-ball-recut-addon",
