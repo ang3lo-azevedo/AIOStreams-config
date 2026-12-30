@@ -5,7 +5,7 @@
    "type": "series",
    "name": "Naruto Watch Guide",
    "poster": "https://raw.githubusercontent.com/ang3lo-azevedo/AIOStreams-config/main/anime-edits/posters/narutoguide.jpg",
-   "description": "Naruto without filler from start to finish: Naruto Resealed, NaruCannon Recut, The Last and Sarada Uchiha."
+   "description": "Naruto without filler from start to finish: Naruto Resealed, NaruCannon Recut, The Last, Sarada Uchiha and BoruCut."
   },
   {
    "id": "narutoresealed",
@@ -20,6 +20,13 @@
    "name": "NaruCannon Recut",
    "poster": "https://raw.githubusercontent.com/ang3lo-azevedo/AIOStreams-config/main/anime-edits/posters/narutorecut.jpg",
    "description": "All of Naruto and Shippuden without filler, in regular-length episodes."
+  },
+  {
+   "id": "borucut",
+   "type": "series",
+   "name": "BoruCut",
+   "poster": "https://raw.githubusercontent.com/ang3lo-azevedo/AIOStreams-config/main/anime-edits/posters/borucut.jpg",
+   "description": "Boruto with only what is in the manga, in Japanese. Three episodes of the last arc are missing for now."
   }
  ]
 }

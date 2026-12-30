@@ -134,6 +134,7 @@ ADDON_PAGES = {
     "Dragon Ball Recut": "https://github.com/ang3lo-azevedo/dragon-ball-recut-addon",
     "Black Clover Pace": "https://github.com/ang3lo-azevedo/black-clover-pace-addon",
     "Berserk Kai": "https://github.com/ang3lo-azevedo/berserk-kai-addon",
+    "Anime Recuts": "https://github.com/ang3lo-azevedo/anime-recuts-addon",
     "StremThru Torz": "https://github.com/MunifTanjim/stremthru",
     "Comet": "https://github.com/g0ldyy/comet",
     "SeaDex": "https://releases.moe",

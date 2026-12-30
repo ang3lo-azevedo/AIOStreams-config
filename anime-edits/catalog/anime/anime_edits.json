@@ -47,7 +47,7 @@
    "type": "series",
    "name": "Naruto Watch Guide",
    "poster": "https://raw.githubusercontent.com/ang3lo-azevedo/AIOStreams-config/main/anime-edits/posters/narutoguide.jpg",
-   "description": "Naruto without filler from start to finish: Naruto Resealed, NaruCannon Recut, The Last and Sarada Uchiha."
+   "description": "Naruto without filler from start to finish: Naruto Resealed, NaruCannon Recut, The Last, Sarada Uchiha and BoruCut."
   },
   {
    "id": "narutoresealed",
@@ -62,6 +62,13 @@
    "name": "NaruCannon Recut",
    "poster": "https://raw.githubusercontent.com/ang3lo-azevedo/AIOStreams-config/main/anime-edits/posters/narutorecut.jpg",
    "description": "All of Naruto and Shippuden without filler, in regular-length episodes."
+  },
+  {
+   "id": "borucut",
+   "type": "series",
+   "name": "BoruCut",
+   "poster": "https://raw.githubusercontent.com/ang3lo-azevedo/AIOStreams-config/main/anime-edits/posters/borucut.jpg",
+   "description": "Boruto with only what is in the manga, in Japanese. Three episodes of the last arc are missing for now."
   },
   {
    "id": "bleachguide",
@@ -132,6 +139,27 @@
    "name": "Berserk Kai",
    "poster": "https://raw.githubusercontent.com/ang3lo-azevedo/AIOStreams-config/main/anime-edits/posters/berserkkai.jpg",
    "description": "Berserk closer to the manga, from all its adaptations put together. English dub."
+  },
+  {
+   "id": "yuyuhakushopace",
+   "type": "series",
+   "name": "Yu Yu Hakusho Pace",
+   "poster": "https://raw.githubusercontent.com/ang3lo-azevedo/AIOStreams-config/main/anime-edits/posters/yuyuhakushopace.jpg",
+   "description": "All of Yu Yu Hakusho without filler and padding, with the three OVAs. English dub."
+  },
+  {
+   "id": "unpadunluck",
+   "type": "series",
+   "name": "Unpad Undead Unluck",
+   "poster": "https://raw.githubusercontent.com/ang3lo-azevedo/AIOStreams-config/main/anime-edits/posters/unpadunluck.jpg",
+   "description": "Undead Unluck without recaps, repeated scenes and padding, subbed or dubbed."
+  },
+  {
+   "id": "fistrecut",
+   "type": "series",
+   "name": "Fist of the North Star Recut",
+   "poster": "https://raw.githubusercontent.com/ang3lo-azevedo/AIOStreams-config/main/anime-edits/posters/fistrecut.jpg",
+   "description": "The first series without what was not in the manga, 76 episodes instead of 109."
   }
  ]
 }

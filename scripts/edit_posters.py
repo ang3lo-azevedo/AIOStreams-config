@@ -25,6 +25,7 @@ GUIDE, EDIT = "#f5b301", "#ff5a4f"
 
 CLOVER_SHEET = "https://docs.google.com/spreadsheets/d/1e7wgCg3vmj5NYSpe0zU7IINaTPAw898aahlGJAmCI28/export?format=xlsx"
 NARUCANNON_SHEET = "https://docs.google.com/spreadsheets/d/1_oOiH5PpxXkjzI5hr3Y1me1jP8tzgiuenajIH6cjs_E/export?format=xlsx"
+YUYU_SHEET = "https://docs.google.com/spreadsheets/d/11m6y0ykpXkUkm4uqsGKKsxlafZnB1fcOfascTybTH7w/export?format=xlsx"
 CONCENTRATED = "https://vexxxel.github.io/Concentrated_Bleach/images/"
 
 # id in its addon -> poster made for the edit, with its MD5 if it's inside a sheet, which renames its images
@@ -62,6 +63,13 @@ SEASONS = {
         "fourth_great_ninja_war": "669b6cf4586cab552ee3a806b8eec167",
         "sarada_uchiha": "9303a001c321b01989dff71c905ccbff",
     }),
+    "yuyuhakushopace": (YUYU_SHEET, {
+        "spirit_detective": "83ea914904a6822a3e526e7a9835c4bc",
+        "dark_tournament": "df0bbc396132dcb9a1ba08409f102161",
+        "chapter_black": "83af4a7515b70c59842cf8864a633d92",
+        "three_kings": "584477850afcb98faf904712962b65a9",
+        "ovas": "0e2bec3c688b94631aa338114cc3dba2",
+    }),
 }
 DBR_SHEET = "https://docs.google.com/spreadsheets/d/1zgU-8g85YH4Ml4YQNESm0D_oZzbMbgn5SiEDRC5_YDw/export?format=xlsx"
 DBZ_SHEET = "https://docs.google.com/spreadsheets/d/1YLHNitsS3GD5rJ2L8ZF-EAm-wZBFApwO6Nr_NMTyWCM/export?format=xlsx"
@@ -79,6 +87,15 @@ COVERS = {
     "berserkkai/the_golden_age_saga": MANGA + "801513ba-a712-498c-8f57-cae55b38cc92/fdca00ea-d95b-45f7-86bb-1ed502430c2f.jpg",
     "berserkkai/hundred_year_war_saga": MANGA + "801513ba-a712-498c-8f57-cae55b38cc92/7b4ce148-e8be-48fc-b0e2-4bc7964c3982.jpg",
     "berserkkai/the_eclipse_saga": MANGA + "801513ba-a712-498c-8f57-cae55b38cc92/fa1054c3-d0db-4c41-b7f5-79b240473b7b.jpg",
+    "borucut/versus_momoshiki": MANGA + "46e530ce-0766-4cbd-b005-5e6fb0ba5e71/a8ce3664-93cb-478d-8782-b65fdc5c5bf3.jpg",
+    "borucut/mujina_bandits": MANGA + "46e530ce-0766-4cbd-b005-5e6fb0ba5e71/deffdd18-b195-4452-9e6c-1fc434263d30.jpg",
+    "borucut/ao": MANGA + "46e530ce-0766-4cbd-b005-5e6fb0ba5e71/f094c4d2-8172-4243-b1f0-ff9c4ec2aab4.jpg",
+    "borucut/kawaki": MANGA + "46e530ce-0766-4cbd-b005-5e6fb0ba5e71/0ebf42b4-4e86-416c-8fb4-f7112d5b25b1.jpg",
+    "borucut/code_assault": MANGA + "46e530ce-0766-4cbd-b005-5e6fb0ba5e71/a5d2cf85-44d0-4845-9f01-1eabd1f8c6fc.jpg",
+    "fistrecut/part_1": MANGA + "75251a47-952c-4e38-b1c6-3572b9bfd481/4e4980c9-f07e-4d94-9f99-2104010906ef.jpg",
+    "fistrecut/part_2": MANGA + "75251a47-952c-4e38-b1c6-3572b9bfd481/1cd5320b-a90c-40a5-8b02-acd3aaedaf39.jpg",
+    "fistrecut/part_3": MANGA + "75251a47-952c-4e38-b1c6-3572b9bfd481/dc0524d8-7ff4-4d75-8d53-b58a5a1e1ef4.jpg",
+    "fistrecut/part_4": MANGA + "75251a47-952c-4e38-b1c6-3572b9bfd481/f5a4dc79-da07-4ccd-8788-51253e3197e6.jpg",
 }
 # folder/arc -> MD5 of a character in Dragon Ball Z Recut's sheet, and the colours behind; under the edit's logo
 SAGAS = {
@@ -141,6 +158,10 @@ POSTERS = {
     # A fan animation, with its first episode's picture
     "seasons/berserkguide/the_dark_age": ("https://i.ytimg.com/vi/mkTZrt7xgrU/maxresdefault.jpg", "The Dark\nAge", "FAN ANIMATION", EDIT, 0),
     "berserkkai": (METAHUB.format("tt0318871"), "Berserk\nKai", "FAN EDIT", EDIT),
+    "borucut": (METAHUB.format("tt6342474"), "BoruCut", "FAN EDIT", EDIT),
+    "yuyuhakushopace": (METAHUB.format("tt0185133"), "Yu Yu Hakusho\nPace", "FAN EDIT", EDIT),
+    "unpadunluck": (METAHUB.format("tt21927720"), "Unpad\nUndead Unluck", "FAN EDIT", EDIT),
+    "fistrecut": (METAHUB.format("tt0091211"), "Fist of the\nNorth Star\nRecut", "FAN EDIT", EDIT),
 }
 
 

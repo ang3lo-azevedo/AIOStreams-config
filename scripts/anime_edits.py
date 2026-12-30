@@ -31,9 +31,10 @@ EDITS = {
         ("funpace", "Fun Pace", POSTER.format("funpace"), "One Piece's filler arcs, cut to fit between One Pace's."),
     ],
     "Naruto": [
-        ("narutoguide", "Naruto Watch Guide", POSTER.format("narutoguide"), "Naruto without filler from start to finish: Naruto Resealed, NaruCannon Recut, The Last and Sarada Uchiha."),
+        ("narutoguide", "Naruto Watch Guide", POSTER.format("narutoguide"), "Naruto without filler from start to finish: Naruto Resealed, NaruCannon Recut, The Last, Sarada Uchiha and BoruCut."),
         ("narutoresealed", "Naruto Resealed", POSTER.format("narutoresealed"), "The first arc, Land of Waves, with both audio tracks."),
         ("narutorecut", "NaruCannon Recut", POSTER.format("narutorecut"), "All of Naruto and Shippuden without filler, in regular-length episodes."),
+        ("borucut", "BoruCut", POSTER.format("borucut"), "Boruto with only what is in the manga, in Japanese. Three episodes of the last arc are missing for now."),
     ],
     "Bleach": [
         ("bleachguide", "Bleach Watch Guide", POSTER.format("bleachguide"), "Bleach without filler from start to finish: Concentrated Bleach, Hollowed Bleach and Thousand-Year Blood War."),
@@ -52,6 +53,15 @@ EDITS = {
     "Berserk": [
         ("berserkguide", "Berserk Watch Guide", POSTER.format("berserkguide"), "The 1997 series, then The Dark Age, its fan-animated continuation."),
         ("berserkkai", "Berserk Kai", POSTER.format("berserkkai"), "Berserk closer to the manga, from all its adaptations put together. English dub."),
+    ],
+    "Yu Yu Hakusho": [
+        ("yuyuhakushopace", "Yu Yu Hakusho Pace", POSTER.format("yuyuhakushopace"), "All of Yu Yu Hakusho without filler and padding, with the three OVAs. English dub."),
+    ],
+    "Undead Unluck": [
+        ("unpadunluck", "Unpad Undead Unluck", POSTER.format("unpadunluck"), "Undead Unluck without recaps, repeated scenes and padding, subbed or dubbed."),
+    ],
+    "Fist of the North Star": [
+        ("fistrecut", "Fist of the North Star Recut", POSTER.format("fistrecut"), "The first series without what was not in the manga, 76 episodes instead of 109."),
     ],
 }  # fmt: skip
 GUIDES = ("opguide", "narutoguide", "bleachguide", "dragonballguide", "berserkguide")
