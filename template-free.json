@@ -31,13 +31,6 @@
         "required": false
       },
       {
-        "id": "addon_a2c",
-        "name": "One Pace RD Premium link",
-        "description": "Optional. Set it up at https://onepace-premium.1102011.xyz and paste your manifest link. Leave it empty to go without this addon.",
-        "type": "url",
-        "required": false
-      },
-      {
         "id": "addon_296",
         "name": "SubSource API key",
         "description": "Optional. Leave it empty to go without this addon.",
@@ -52,7 +45,7 @@
         "required": false
       }
     ],
-    "version": "2026.1229.3"
+    "version": "2026.1230.0"
   },
   "config": {
     "formatter": {
@@ -60,7 +53,7 @@
       "definitions": {
         "custom": {
           "name": "{stream.proxied::istrue[\"| 🛡️ \"||\"\"]}{stream.library::istrue[\"| ☁️ \"||\"\"]}\n{stream.type::=http[\"| 🌐 {stream.resolution::exists[\"\"||\"{addon.name}\"]}\"||\"\"]}{stream.type::=live[\"| 📺 {addon.name}\"||\"\"]}{stream.type::=external[\"| ↗️ {addon.name}\"||\"\"]}{service.cached::istrue[\"| ⚡ \"||\"\"]}{service.cached::isfalse[\"| ⏳ \"||\"\"]}{stream.type::=usenet[\"📰 \"||\"\"]}{stream.type::=p2p[\"🔗 \"||\"\"]}\n{stream.regexMatched::=3D[\"| {stream.regexMatched} \"||\"\"]}{stream.regexMatched::=IMAX[\"| {stream.regexMatched} \"||\"\"]}\n{stream.resolution::=2160p[\"| 4K\"||\"\"]}{stream.resolution::=1440p[\"| 2K\"||\"\"]}{stream.resolution::=1080p[\"| 1080p\"||\"\"]}{stream.resolution::=720p[\"| 720p\"||\"\"]}{stream.resolution::=576p[\"| 576p\"||\"\"]}{stream.resolution::=540p[\"| 540p\"||\"\"]}{stream.resolution::=480p[\"| 480p\"||\"\"]}{stream.resolution::=360p[\"| 360p\"||\"\"]}{stream.resolution::=240p[\"| 240p\"||\"\"]}{stream.resolution::=144p[\"| 144p\"||\"\"]}\n{stream.seScore::>0[\"| ★ {stream.seScore}\"||\"\"]}\n{stream.bitrate::exists[\"| {stream.bitrate::bitrate}\"||\"\"]}",
-          "description": "{stream.quality::exists[\"{stream.quality::title}\"||\" \"]}\n{stream.rseMatched::remove('No-RlsGroup', '4K', 'FHD', 'HD', 'HDR', 'DV', 'SDR', '10bit', 'x264', 'x265', 'x266', 'TrueHD ATMOS', 'DD+ ATMOS', 'ATMOS', 'TrueHD', 'DTS X', 'DTS-HD MA', 'DTS-HD HRA', 'DTS-ES', 'DTS', 'DD+', 'DD', 'FLAC', 'AAC', 'Opus')::unique::exists[\"{stream.rseMatched::remove('No-RlsGroup', '4K', 'FHD', 'HD', 'HDR', 'DV', 'SDR', '10bit', 'x264', 'x265', 'x266', 'TrueHD ATMOS', 'DD+ ATMOS', 'ATMOS', 'TrueHD', 'DTS X', 'DTS-HD MA', 'DTS-HD HRA', 'DTS-ES', 'DTS', 'DD+', 'DD', 'FLAC', 'AAC', 'Opus')::unique::join(', ')}\"||\"\"]}\n{stream.filename::~Extended[\" 🎬 [Extended Cut]\"||\"\"]}{stream.filename::~Theatrical[\" 🎬 [Theatrical Cut]\"||\"\"]}{stream.filename::~Director[\" 🎬 [Director's Cut]\"||\"\"]}{stream.filename::~DC[\" 🎬 [Director's Cut]\"||\"\"]}{stream.filename::~Ultimate[\" 🎬 [Ultimate Edition]\"||\"\"]}{stream.filename::~Special[\" 🎬 [Special Edition]\"||\"\"]}{stream.filename::~Alternate[\" 🎬 [Alternate Edition]\"||\"\"]}{stream.filename::~Redux[\" 🎬 [Redux]\"||\"\"]}\n{stream.message::exists[\"ℹ️ {stream.message}\"||\"\"]}\n{stream.encode::exists[\"🧪 {stream.encode} \"||\"\"]}{stream.visualTags::exists[\"🎨 {stream.visualTags::join(' · ')} \"||\"\"]}\n{stream.audioTags::exists[\"🎵 {stream.audioTags::join(' · ')} \"||\"\"]}{stream.audioChannels::exists[\"🎧 {stream.audioChannels}\"||\"\"]}\n{stream.size::>0[\"🗄️ {stream.size::bytes}\"||\"\"]}{stream.seeders::>0[\" · ⇋ {stream.seeders} 🌱\"||\"\"]}{stream.duration::>0[\" · {stream.duration::time}\"||\"\"]}{stream.age::exists[\" · {stream.age}\"||\"\"]}{stream.size::>0::and::stream.languageEmojis::exists[\" · \"||\"\"]}{stream.languageEmojis::exists[\"{stream.languageEmojis::join(' ')}\"||\"\"]}\n{stream.type::=External[\"\"||\"📁 {addon.name}\"]}{addon.name::=Cotonet::or::addon.name::=TugaKids[\" · 🇵🇹 Áudio em português\"||\"\"]}{stream.releaseGroup::exists[\" · {stream.releaseGroup}\"||\"\"]}{stream.indexer::exists[\" · {stream.indexer}\"||\"\"]}\n{stream.filename::exists[\"📄 {stream.filename}\"||\"\"]}"
+          "description": "{stream.quality::exists[\"{stream.quality::title}\"||\" \"]}\n{stream.rseMatched::remove('No-RlsGroup', '4K', 'FHD', 'HD', 'HDR', 'DV', 'SDR', '10bit', 'x264', 'x265', 'x266', 'TrueHD ATMOS', 'DD+ ATMOS', 'ATMOS', 'TrueHD', 'DTS X', 'DTS-HD MA', 'DTS-HD HRA', 'DTS-ES', 'DTS', 'DD+', 'DD', 'FLAC', 'AAC', 'Opus')::unique::exists[\"{stream.rseMatched::remove('No-RlsGroup', '4K', 'FHD', 'HD', 'HDR', 'DV', 'SDR', '10bit', 'x264', 'x265', 'x266', 'TrueHD ATMOS', 'DD+ ATMOS', 'ATMOS', 'TrueHD', 'DTS X', 'DTS-HD MA', 'DTS-HD HRA', 'DTS-ES', 'DTS', 'DD+', 'DD', 'FLAC', 'AAC', 'Opus')::unique::join(', ')}\"||\"\"]}\n{stream.editions::remove('IMAX')::exists[\" 🎬 [{stream.editions::remove('IMAX')::join(', ')}]\"||\"\"]}\n{stream.message::exists[\"ℹ️ {stream.message}\"||\"\"]}\n{stream.encode::exists[\"🧪 {stream.encode} \"||\"\"]}{stream.visualTags::exists[\"🎨 {stream.visualTags::join(' · ')} \"||\"\"]}\n{stream.audioTags::exists[\"🎵 {stream.audioTags::join(' · ')} \"||\"\"]}{stream.audioChannels::exists[\"🎧 {stream.audioChannels}\"||\"\"]}\n{stream.size::>0[\"🗄️ {stream.size::bytes}\"||\"\"]}{stream.seeders::>0[\" · ⇋ {stream.seeders} 🌱\"||\"\"]}{stream.duration::>0[\" · {stream.duration::time}\"||\"\"]}{stream.age::exists[\" · {stream.age}\"||\"\"]}{stream.size::>0::and::stream.languageEmojis::exists[\" · \"||\"\"]}{stream.languageEmojis::exists[\"{stream.languageEmojis::join(' ')}\"||\"\"]}\n{stream.type::=External[\"\"||\"📁 {addon.name}\"]}{addon.name::=Cotonet::or::addon.name::=TugaKids[\" · 🇵🇹 Áudio em português\"||\"\"]}{stream.releaseGroup::exists[\" · {stream.releaseGroup}\"||\"\"]}{stream.type::=usenet[\"\"||\"{stream.indexer::exists[\" · {stream.indexer}\"||\"\"]}\"]}\n{stream.filename::exists[\"📄 {stream.filename}\"||\"\"]}"
         }
       }
     },
@@ -351,8 +344,8 @@
       "DivX"
     ],
     "preferredStreamTypes": [
-      "usenet",
       "debrid",
+      "usenet",
       "http",
       "p2p",
       "live"
@@ -405,9 +398,45 @@
     ],
     "catalogModifications": [
       {
+        "id": "c5ae3b0.letterboxd.nSkXI",
+        "type": "movie",
+        "name": "Top Anime Movies",
+        "shuffle": true,
+        "onlyOnDiscover": false,
+        "enabled": true,
+        "usePosterService": true,
+        "hideable": true,
+        "searchable": false,
+        "addonName": "AIOMetadata Lists"
+      },
+      {
         "id": "c5ae3b0.letterboxd.ikDok",
         "type": "movie",
         "name": "Mindfuck Movies",
+        "shuffle": true,
+        "onlyOnDiscover": false,
+        "enabled": true,
+        "usePosterService": true,
+        "hideable": true,
+        "searchable": false,
+        "addonName": "AIOMetadata Lists"
+      },
+      {
+        "id": "c5ae3b0.letterboxd.yXFIo",
+        "type": "movie",
+        "name": "Time Loop Movies",
+        "shuffle": true,
+        "onlyOnDiscover": false,
+        "enabled": true,
+        "usePosterService": true,
+        "hideable": true,
+        "searchable": false,
+        "addonName": "AIOMetadata Lists"
+      },
+      {
+        "id": "c5ae3b0.letterboxd.fSeHs",
+        "type": "movie",
+        "name": "Top Sci-Fi Movies",
         "shuffle": true,
         "onlyOnDiscover": false,
         "enabled": true,
@@ -591,6 +620,19 @@
         "searchable": true
       },
       {
+        "id": "09ee3b0.opguide",
+        "type": "series",
+        "name": "One Pace Viewing Guide",
+        "shuffle": false,
+        "onlyOnDiscover": false,
+        "enabled": true,
+        "usePosterService": false,
+        "hideable": true,
+        "genreRequired": false,
+        "searchable": false,
+        "addonName": "One Pace Viewing Guide"
+      },
+      {
         "id": "545e3b0.seriesCatalog",
         "type": "series",
         "name": "One Pace",
@@ -601,12 +643,12 @@
         "hideable": true,
         "genreRequired": false,
         "searchable": true,
-        "addonName": "One Pace"
+        "addonName": "One Pace Debrid"
       },
       {
-        "id": "a2ce3b0.seriesCatalog",
+        "id": "c1ee3b0.seriesCatalog",
         "type": "anime",
-        "name": "One Pace Premium",
+        "name": "One Pace Premium P2P",
         "shuffle": false,
         "onlyOnDiscover": false,
         "enabled": true,
@@ -614,7 +656,7 @@
         "hideable": true,
         "genreRequired": false,
         "searchable": true,
-        "addonName": "One Pace RD Premium"
+        "addonName": "One Pace Premium P2P"
       },
       {
         "id": "aiostreams.merged.1798506000001",
@@ -622,7 +664,7 @@
         "name": "Filmes Portugueses",
         "shuffle": false,
         "enabled": true,
-        "usePosterService": false
+        "usePosterService": true
       },
       {
         "id": "c17e3b0.portuguesa-filmes",
@@ -655,7 +697,7 @@
         "name": "Séries Portuguesas",
         "shuffle": false,
         "enabled": true,
-        "usePosterService": false
+        "usePosterService": true
       },
       {
         "id": "c17e3b0.portuguesa-series",
@@ -879,7 +921,7 @@
         "name": "Séries para Crianças em PT-PT",
         "shuffle": false,
         "enabled": true,
-        "usePosterService": false
+        "usePosterService": true
       },
       {
         "id": "970e3b0.cotonet-series",
@@ -1429,724 +1471,14 @@
     "includedStreamExpressions": [],
     "rankedStreamExpressions": [
       {
-        "expression": "/*3D*/ isAnime ? [] : regexMatched(streams, '3D')",
-        "score": 2100,
-        "enabled": true
-      },
-      {
-        "expression": "/*IMAX Enhanced*/ queryType=='movie' ? regexMatched(streams, 'IMAX Enhanced') : []",
-        "score": 2000,
-        "enabled": true
-      },
-      {
-        "expression": "/*IMAX*/ queryType=='movie' ? negate(regexMatched(streams, 'IMAX Enhanced'),regexMatched(streams, 'IMAX')) : []",
-        "score": 2000,
-        "enabled": true
-      },
-      {
-        "expression": "/*Remux T1*/ isAnime ? [] : regexMatched(streams,'Remux T1')",
-        "score": 1950,
-        "enabled": true
-      },
-      {
-        "expression": "/*Remux T2*/ isAnime ? [] : regexMatched(streams,'Remux T2')",
-        "score": 1900,
-        "enabled": true
-      },
-      {
-        "expression": "/*Remux T3*/ isAnime ? [] : regexMatched(streams,'Remux T3')",
-        "score": 1850,
-        "enabled": true
-      },
-      {
-        "expression": "/*Bluray T1*/ isAnime ? [] : regexMatched(streams,'Bluray T1')",
-        "score": 1800,
-        "enabled": true
-      },
-      {
-        "expression": "/*Bluray T2*/ isAnime ? [] : regexMatched(streams,'Bluray T2')",
-        "score": 1750,
-        "enabled": true
-      },
-      {
-        "expression": "/*Bluray T3*/ isAnime ? [] : regexMatched(streams,'Bluray T3')",
-        "score": 1700,
-        "enabled": true
-      },
-      {
-        "expression": "/*Web T1*/ isAnime ? [] : regexMatched(streams,'Web T1')",
-        "score": 1700,
-        "enabled": true
-      },
-      {
-        "expression": "/*Web T2*/ isAnime ? [] : regexMatched(streams,'Web T2')",
-        "score": 1650,
-        "enabled": true
-      },
-      {
-        "expression": "/*Web T3*/ isAnime ? [] : regexMatched(streams,'Web T3')",
-        "score": 1600,
-        "enabled": true
-      },
-      {
-        "expression": "/*Web Scene*/ isAnime ? [] : regexMatched(streams,'Web Scene')",
-        "score": 1550,
-        "enabled": true
-      },
-      {
-        "expression": "/*#SeaDex Best*/ isAnime ? seadex(streams, 'best') : []",
-        "score": 2000,
-        "enabled": true
-      },
-      {
-        "expression": "/*#SeaDex Alt*/ isAnime ? negate(seadex(streams, 'best'), seadex(streams)) : []",
-        "score": 1750,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Anime*/ /*BD T1*/ isAnime ? negate(seadex(streams), regexMatched(streams,'Anime BD T1')) : []",
-        "score": 1400,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Anime*/ /*BD T2*/ isAnime ? negate(seadex(streams), regexMatched(streams,'Anime BD T2')) : []",
-        "score": 1300,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Anime*/ /*BD T3*/ isAnime ? negate(seadex(streams), regexMatched(streams,'Anime BD T3')) : []",
-        "score": 1200,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Anime*/ /*BD T4*/ isAnime ? negate(seadex(streams), regexMatched(streams,'Anime BD T4')) : []",
-        "score": 1100,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Anime*/ /*Remux T1*/ isAnime ? negate(seadex(streams), regexMatched(streams,'Remux T1')) : []",
-        "score": 1050,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Anime*/ /*Remux T2*/ isAnime ? negate(seadex(streams), regexMatched(streams,'Remux T2')) : []",
-        "score": 1000,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Anime*/ /*BD T5*/ isAnime ? negate(seadex(streams), regexMatched(streams,'Anime BD T5')) : []",
-        "score": 1000,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Anime*/ /*Remux T3*/ isAnime ? negate(seadex(streams), regexMatched(streams,'Remux T3')) : []",
-        "score": 950,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Anime*/ /*BD T6*/ isAnime ? negate(seadex(streams), regexMatched(streams,'Anime BD T6')) : []",
-        "score": 900,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Anime*/ /*BD T7*/ isAnime ? negate(seadex(streams), regexMatched(streams,'Anime BD T7')) : []",
-        "score": 800,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Anime*/ /*BD T8*/ isAnime ? negate(seadex(streams), regexMatched(streams,'Anime BD T8')) : []",
-        "score": 700,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Anime*/ /*Web T1*/ isAnime ? negate(seadex(streams), regexMatched(streams,'Anime Web T1')) : []",
-        "score": 600,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Anime*/ /*Web T2*/ isAnime ? negate(seadex(streams), regexMatched(streams,'Anime Web T2')) : []",
-        "score": 500,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Anime*/ /*Web T3*/ isAnime ? negate(seadex(streams), regexMatched(streams,'Anime Web T3')) : []",
-        "score": 400,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Anime*/ /*Web T4*/ isAnime ? negate(seadex(streams), regexMatched(streams,'Anime Web T4')) : []",
-        "score": 300,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Anime*/ /*Web T5*/ isAnime ? negate(seadex(streams), regexMatched(streams,'Anime Web T5')) : []",
-        "score": 200,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Anime*/ /*Web T6*/ isAnime ? negate(seadex(streams), regexMatched(streams,'Anime Web T6')) : []",
-        "score": 100,
-        "enabled": true
-      },
-      {
-        "expression": "/*Repack*/ isAnime ? [] : regexMatched(negate(regexMatched(streams, 'Repack2','Repack3'), streams), 'Repack/Proper')",
-        "score": 5,
-        "enabled": true
-      },
-      {
-        "expression": "/*Repack2*/ isAnime ? [] : regexMatched(negate(regexMatched(streams, 'Repack3'),streams), 'Repack2')",
-        "score": 6,
-        "enabled": true
-      },
-      {
-        "expression": "/*Repack3*/ isAnime ? [] : regexMatched(streams, 'Repack3')",
-        "score": 7,
-        "enabled": true
-      },
-      {
-        "expression": "/*v0*/ isAnime ? negate(seadex(streams), regexMatched(streams, 'v0')) : []",
-        "score": -51,
-        "enabled": true
-      },
-      {
-        "expression": "/*v1*/ isAnime ? negate(seadex(streams), regexMatched(streams, 'v1')) : []",
-        "score": 1,
-        "enabled": true
-      },
-      {
-        "expression": "/*v2*/ isAnime ? negate(seadex(streams), regexMatched(streams, 'v2')) : []",
-        "score": 2,
-        "enabled": true
-      },
-      {
-        "expression": "/*v3*/ isAnime ? negate(seadex(streams), regexMatched(streams, 'v3')) : []",
-        "score": 3,
-        "enabled": true
-      },
-      {
-        "expression": "/*v4*/ isAnime ? negate(seadex(streams), regexMatched(streams, 'v4')) : []",
-        "score": 4,
-        "enabled": true
-      },
-      {
-        "expression": "/*#HDR*/ isAnime ? [] : visualTag(streams, 'HDR')",
-        "score": 500,
-        "enabled": true
-      },
-      {
-        "expression": "/*#DV*/ isAnime ? [] : visualTag(streams, 'DV')",
-        "score": 1000,
-        "enabled": true
-      },
-      {
-        "expression": "/*#HDR10*/ isAnime ? [] : visualTag(streams, 'HDR10')",
-        "score": 600,
-        "enabled": true
-      },
-      {
-        "expression": "/*#HDR10+*/ isAnime ? [] : visualTag(streams,'HDR10+')",
-        "score": 601,
-        "enabled": true
-      },
-      {
-        "expression": "/*#TrueHD ATMOS*/ isAnime ? [] : negate(audioTag(streams, 'DD+', 'DD', 'DTS:X', 'DTS', 'FLAC'), audioTag(audioTag(streams, 'Atmos'), 'TrueHD'))",
-        "score": 5000,
-        "enabled": true
-      },
-      {
-        "expression": "/*#DTS X*/ isAnime ? [] : negate(audioTag(streams, 'DD', 'DD+', 'TrueHD', 'Atmos', 'FLAC', 'AAC'), audioTag(streams, 'DTS:X'))",
-        "score": 4500,
-        "enabled": true
-      },
-      {
-        "expression": "/*#ATMOS (undefined)*/ isAnime ? [] : negate(audioTag(streams, 'AAC', 'DD', 'DD+', 'DTS', 'FLAC', 'TrueHD'), audioTag(streams, 'Atmos'))",
-        "score": 3000,
-        "enabled": true
-      },
-      {
-        "expression": "/*#DD+ ATMOS*/ isAnime ? [] : negate(audioTag(streams, 'TrueHD', 'DTS', 'DD', 'FLAC', 'AAC'), audioTag(audioTag(streams, 'DD+'), 'Atmos'))",
-        "score": 3000,
-        "enabled": true
-      },
-      {
-        "expression": "/*#TrueHD*/ isAnime ? [] : negate(audioTag(streams, 'Atmos', 'DD+', 'DTS', 'FLAC', 'DD'), audioTag(streams, 'TrueHD'))",
-        "score": 2750,
-        "enabled": true
-      },
-      {
-        "expression": "/*#DTS-HD MA*/ isAnime ? [] : negate(audioTag(streams, 'TrueHD', 'Atmos', 'DD+', 'DD', 'DTS:X', 'FLAC', 'AAC', 'DTS-ES'), audioTag(streams, 'DTS-HD MA'))",
-        "score": 2500,
-        "enabled": true
-      },
-      {
-        "expression": "/*#FLAC*/ isAnime ? [] : negate(audioTag(streams, 'AAC', 'DTS', 'TrueHD', 'Atmos', 'DD', 'DD+'), audioTag(streams, 'FLAC'))",
-        "score": 2250,
-        "enabled": true
-      },
-      {
-        "expression": "/*#DTS-HD HRA*/ isAnime ? [] : negate(audioTag(streams, 'TrueHD', 'Atmos', 'DD+', 'DD', 'DTS:X', 'FLAC', 'AAC', 'DTS-ES'), audioTag(streams, 'DTS-HD'))",
-        "score": 2000,
-        "enabled": true
-      },
-      {
-        "expression": "/*#DD+*/ isAnime ? [] : negate(audioTag(streams, 'TrueHD', 'Atmos', 'DTS', 'FLAC', 'AAC'), audioTag(streams, 'DD+'))",
-        "score": 1750,
-        "enabled": true
-      },
-      {
-        "expression": "/*#DTS-ES*/ isAnime ? [] : negate(audioTag(streams, 'TrueHD', 'Atmos', 'DD+', 'DD', 'DTS:X', 'FLAC', 'AAC'), audioTag(streams, 'DTS-ES'))",
-        "score": 1500,
-        "enabled": true
-      },
-      {
-        "expression": "/*#DTS*/ isAnime ? [] : negate(audioTag(streams, 'DTS-HD MA', 'DTS-HD', 'DTS-ES', 'DD+', 'TrueHD', 'Atmos', 'DD', 'DTS:X', 'FLAC', 'AAC'), audioTag(streams, 'DTS'))",
-        "score": 1250,
-        "enabled": true
-      },
-      {
-        "expression": "/*#AAC*/ isAnime ? [] : negate(audioTag(streams, 'DTS', 'DD+', 'DD', 'FLAC', 'TrueHD', 'Atmos'), audioTag(streams, 'AAC'))",
-        "score": 1000,
-        "enabled": true
-      },
-      {
-        "expression": "/*#DD*/ isAnime ? [] : negate(audioTag(streams, 'DD+', 'TrueHD', 'Atmos', 'DTS', 'FLAC', 'AAC'), audioTag(streams, 'DD'))",
-        "score": 750,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Opus*/ isAnime ? [] : audioTag(streams, 'OPUS')",
-        "score": 250,
-        "enabled": true
-      },
-      {
-        "expression": "/*Criterion Collection*/ queryType=='movie' ? regexMatched(negate(releaseGroup(streams, 'Criterion'), quality(streams, 'BluRay', 'DVD')), 'Criterion Collection') : []",
-        "score": 25,
-        "enabled": true
-      },
-      {
-        "expression": "/*Masters of Cinema*/ queryType=='movie' ? regexMatched(streams, 'Masters of Cinema') : []",
-        "score": 25,
-        "enabled": true
-      },
-      {
-        "expression": "/*Open Matte*/ queryType=='movie' ? regexMatched(streams, 'Open Matte') : []",
-        "score": 25,
-        "enabled": true
-      },
-      {
-        "expression": "/*Remaster*/ queryType=='movie' ? negate(regexMatched(streams, '4K'), regexMatched(streams, 'Remaster')) : []",
-        "score": 25,
-        "enabled": true
-      },
-      {
-        "expression": "/*4K Remaster*/ queryType=='movie' ? regexMatched(regexMatched(negate(resolution(streams, '2160p'), streams), '4K'), regexMatched(streams, 'Remaster')) : []",
-        "score": 25,
-        "enabled": true
-      },
-      {
-        "expression": "/*Hybrid*/ queryType=='movie' ? regexMatched(negate(releaseGroup(streams, 'HYBRID'), streams), 'Hybrid') : []",
-        "score": 100,
-        "enabled": true
-      },
-      {
-        "expression": "/*Anniversary*/ queryType=='movie' ? regexMatched(streams, 'Anniversary Edition') : []",
-        "score": 125,
-        "enabled": true
-      },
-      {
-        "expression": "/*DBOX*/ queryType=='movie' ? regexMatched(streams, 'Dragon Box') : []",
-        "score": 125,
-        "enabled": true
-      },
-      {
-        "expression": "/*Color Corrected*/ queryType=='movie' ? regexMatched(streams, 'Color Corrected') : []",
-        "score": 125,
-        "enabled": true
-      },
-      {
-        "expression": "/*Ultimate*/ queryType=='movie' ? regexMatched(streams, 'Ultimate Edition') : []",
-        "score": 125,
-        "enabled": true
-      },
-      {
-        "expression": "/*Extended*/ queryType=='movie' ? regexMatched(streams, 'Extended Edition') : []",
-        "score": 125,
-        "enabled": true
-      },
-      {
-        "expression": "/*Director's*/ queryType=='movie' ? regexMatched(streams, 'Director\\'s Cut') : []",
-        "score": 125,
-        "enabled": true
-      },
-      {
-        "expression": "/*Collector's*/ queryType=='movie' ? regexMatched(streams, 'Collector\\'s Edition') : []",
-        "score": 125,
-        "enabled": true
-      },
-      {
-        "expression": "/*Diamond*/ queryType=='movie' ? regexMatched(streams, 'Diamond Edition') : []",
-        "score": 125,
-        "enabled": true
-      },
-      {
-        "expression": "/*Special Edition*/ queryType=='movie' ? negate(regexMatched(streams, 'IMAX Edition', 'Open Matte', 'Theatrical Cut', 'Extended Clip', 'Anniversary Edition', 'Ultimate Edition', 'Extended Edition', 'Director\\'s Cut', 'Collector\\'s Edition', 'Diamond Edition'),regexMatched(streams, 'Special Edition')) : []",
-        "score": 125,
-        "enabled": true
-      },
-      {
-        "expression": "/*Theatrical*/ queryType=='movie' ? regexMatched(streams, 'Theatrical Cut') : []",
-        "score": 125,
-        "enabled": true
-      },
-      {
-        "expression": "/*Vinegar Syndrome*/ queryType=='movie' ? regexMatched(streams, 'Vinegar Syndrome') : []",
-        "score": 25,
-        "enabled": true
-      },
-      {
-        "expression": "/*Season Pack*/ queryType=='series' ? negate(seadex(streams), seasonPack(streams, 'seasonPack')) : []",
-        "score": 10,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Anime*/ /*CR*/ isAnime ? negate(seadex(streams), regexMatched(streams, 'CR')) : []",
-        "score": 6,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Anime*/ /*Disney+*/ isAnime ? negate(seadex(streams), regexMatched(streams, 'DSNP')) : []",
-        "score": 5,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Anime*/ /*Netflix*/ isAnime ? negate(seadex(streams), regexMatched(streams, 'NF')) : []",
-        "score": 4,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Anime*/ /*Amazon*/ isAnime ? negate(seadex(streams), regexMatched(streams, 'AMZN')) : []",
-        "score": 3,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Anime*/ /*VRV*/ isAnime ? negate(seadex(streams), regexMatched(streams, 'VRV')) : []",
-        "score": 3,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Anime*/ /*FUNi*/ isAnime ? negate(seadex(streams), regexMatched(streams, 'FUNi')) : []",
-        "score": 2,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Anime*/ /*ABEMA*/ isAnime ? negate(seadex(streams), regexMatched(streams, 'ABEMA')) : []",
-        "score": 1,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Anime*/ /*ADN*/ isAnime ? negate(seadex(streams), regexMatched(streams, 'ADN')) : []",
-        "score": 1,
-        "enabled": true
-      },
-      {
-        "expression": "/*Anime LQ*/ isAnime ? negate(seadex(streams), regexMatched(streams, 'Anime LQ Groups')) : []",
-        "score": -10000,
-        "enabled": true
-      },
-      {
-        "expression": "/*Anime Raws*/ isAnime ? negate(seadex(streams), regexMatched(streams, 'Anime Raws')) : []",
-        "score": -10000,
-        "enabled": true
-      },
-      {
-        "expression": "/*#AV1*/ isAnime ? negate(seadex(streams), encode(streams, 'AV1')) : encode(streams, 'AV1')",
-        "score": -10000,
-        "enabled": true
-      },
-      {
-        "expression": "/*Extras*/ isAnime ? [] : regexMatched(streams, 'Extras')",
-        "score": -10000,
-        "enabled": true
-      },
-      {
-        "expression": "/*VOSTFR*/ isAnime ? negate(seadex(streams), regexMatched(streams, 'VOSTFR')) : []",
-        "score": -10000,
-        "enabled": true
-      },
-      {
-        "expression": "/*Generated HDR*/ isAnime ? [] : regexMatched(streams, 'Generated Dynamic HDR')",
-        "score": -10000,
-        "enabled": true
-      },
-      {
-        "expression": "/*LQ*/ isAnime ? [] : regexMatched(streams, 'LQ')",
-        "score": -10000,
-        "enabled": true
-      },
-      {
-        "expression": "/*LQ Title*/ isAnime ? [] : regexMatched(streams, 'LQ (Release Title)')",
-        "score": -10000,
-        "enabled": true
-      },
-      {
-        "expression": "/*Sing-Along*/ isAnime ? [] : regexMatched(streams, 'Sing-Along Versions')",
-        "score": -10000,
-        "enabled": true
-      },
-      {
-        "expression": "/*Upscaled*/ isAnime ? [] : regexMatched(streams, 'Upscaled')",
-        "score": -10000,
-        "enabled": true
-      },
-      {
-        "expression": "/*B&W*/ queryType=='movie' ? regexMatched(streams, 'Black and White Editions') : []",
-        "score": -10000,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Movie*/ /*Amazon Prime*/ queryType=='movie' ? regexMatched(streams, 'AMZN') : []",
-        "score": 0,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Movie*/ /*Apple TV*/ queryType=='movie' ? regexMatched(streams, 'ATV') : []",
-        "score": 0,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Movie*/ /*Apple TV+*/ queryType=='movie' ? regexMatched(streams, 'ATVP') : []",
-        "score": 0,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Movie*/ /*Bravia Core*/ queryType=='movie' ? regexMatched(streams, 'BCORE') : []",
-        "score": 15,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Movie*/ /*Criterion Channel*/ queryType=='movie' ? regexMatched(streams, 'CRiT') : []",
-        "score": 20,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Movie*/ /*Disney+*/ queryType=='movie' ? regexMatched(streams, 'DSNP') : []",
-        "score": 0,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Movie*/ /*HBO*/ queryType=='movie' ? regexMatched(streams, 'HBO') : []",
-        "score": 0,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Movie*/ /*HBO Max*/ queryType=='movie' ? regexMatched(streams, 'HMAX') : []",
-        "score": 0,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Movie*/ /*Hulu*/ queryType=='movie' ? regexMatched(streams, 'Hulu') : []",
-        "score": 0,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Movie*/ /*iTunes*/ queryType=='movie' ? regexMatched(streams, 'iT') : []",
-        "score": 0,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Movie*/ /*Max*/ queryType=='movie' ? regexMatched(streams, 'MAX') : []",
-        "score": 0,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Movie*/ /*Movies Anywhere*/ queryType=='movie' ? regexMatched(streams, 'MA') : []",
-        "score": 20,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Movie*/ /*Netflix*/ queryType=='movie' ? regexMatched(streams, 'NF') : []",
-        "score": 0,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Movie*/ /*Paramount+*/ queryType=='movie' ? regexMatched(streams, 'PMTP') : []",
-        "score": 0,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Movie*/ /*Peacock*/ queryType=='movie' ? regexMatched(streams, 'PCOK') : []",
-        "score": 0,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Movie*/ /*Google Play*/ queryType=='movie' ? regexMatched(streams, 'PLAY') : []",
-        "score": 0,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Movie*/ /*Roku*/ queryType=='movie' ? regexMatched(streams, 'ROKU') : []",
-        "score": 0,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Movie*/ /*Stan*/ queryType=='movie' ? regexMatched(streams, 'STAN') : []",
-        "score": 0,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Series*/ /*Amazon*/ queryType=='series' ? regexMatched(streams, 'AMZN') : []",
-        "score": 75,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Series*/ /*Apple TV*/ queryType=='series' ? regexMatched(streams, 'ATV') : []",
-        "score": 75,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Series*/ /*Apple TV+*/ queryType=='series' ? regexMatched(streams, 'ATVP') : []",
-        "score": 75,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Series*/ /*Comedy Central*/ queryType=='series' ? regexMatched(streams, 'CC') : []",
-        "score": 75,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Series*/ /*DC Universe*/ queryType=='series' ? regexMatched(streams, 'DCU') : []",
-        "score": 75,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Series*/ /*Disney+*/ queryType=='series' ? regexMatched(streams, 'DSNP') : []",
-        "score": 75,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Series*/ /*HBO Max*/ queryType=='series' ? regexMatched(streams, 'HMAX') : []",
-        "score": 75,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Series*/ /*HBO*/ queryType=='series' ? regexMatched(streams, 'HBO') : []",
-        "score": 75,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Series*/ /*Hulu*/ queryType=='series' ? regexMatched(streams, 'Hulu') : []",
-        "score": 75,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Series*/ /*iTunes*/ queryType=='series' ? regexMatched(streams, 'iT') : []",
-        "score": 75,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Series*/ /*Max*/ queryType=='series' ? regexMatched(streams, 'MAX') : []",
-        "score": 75,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Series*/ /*Netflix*/ queryType=='series' ? regexMatched(streams, 'NF') : []",
-        "score": 75,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Series*/ /*Paramount+*/ queryType=='series' ? regexMatched(streams, 'PMTP') : []",
-        "score": 75,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Series*/ /*Peacock*/ queryType=='series' ? regexMatched(streams, 'PCOK') : []",
-        "score": 75,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Series*/ /*Google Play*/ queryType=='series' ? regexMatched(streams, 'PLAY') : []",
-        "score": 75,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Series*/ /*Roku*/ queryType=='series' ? regexMatched(streams, 'ROKU') : []",
-        "score": 75,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Series*/ /*Showtime*/ queryType=='series' ? regexMatched(streams, 'SHO') : []",
-        "score": 75,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Series*/ /*Stan*/ queryType=='series' ? regexMatched(streams, 'STAN') : []",
-        "score": 75,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Series*/ /*Syfy*/ queryType=='series' ? regexMatched(streams, 'SYFY') : []",
-        "score": 75,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Series*/ /*#UHD Streaming Boost*/ queryType=='series' ? regexMatched(resolution(streams, '2160p'), 'DSNP', 'HMAX', 'NF') : []",
-        "score": 75,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Series*/ /*#HD Streaming Boost*/ queryType=='series' ? regexMatched(resolution(streams, '1080p'), 'DSNP') : []",
-        "score": 75,
-        "enabled": true
-      },
-      {
-        "expression": "/*BR-DISK*/ isAnime ? [] : regexMatched(streams, 'BR-DISK')",
-        "score": -10000,
-        "enabled": true
-      },
-      {
         "expression": "/*x265 (HD)*/ isAnime ? [] : regexMatched(negate(resolution(streams, '2160p'), streams), 'x265 (HD)')",
         "score": -10000,
-        "enabled": true
-      },
-      {
-        "expression": "/*Bad Dual*/ isAnime ? [] : regexMatched(streams, 'Bad Dual Groups')",
-        "score": -10000,
-        "enabled": true
-      },
-      {
-        "expression": "/*Obfuscated*/ isAnime ? [] : regexMatched(streams, 'Obfuscated')",
-        "score": -1,
-        "enabled": true
-      },
-      {
-        "expression": "/*Retags*/ isAnime ? [] : regexMatched(streams, 'Retags')",
-        "score": -1,
         "enabled": true
       },
       {
         "expression": "/*Dubs Only*/ isAnime ? negate(seadex(streams), regexMatched(streams, 'Dubs Only')) : []",
         "score": -10000,
         "enabled": true
-      },
-      {
-        "expression": "/*Uncensored*/ isAnime ? negate(seadex(streams), regexMatched(streams, 'Uncensored')) : []",
-        "score": 10,
-        "enabled": true
-      },
-      {
-        "expression": "/*#Anime*/ /*Dual Audio*/ isAnime ? language(streams, 'Dual Audio') : []",
-        "score": 0,
-        "enabled": false
-      },
-      {
-        "expression": "/*10bit*/ isAnime ? regexMatched(streams, '10bit') : []",
-        "score": -10000,
-        "enabled": false
-      },
-      {
-        "expression": "/*DV w/o HDR*/ isAnime ? [] : negate(merge(releaseGroup(streams, 'Flights'), regexMatched(streams, 'Hulu'), visualTag(streams, 'HDR', 'HDR10', 'HDR10+')), quality(visualTag(streams, 'DV'), 'WEBDL', 'WEBRIP'))",
-        "score": -10000,
-        "enabled": false
       },
       {
         "expression": "queryType != 'movie' ? [] : addon(streams, 'Stremio Stinger Pro')",
@@ -2219,7 +1551,8 @@
       "HTTP": "cyan",
       "Debrid": "teal",
       "IPTV": "indigo",
-      "Personal": "pink"
+      "Personal": "pink",
+      "Usenet": "amber"
     },
     "mergedCatalogs": [
       {
@@ -2243,8 +1576,10 @@
         "name": "One Pace",
         "type": "anime",
         "catalogIds": [
-          "id=545e3b0.seriesCatalog&type=series",
-          "id=a2ce3b0.seriesCatalog&type=anime"
+          "id=09ee3b0.opguide&type=series",
+          "id=a2ce3b0.seriesCatalog&type=anime",
+          "id=c1ee3b0.seriesCatalog&type=anime",
+          "id=545e3b0.seriesCatalog&type=series"
         ],
         "enabled": true,
         "deduplicationMethods": [
@@ -2395,7 +1730,7 @@
           "timeout": 5000,
           "resources": [],
           "mediaTypes": [],
-          "pinPosition": "top",
+          "pinPosition": "bottom",
           "libraryAddon": false,
           "formatPassthrough": true,
           "resultPassthrough": true
@@ -2523,12 +1858,28 @@
       },
       {
         "type": "custom",
+        "instanceId": "09e",
+        "enabled": true,
+        "category": "One Pace",
+        "options": {
+          "name": "One Pace Viewing Guide",
+          "manifestUrl": "https://ang3lo-azevedo.github.io/one-pace-viewing-guide/stremio/manifest.json",
+          "timeout": 15000,
+          "resources": [],
+          "mediaTypes": [],
+          "libraryAddon": false,
+          "formatPassthrough": false,
+          "resultPassthrough": false
+        }
+      },
+      {
+        "type": "custom",
         "instanceId": "545",
         "enabled": true,
         "category": "One Pace",
         "options": {
-          "name": "One Pace",
-          "manifestUrl": "https://onepace.arl.sh/manifest.json",
+          "name": "One Pace Debrid",
+          "manifestUrl": "https://onepace.191227.xyz/manifest.json",
           "timeout": 5000,
           "resources": [],
           "mediaTypes": [],
@@ -2538,14 +1889,13 @@
         }
       },
       {
-        "__if": "inputs.addon_a2c",
         "type": "custom",
-        "instanceId": "a2c",
+        "instanceId": "c1e",
         "enabled": true,
         "category": "One Pace",
         "options": {
-          "name": "One Pace RD Premium",
-          "manifestUrl": "{{inputs.addon_a2c}}",
+          "name": "One Pace Premium P2P",
+          "manifestUrl": "https://onepace-premium.1102011.xyz/manifest.json",
           "timeout": 5000,
           "resources": [],
           "mediaTypes": [],
@@ -2593,7 +1943,7 @@
         "category": "HTTP",
         "options": {
           "name": "HdHub",
-          "timeout": 5000,
+          "timeout": 3000,
           "resources": [
             "stream"
           ],

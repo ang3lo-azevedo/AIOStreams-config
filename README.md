@@ -114,8 +114,10 @@ Quick filters added by link update themselves.
 
 | Addon | Main | Free |
 |---|:-:|:-:|
-| One Pace | ✅ | ✅ |
-| One Pace RD Premium | 🔑 | 🔑 |
+| One Pace Viewing Guide | ✅ | ✅ |
+| One Pace Debrid | ✅ | ✅ |
+| One Pace RD Premium | 🔑 |  |
+| One Pace Premium P2P | ✅ | ✅ |
 | One Pace PT-BR Subs | ✅ | ✅ |
 
 ### Torrents and Usenet
@@ -128,6 +130,10 @@ Quick filters added by link update themselves.
 | Meteor | 🔀 |  |
 | Knaben | 🔀 |  |
 | nekoBT | 🔀 |  |
+| Usenet Crawler | 🔑 |  |
+| Anime Tosho | 🔑 |  |
+| ameNZB | 🔑 |  |
+| nzbRAGE | 🔑 |  |
 | Torrentio |  | ✅ |
 
 ### Direct links
