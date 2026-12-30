@@ -129,6 +129,8 @@ Quick filters added by link update themselves.
 | [Naruto Recut](https://github.com/ang3lo-azevedo/naruto-recut-addon) | ✅ | ✅ |
 | [Bleach Recut](https://github.com/ang3lo-azevedo/bleach-recut-addon) | ✅ | ✅ |
 | [Dragon Ball Recut](https://github.com/ang3lo-azevedo/dragon-ball-recut-addon) | ✅ | ✅ |
+| [Black Clover Pace](https://github.com/ang3lo-azevedo/black-clover-pace-addon) | ✅ | ✅ |
+| [Berserk Kai](https://github.com/ang3lo-azevedo/berserk-kai-addon) | ✅ | ✅ |
 
 ### Torrents and Usenet
 

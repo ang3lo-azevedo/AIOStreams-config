@@ -762,6 +762,19 @@
       "addonName": "Anime Edits"
     },
     {
+      "id": "ac0e3b0.anime_edits_films",
+      "type": "movie",
+      "name": "Anime Edits",
+      "shuffle": false,
+      "onlyOnDiscover": false,
+      "enabled": true,
+      "usePosterService": false,
+      "hideable": false,
+      "genreRequired": true,
+      "searchable": false,
+      "addonName": "Anime Edits"
+    },
+    {
       "id": "aiostreams.merged.1779216186439",
       "type": "anime",
       "name": "One Pace",
@@ -940,6 +953,32 @@
       "genreRequired": false,
       "searchable": false,
       "addonName": "Dragon Ball Recut"
+    },
+    {
+      "id": "ac5e3b0.blackcloverpace",
+      "type": "series",
+      "name": "Black Clover Pace",
+      "shuffle": false,
+      "onlyOnDiscover": true,
+      "enabled": false,
+      "usePosterService": false,
+      "hideable": true,
+      "genreRequired": false,
+      "searchable": false,
+      "addonName": "Black Clover Pace"
+    },
+    {
+      "id": "ac6e3b0.berserkkai",
+      "type": "series",
+      "name": "Berserk Kai",
+      "shuffle": false,
+      "onlyOnDiscover": true,
+      "enabled": false,
+      "usePosterService": false,
+      "hideable": true,
+      "genreRequired": false,
+      "searchable": false,
+      "addonName": "Berserk Kai"
     },
     {
       "id": "545e3b0.seriesCatalog",
@@ -2146,6 +2185,38 @@
       "options": {
         "name": "Dragon Ball Recut",
         "manifestUrl": "https://ang3lo-azevedo.github.io/dragon-ball-recut-addon/manifest.json",
+        "timeout": 15000,
+        "resources": [],
+        "mediaTypes": [],
+        "libraryAddon": false,
+        "formatPassthrough": false,
+        "resultPassthrough": false
+      }
+    },
+    {
+      "type": "custom",
+      "instanceId": "ac5",
+      "enabled": true,
+      "category": "Anime cuts",
+      "options": {
+        "name": "Black Clover Pace",
+        "manifestUrl": "https://ang3lo-azevedo.github.io/black-clover-pace-addon/manifest.json",
+        "timeout": 15000,
+        "resources": [],
+        "mediaTypes": [],
+        "libraryAddon": false,
+        "formatPassthrough": false,
+        "resultPassthrough": false
+      }
+    },
+    {
+      "type": "custom",
+      "instanceId": "ac6",
+      "enabled": true,
+      "category": "Anime cuts",
+      "options": {
+        "name": "Berserk Kai",
+        "manifestUrl": "https://ang3lo-azevedo.github.io/berserk-kai-addon/manifest.json",
         "timeout": 15000,
         "resources": [],
         "mediaTypes": [],
