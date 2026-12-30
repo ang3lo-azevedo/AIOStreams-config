@@ -113,6 +113,45 @@ UNCATEGORISED = {
     "SubDL": "Subtitles",
 }
 
+# Each addon's page in the README. An addon that isn't here links to its own server, if it has a link.
+ADDON_PAGES = {
+    "Cinemeta": "https://v3-cinemeta.strem.io",
+    "Anime Kitsu": "https://github.com/TheBeastLT/stremio-kitsu-anime",
+    "Stremio Stinger Pro": "https://github.com/schultz911/stremio-stinger-pro",
+    "TugaKids": "https://e1d6cc1ff4a7-tugakids-stremio.baby-beamup.club/configure/",
+    "CotonetKids": "https://tvs-de-portugal.fly.dev/kids/configure",
+    "RTP Play": "https://tvs-de-portugal.fly.dev/rtp/configure",
+    "SIC": "https://tvs-de-portugal.fly.dev/sic/configure",
+    "TVI Player": "https://tvs-de-portugal.fly.dev/tvi/configure",
+    "TVs de Portugal": "https://tvs-de-portugal.fly.dev/tv/configure",
+    "TV Portuguesa": "https://tvs-de-portugal.fly.dev/portuguesa/configure",
+    "One Pace Viewing Guide": "https://ang3lo-azevedo.github.io/one-pace-viewing-guide/",
+    "Fun Pace": "https://github.com/ang3lo-azevedo/fun-pace-addon",
+    "Anime Edits": "https://github.com/ang3lo-azevedo/AIOStreams-config/tree/main/anime-edits",
+    "Naruto Recut": "https://github.com/ang3lo-azevedo/naruto-recut-addon",
+    "Bleach Recut": "https://github.com/ang3lo-azevedo/bleach-recut-addon",
+    "Dragon Ball Recut": "https://github.com/ang3lo-azevedo/dragon-ball-recut-addon",
+    "StremThru Torz": "https://github.com/MunifTanjim/stremthru",
+    "Comet": "https://github.com/g0ldyy/comet",
+    "SeaDex": "https://releases.moe",
+    "Meteor": "https://meteorfortheweebs.midnightignite.me/about",
+    "Knaben": "https://knaben.org",
+    "nekoBT": "https://nekobt.to",
+    "Usenet Crawler": "https://www.usenet-crawler.com",
+    "Anime Tosho": "https://github.com/animetosho",
+    "ameNZB": "https://amenzb.moe",
+    "nzbRAGE": "https://nzbrage.com",
+    "Torrentio": "https://torrentio.strem.fun/configure",
+    "HdHub": "https://hdhub.thevolecitor.qzz.io",
+    "yastream": "https://github.com/hoangtamthai/yastream",
+    "Sootio": "https://github.com/sooti/sootio-stremio-addon",
+    "TvVoo": "https://github.com/qwertyuiop8899/tvvoo",
+    "OpenSubtitles V3+": "https://opensubtitles.stremio.homes",
+    "OpenSubtitles V3+ Backup": "https://opensubtitles.stremio.homes",
+    "SubSource": "https://subsource.net",
+    "SubDL": "https://subdl.com",
+}
+
 # Rating Poster Database's shared free key, meant to be public
 PUBLIC_VALUES = {"t0-free-rpdb"}
 
@@ -163,6 +202,8 @@ SAFE_LINK_PARTS = {
     "manifest.json",
     "OnePaceStremio",
     "cfg-uk-pt",
+    "ang3lo-azevedo",
+    "AIOStreams-config",
 }
 SAFE_LINK_SETTINGS = {
     "showCanon", "showFiller", "showMixed", "showAnimeCanon", "hideNextTitle",
@@ -445,10 +486,16 @@ def addon_type(preset, name):
     return UNCATEGORISED.get(name, OTHER_TYPE)
 
 
+def addon_page(preset, name):
+    link = next(links_in(preset["options"]), "")
+    return ADDON_PAGES.get(name) or (link and f"https://{split_link(link).hostname}")
+
+
 def addon_table(files):
     """The README's addon list: a table per type, a row per addon, a column per config."""
     rows = {}
     types = {}
+    pages = {}
     for column, (config, incomplete) in enumerate(files):
         debrid = set()
         for variant in config.get("variants") or []:
@@ -463,6 +510,9 @@ def addon_table(files):
             elif preset["instanceId"] in debrid:
                 state = "🔀"
             if state:
+                page = addon_page(preset, name)
+                if page:
+                    pages.setdefault(name.replace("|", "\\|"), page)
                 types.setdefault(name.replace("|", "\\|"), addon_type(preset, name))
                 rows.setdefault(name.replace("|", "\\|"), [""] * len(files))[column] = state
     sections = []
@@ -470,7 +520,9 @@ def addon_table(files):
         names = [name for name in rows if types[name] == title]
         if names:
             lines = [f"### {title}", "", "| Addon | Main | Free |", "|---|:-:|:-:|"]
-            lines += [f"| {name} | {' | '.join(rows[name])} |" for name in names]
+            for name in names:
+                shown = f"[{name}]({pages[name]})" if name in pages else name
+                lines.append(f"| {shown} | {' | '.join(rows[name])} |")
             sections.append("\n".join(lines))
     return "\n\n".join(sections)
 

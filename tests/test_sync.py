@@ -159,6 +159,13 @@ class AddonTable(unittest.TestCase):
         self.assertIn("| Captions | ✅ |  |", table)
         self.assertNotIn("Hidden", table)
 
+    def test_links_each_addon(self):
+        comet, other = addon("1", "Comet"), addon("2", "Other one")
+        other["options"]["manifestUrl"] = "https://addon.example/some/manifest.json"
+        table = sync.addon_table([({"presets": [comet, other]}, [])])
+        self.assertIn("| [Comet](https://github.com/g0ldyy/comet) |", table)
+        self.assertIn("| [Other one](https://addon.example) |", table)
+
 
 if __name__ == "__main__":
     unittest.main()
