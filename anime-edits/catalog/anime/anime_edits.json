@@ -111,6 +111,20 @@
    "name": "Dragon Ball Kai Z-Cut",
    "poster": "https://images.metahub.space/poster/medium/tt1409055/img",
    "description": "Kai's dialogue and pace with Z's picture, for the English dub."
+  },
+  {
+   "id": "blackcloverpace",
+   "type": "series",
+   "name": "Black Clover Pace",
+   "poster": "https://images.metahub.space/poster/medium/tt7441658/img",
+   "description": "Black Clover without filler: the edit up to the Seabed Temple for now, then the original episodes."
+  },
+  {
+   "id": "berserkkai",
+   "type": "series",
+   "name": "Berserk Kai",
+   "poster": "https://images.metahub.space/poster/medium/tt0318871/img",
+   "description": "Berserk closer to the manga, from all its adaptations put together. English dub."
   }
  ]
 }

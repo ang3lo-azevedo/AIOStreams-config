@@ -44,6 +44,12 @@ EDITS = {
         ("dragonballzrecut", "Dragon Ball Z Recut", METAHUB.format("tt0214341"), "Dragon Ball Z in the manga's order, in Japanese."),
         ("dragonballkaizcut", "Dragon Ball Kai Z-Cut", METAHUB.format("tt1409055"), "Kai's dialogue and pace with Z's picture, for the English dub."),
     ],
+    "Black Clover": [
+        ("blackcloverpace", "Black Clover Pace", METAHUB.format("tt7441658"), "Black Clover without filler: the edit up to the Seabed Temple for now, then the original episodes."),
+    ],
+    "Berserk": [
+        ("berserkkai", "Berserk Kai", METAHUB.format("tt0318871"), "Berserk closer to the manga, from all its adaptations put together. English dub."),
+    ],
 }  # fmt: skip
 GUIDES = ("opguide", "narutoguide", "bleachguide", "dragonballguide")
 
@@ -77,7 +83,7 @@ def main():
         "manifest.json",
         {
             "id": "io.github.ang3lo-azevedo.anime-edits",
-            "version": "1.2.0",
+            "version": "1.3.0",
             "name": "Anime Edits",
             "description": "Fan edits of anime in one row. Needs the edits' own addons for their pages and streams.",
             "types": ["anime", "movie"],
