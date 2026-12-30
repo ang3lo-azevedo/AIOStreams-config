@@ -74,7 +74,7 @@ KEY_OPTIONS = {"subsource": "subSourceApiKey", "subdl": "subDlApiKey"}
 PRIVATE_VARIANTS = {"private", "primary"}
 PRIVATE_ADDONS = {
     "Floppy", "Waypoint", "AIOMetadata", "Stremboxd", "MAL-Stremio Addon", "librarySync Watchlists",
-    "Naruto torrents (TorBox)",
+    "Naruto torrents (TorBox)", "Anime edit torrents (TorBox)",
 }  # fmt: skip
 
 # No longer used

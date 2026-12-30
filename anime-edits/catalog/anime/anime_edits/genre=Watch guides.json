@@ -1,0 +1,32 @@
+{
+ "metas": [
+  {
+   "id": "opguide",
+   "type": "series",
+   "name": "One Pace Viewing Guide",
+   "poster": "https://cdn.jsdelivr.net/gh/6ip/onepace-assets-prm@main/public/poster.jpg",
+   "description": "One Pace, the specials and the filler worth watching, in the best order."
+  },
+  {
+   "id": "narutoguide",
+   "type": "series",
+   "name": "Naruto Watch Guide",
+   "poster": "https://images.metahub.space/poster/medium/tt0409591/img",
+   "description": "Naruto without filler from start to finish: Naruto Resealed, NaruCannon Recut, The Last and Sarada Uchiha."
+  },
+  {
+   "id": "bleachguide",
+   "type": "series",
+   "name": "Bleach Watch Guide",
+   "poster": "https://images.metahub.space/poster/medium/tt0434665/img",
+   "description": "Bleach without filler from start to finish: Concentrated Bleach, Hollowed Bleach and Thousand-Year Blood War."
+  },
+  {
+   "id": "dragonballguide",
+   "type": "series",
+   "name": "Dragon Ball Watch Guide",
+   "poster": "https://images.metahub.space/poster/medium/tt0088509/img",
+   "description": "Dragon Ball without filler from start to finish: both Recuts, the TV specials, the films, Super and Daima."
+  }
+ ]
+}

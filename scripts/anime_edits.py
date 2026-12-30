@@ -31,9 +31,18 @@ EDITS = {
         ("narutorecut", "NaruCannon Recut", METAHUB.format("tt0988824"), "All of Naruto and Shippuden without filler, in regular-length episodes."),
     ],
     "Bleach": [
-        ("cb_bleach_paced", "Bleach: Concentrated + Hollowed", METAHUB.format("tt0434665"), "Bleach without filler, in the order of the Bleach Watch Guide."),
+        ("bleachguide", "Bleach Watch Guide", METAHUB.format("tt0434665"), "Bleach without filler from start to finish: Concentrated Bleach, Hollowed Bleach and Thousand-Year Blood War."),
+        ("concentratedbleach", "Concentrated Bleach", METAHUB.format("tt0434665"), "Bleach closer to the manga, up to the Arrancar arc for now."),
+        ("hollowedbleach", "Hollowed Bleach", METAHUB.format("tt0434665"), "The Arrancar and Lost Agent arcs, with two specials."),
+    ],
+    "Dragon Ball": [
+        ("dragonballguide", "Dragon Ball Watch Guide", METAHUB.format("tt0088509"), "Dragon Ball without filler from start to finish: both Recuts, the TV specials, the films, Super and Daima."),
+        ("dragonballrecut", "Dragon Ball Recut", METAHUB.format("tt0088509"), "The first series, in Japanese and English."),
+        ("dragonballzrecut", "Dragon Ball Z Recut", METAHUB.format("tt0214341"), "Dragon Ball Z in the manga's order, in Japanese."),
+        ("dragonballkaizcut", "Dragon Ball Kai Z-Cut", METAHUB.format("tt1409055"), "Kai's dialogue and pace with Z's picture, for the English dub."),
     ],
 }  # fmt: skip
+GUIDES = ("opguide", "narutoguide", "bleachguide", "dragonballguide")
 
 
 def films():
@@ -59,12 +68,13 @@ def main():
     }
     rows = {"One Piece": rows.pop("One Piece"), "One Piece films": films(), **rows}
     everything = [meta for anime, metas in rows.items() if anime != "One Piece films" for meta in metas]
+    rows = {"Watch guides": [meta for meta in everything if meta["id"] in GUIDES], **rows}
     shutil.rmtree(OUT, ignore_errors=True)
     write(
         "manifest.json",
         {
             "id": "io.github.ang3lo-azevedo.anime-edits",
-            "version": "1.0.0",
+            "version": "1.1.0",
             "name": "Anime Edits",
             "description": "Fan edits of anime in one row. Needs the edits' own addons for their pages and streams.",
             "types": ["anime"],

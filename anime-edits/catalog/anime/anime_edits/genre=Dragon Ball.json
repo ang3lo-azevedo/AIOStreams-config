@@ -1,0 +1,32 @@
+{
+ "metas": [
+  {
+   "id": "dragonballguide",
+   "type": "series",
+   "name": "Dragon Ball Watch Guide",
+   "poster": "https://images.metahub.space/poster/medium/tt0088509/img",
+   "description": "Dragon Ball without filler from start to finish: both Recuts, the TV specials, the films, Super and Daima."
+  },
+  {
+   "id": "dragonballrecut",
+   "type": "series",
+   "name": "Dragon Ball Recut",
+   "poster": "https://images.metahub.space/poster/medium/tt0088509/img",
+   "description": "The first series, in Japanese and English."
+  },
+  {
+   "id": "dragonballzrecut",
+   "type": "series",
+   "name": "Dragon Ball Z Recut",
+   "poster": "https://images.metahub.space/poster/medium/tt0214341/img",
+   "description": "Dragon Ball Z in the manga's order, in Japanese."
+  },
+  {
+   "id": "dragonballkaizcut",
+   "type": "series",
+   "name": "Dragon Ball Kai Z-Cut",
+   "poster": "https://images.metahub.space/poster/medium/tt1409055/img",
+   "description": "Kai's dialogue and pace with Z's picture, for the English dub."
+  }
+ ]
+}
