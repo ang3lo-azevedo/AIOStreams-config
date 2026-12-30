@@ -1,0 +1,25 @@
+{
+ "metas": [
+  {
+   "id": "narutoguide",
+   "type": "series",
+   "name": "Naruto Watch Guide",
+   "poster": "https://images.metahub.space/poster/medium/tt0409591/img",
+   "description": "Naruto without filler from start to finish: Naruto Resealed, NaruCannon Recut, The Last and Sarada Uchiha."
+  },
+  {
+   "id": "narutoresealed",
+   "type": "series",
+   "name": "Naruto Resealed",
+   "poster": "https://images.metahub.space/poster/medium/tt0409591/img",
+   "description": "The first arc, Land of Waves, with both audio tracks."
+  },
+  {
+   "id": "narutorecut",
+   "type": "series",
+   "name": "NaruCannon Recut",
+   "poster": "https://images.metahub.space/poster/medium/tt0988824/img",
+   "description": "All of Naruto and Shippuden without filler, in regular-length episodes."
+  }
+ ]
+}

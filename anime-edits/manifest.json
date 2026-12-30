@@ -1,0 +1,32 @@
+{
+ "id": "io.github.ang3lo-azevedo.anime-edits",
+ "version": "1.0.0",
+ "name": "Anime Edits",
+ "description": "Fan edits of anime in one row. Needs the edits' own addons for their pages and streams.",
+ "types": [
+  "anime"
+ ],
+ "resources": [
+  "catalog"
+ ],
+ "catalogs": [
+  {
+   "type": "anime",
+   "id": "anime_edits",
+   "name": "Anime Edits",
+   "extra": [
+    {
+     "name": "genre",
+     "options": [
+      "All",
+      "One Piece",
+      "One Piece films",
+      "Naruto",
+      "Bleach"
+     ],
+     "isRequired": true
+    }
+   ]
+  }
+ ]
+}

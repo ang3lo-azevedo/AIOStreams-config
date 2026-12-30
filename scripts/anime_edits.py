@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""Write anime-edits/: a Discover row of fan edits, with each anime in its dropdown.
+
+It only lists them. Their pages and streams come from their own addons, which have to be in the
+same AIOStreams config. Run it after changing EDITS:  python3 -I scripts/anime_edits.py
+"""
+
+import json
+import shutil
+import urllib.request
+from pathlib import Path
+
+OUT = Path(__file__).resolve().parent.parent / "anime-edits"
+GUIDE = "https://one-pace-guide.nos4a2.workers.dev"
+ONE_PACE = "https://cdn.jsdelivr.net/gh/6ip/onepace-assets-prm@main/public"
+METAHUB = "https://images.metahub.space/poster/medium/{}/img"
+
+# anime -> (id in its addon, name, poster, description)
+EDITS = {
+    "One Piece": [
+        ("opguide", "One Pace Viewing Guide", f"{ONE_PACE}/poster.jpg", "One Pace, the specials and the filler worth watching, in the best order."),
+        ("pp_onepacee", "One Pace", f"{ONE_PACE}/poster.jpg", "One Piece without filler and padding, closer to the manga."),
+        ("pp_muhnpace", "Muhn Pace", f"{ONE_PACE}/poster_muhn.jpg", "An alternative cut of One Piece's arcs."),
+        ("pp_onipace", "Onigashima Paced", f"{ONE_PACE}/poster_onig.jpg", "A tighter cut of Wano's Onigashima."),
+        ("pp_KUMA_SHAVED", "Shaved Egghead & Kuma Cut", f"{ONE_PACE}/poster_shaved.jpg", "A tighter cut of Egghead, and Kuma's story."),
+        ("funpace", "Fun Pace", f"{ONE_PACE}/poster.jpg", "One Piece's filler arcs, cut to fit between One Pace's."),
+    ],
+    "Naruto": [
+        ("narutoguide", "Naruto Watch Guide", METAHUB.format("tt0409591"), "Naruto without filler from start to finish: Naruto Resealed, NaruCannon Recut, The Last and Sarada Uchiha."),
+        ("narutoresealed", "Naruto Resealed", METAHUB.format("tt0409591"), "The first arc, Land of Waves, with both audio tracks."),
+        ("narutorecut", "NaruCannon Recut", METAHUB.format("tt0988824"), "All of Naruto and Shippuden without filler, in regular-length episodes."),
+    ],
+    "Bleach": [
+        ("cb_bleach_paced", "Bleach: Concentrated + Hollowed", METAHUB.format("tt0434665"), "Bleach without filler, in the order of the Bleach Watch Guide."),
+    ],
+}  # fmt: skip
+
+
+def films():
+    """The films in the One Pace Viewing Guide, in its order."""
+    request = urllib.request.Request(f"{GUIDE}/catalog/movie/opguide-films.json", headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(request, timeout=30) as response:
+        found = json.load(response)["metas"]
+    if not found:
+        raise SystemExit("the guide has no films")
+    return found
+
+
+def write(path, content):
+    file = OUT / path
+    file.parent.mkdir(parents=True, exist_ok=True)
+    file.write_text(json.dumps(content, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def main():
+    rows = {
+        anime: [{"id": i, "type": "series", "name": name, "poster": poster, "description": text} for i, name, poster, text in edits]
+        for anime, edits in EDITS.items()
+    }
+    rows = {"One Piece": rows.pop("One Piece"), "One Piece films": films(), **rows}
+    everything = [meta for anime, metas in rows.items() if anime != "One Piece films" for meta in metas]
+    shutil.rmtree(OUT, ignore_errors=True)
+    write(
+        "manifest.json",
+        {
+            "id": "io.github.ang3lo-azevedo.anime-edits",
+            "version": "1.0.0",
+            "name": "Anime Edits",
+            "description": "Fan edits of anime in one row. Needs the edits' own addons for their pages and streams.",
+            "types": ["anime"],
+            "resources": ["catalog"],
+            "catalogs": [
+                {
+                    "type": "anime",
+                    "id": "anime_edits",
+                    "name": "Anime Edits",
+                    "extra": [{"name": "genre", "options": ["All", *rows], "isRequired": True}],
+                }
+            ],
+        },
+    )
+    write("catalog/anime/anime_edits.json", {"metas": everything})
+    for anime, metas in {"All": everything, **rows}.items():
+        write(f"catalog/anime/anime_edits/genre={anime}.json", {"metas": metas})
+
+
+if __name__ == "__main__":
+    main()
