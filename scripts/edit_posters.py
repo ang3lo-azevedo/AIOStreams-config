@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write anime-edits/posters/: the edit's own poster, one made from its logo or banner, or else the
-show's poster with the edit's name on it, as many edits share one. The posters of the seasons, from the
-edits' sheets, go in posters/seasons/; the addons find them there by the arc's name.
+show's poster with the edit's name on it, as many edits share one. The posters of the seasons go in
+posters/seasons/, where the addons find them by the arc's name: from the edits' sheets, covers, or made from scenes.
 
 Run it after adding an edit to READY, ART or POSTERS, then scripts/anime_edits.py. Needs Nix, for ImageMagick and the font:
 nix shell nixpkgs#imagemagick -c python3 -I scripts/edit_posters.py
@@ -9,6 +9,7 @@ nix shell nixpkgs#imagemagick -c python3 -I scripts/edit_posters.py
 
 import hashlib
 import io
+import json
 import subprocess
 import sys
 import tempfile
@@ -62,6 +63,53 @@ SEASONS = {
         "sarada_uchiha": "9303a001c321b01989dff71c905ccbff",
     }),
 }
+DBR_SHEET = "https://docs.google.com/spreadsheets/d/1zgU-8g85YH4Ml4YQNESm0D_oZzbMbgn5SiEDRC5_YDw/export?format=xlsx"
+DBZ_SHEET = "https://docs.google.com/spreadsheets/d/1YLHNitsS3GD5rJ2L8ZF-EAm-wZBFApwO6Nr_NMTyWCM/export?format=xlsx"
+DB_GUIDE = "https://docs.google.com/presentation/d/1MA7D7__nBUQACGhTJuYrzKK4b6B_Y_R07n2BeoGVy7U/export/pptx"
+SEASONS["dragonballrecut"] = (DBR_SHEET, {"son_goku_saga": "e5a1f482003365d1539e3ac7fce6c82f"})
+# folder/arc -> a cover for it, where the edit's sheet has none
+MANGA = "https://uploads.mangadex.org/covers/"
+COVERS = {
+    "bleach/substitute_soul_reaper": MANGA + "239d6260-d71f-43b0-afff-074e3619e3de/3cbb1b1c-6630-4971-b2b1-e24e6cbf4f40.jpg",
+    "bleach/soul_society": CONCENTRATED + "bleach_soul_society2.webp",
+    "bleach/arrancar": CONCENTRATED + "hueco_mundo.webp",
+    "bleach/the_lost_agent": CONCENTRATED + "The_Lost_Agent.jpg",
+    "dragonballrecut/red_ribbon_saga": MANGA + "40bc649f-7b49-4645-859e-6cd94136e722/55425bfb-b978-473b-99b2-aa8306abbcc4.jpg",
+    "dragonballrecut/piccolo_saga": MANGA + "40bc649f-7b49-4645-859e-6cd94136e722/ed0c980c-cc05-453a-b4ef-e84b5d8d8465.jpg",
+    "berserkkai/the_golden_age_saga": MANGA + "801513ba-a712-498c-8f57-cae55b38cc92/fdca00ea-d95b-45f7-86bb-1ed502430c2f.jpg",
+    "berserkkai/hundred_year_war_saga": MANGA + "801513ba-a712-498c-8f57-cae55b38cc92/7b4ce148-e8be-48fc-b0e2-4bc7964c3982.jpg",
+    "berserkkai/the_eclipse_saga": MANGA + "801513ba-a712-498c-8f57-cae55b38cc92/fa1054c3-d0db-4c41-b7f5-79b240473b7b.jpg",
+}
+# folder/arc -> MD5 of a character in Dragon Ball Z Recut's sheet, and the colours behind; under the edit's logo
+SAGAS = {
+    "dragonballzrecut/saiyan_saga": ("04d94cf1a6ea79d37a12b61d931a4729", "#ffb347", "#a83200"),
+    "dragonballzrecut/freeza_saga": ("b0b62b503ff452dcc963623a12b19184", "#c9a2ff", "#3b1477"),
+    "dragonballzrecut/cell_saga": ("b8154488c58f70c44d608985e4fd455a", "#c8f26b", "#1f5a17"),
+    "dragonballzrecut/buu_saga": ("6fda8f7b979200ba482211996d3a7303", "#ffd1ea", "#a32672"),
+    "dragonballkaizcut/saiyan_saga": ("e8a438c8fe48898cd9ed9fce9cfbfbeb", "#ffb347", "#a83200"),
+    "dragonballkaizcut/freeza_saga": ("db8ebfe05441a0c8ce5293a1fdb0400e", "#c9a2ff", "#3b1477"),
+    "dragonballkaizcut/cell_saga": ("f5178561ed85e1a272ce8250fb553d9b", "#c8f26b", "#1f5a17"),
+    "dragonballkaizcut/buu_saga": ("42bf3c3fd2bc72fa519ccd0398ebc7c8", "#ffd1ea", "#a32672"),
+}
+Z_LOGO, KAI_LOGO = "https://i.imgur.com/TONnXtx.png", "69f2cb3849fed025cd9fa4100b6090f6"
+# Fun Pace's arcs have no artwork: One Piece episode with a scene of the arc, where to cut it (0 left - 1 right), name in lines
+ONE_PIECE = "https://api.tvmaze.com/shows/1505/episodes"
+SCENES = {
+    "funpace/best_cook_of_the_east_blue": (51, 1, "Best Cook of\nthe East Blue"),
+    "funpace/warship_island": (54, 0.2, "Warship\nIsland"),
+    "funpace/nanohana_sandora_desert": (102, 1, "Nanohana &\nSandora Desert"),
+    "funpace/straw_hats_daily": (131, 0.8, "Straw Hats\nDaily"),
+    "funpace/goat_island": (138, 0.2, "Goat\nIsland"),
+    "funpace/rainbow_mist": (143, 0.5, "Rainbow\nMist"),
+    "funpace/marine_base_g_8": (198, 0.8, "Marine Base\nG-8"),
+    "funpace/oceans_dream": (220, 0.5, "Ocean's\nDream"),
+    "funpace/foxys_return": (226, 0.8, "Foxy's\nReturn"),
+    "funpace/before_the_voyage": (317, 0.8, "Before the\nVoyage"),
+    "funpace/ice_hunters": (335, 0.6, "Ice\nHunters"),
+    "funpace/spa_island_vacation": (382, 0.5, "Spa Island\nVacation!"),
+    "funpace/brooks_struggle": (384, 0.8, "Brook's\nStruggle"),
+    "funpace/little_east_blue": (428, 1, "Little\nEast Blue"),
+}
 # id in its addon -> images, and how ImageMagick makes a poster of them
 ART = {
     # Its banner on Nyaa, with the logo moved under Goku
@@ -105,19 +153,21 @@ def main():
 
         def fetch(url):
             file = Path(folder) / str(abs(hash(url)))
-            request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            # MangaDex refuses scripts that say they are a browser
+            request = urllib.request.Request(url, headers={"User-Agent": "edit-posters/1.0" if url.startswith(MANGA) else "Mozilla/5.0"})
             file.write_bytes(urllib.request.urlopen(request, timeout=30).read())
             return url, file
 
         def draw(item):
-            name, (url, title, small, colour) = item
+            name, (url, title, small, colour, *cut) = item
             lines = title.count("\n") + 1
             size = min(84, int(690 / max(map(len, title.split("\n")))))
             # The panel covers the show's own logo, which most posters have there
             top = 712 - int(lines * size * 0.98)
             panel = min(top - 74, 545)
             subprocess.run(
-                ["magick", art[url], "-resize", "500x750^", "-gravity", "north", "-extent", "500x750"]
+                ["magick", art[url]]
+                + (["-resize", "x590", "-gravity", "northwest", "-crop", f"500x590+{int(cut[0] * 548)}+0", "+repage", "-background", "#0b0b0f", "-extent", "500x750"] if cut else ["-resize", "500x750^", "-gravity", "north", "-extent", "500x750"])
                 + ["(", "-size", "500x120", "gradient:#0b0b0f00-#0b0b0f", ")", "-geometry", f"+0+{panel - 120}", "-composite"]
                 + ["-gravity", "northwest", "-fill", "#0b0b0f", "-draw", f"rectangle 0,{panel} 500,750"]
                 + ["-fill", colour, "-draw", f"roundrectangle 30,{top - 58} {54 + len(small) * 17},{top - 20} 8,8"]
@@ -150,6 +200,35 @@ def main():
                 command = ["magick", "-", "-resize", "500x750", "-background", "white", "-gravity", "center", "-extent", "500x750"]
                 subprocess.run([*command, "-strip", "-quality", "88", OUT / "seasons" / name / f"{arc}.jpg"], input=images[inside], check=True)
 
+        def cover(item):
+            name, url = item
+            (OUT / "seasons" / name).parent.mkdir(parents=True, exist_ok=True)
+            # Covers are cut a little to fill the poster; others get white sides
+            shape = subprocess.run(["magick", "identify", "-format", "%[fx:w/h]", art[url]], capture_output=True, text=True, check=True).stdout
+            fill = "^" if 0.65 < float(shape) < 0.72 else ""
+            subprocess.run(["magick", art[url], "-resize", f"500x750{fill}", "-background", "white", "-gravity", "center", "-extent", "500x750", "-strip", "-quality", "88", OUT / "seasons" / f"{name}.jpg"], check=True)
+
+        def saga(item):
+            name, (character, light, dark) = item
+            (OUT / "seasons" / name).parent.mkdir(parents=True, exist_ok=True)
+            who, logo = Path(folder) / name.replace("/", "-"), art[Z_LOGO]
+            who.write_bytes(inside_sheet(DBZ_SHEET)[character])
+            if name.startswith("dragonballkaizcut"):
+                logo = Path(folder) / f"{who.name}-logo"
+                logo.write_bytes(inside_sheet(DB_GUIDE)[KAI_LOGO])
+            subprocess.run(
+                ["magick", "-size", "500x750", f"radial-gradient:{light}-{dark}"]
+                + ["(", who, "-trim", "+repage", "-resize", "470x550", ")", "-gravity", "south", "-geometry", "+0+16", "-composite"]
+                + ["(", logo, "-trim", "+repage", "-resize", "440x155", ")", "-gravity", "north", "-geometry", "+0+18", "-composite"]
+                + ["-strip", "-quality", "88", OUT / "seasons" / f"{name}.jpg"],
+                check=True,
+            )
+
+        def scenes(item):
+            (OUT / "seasons" / "funpace").mkdir(parents=True, exist_ok=True)
+            arc, (_, cut, title) = item
+            draw((f"seasons/{arc}", (still[arc], title, "FUN PACE", EDIT, cut)))
+
         def copy(item):
             name, (url, inside) = item
             file = art[url]
@@ -159,10 +238,12 @@ def main():
             subprocess.run(["magick", file, "-resize", "500x750^", "-gravity", "center", "-extent", "500x750", "-strip", "-quality", "88", OUT / f"{name}.jpg"], check=True)
 
         with ThreadPoolExecutor(4) as pool:
-            urls = {p[0] for p in [*POSTERS.values(), *READY.values(), *SEASONS.values()]} | {u for images, _ in ART.values() for u in images}
+            episodes = json.loads(fetch(ONE_PIECE)[1].read_bytes())
+            still = {arc: episodes[n - 1]["image"]["original"] for arc, (n, _, _) in SCENES.items()}
+            urls = {*COVERS.values(), *still.values(), DBZ_SHEET, DB_GUIDE, Z_LOGO} | {p[0] for p in [*POSTERS.values(), *READY.values(), *SEASONS.values()]} | {u for images, _ in ART.values() for u in images}
             art = dict(pool.map(fetch, urls))
-            for make, edits in ((draw, POSTERS), (compose, ART), (copy, READY), (seasons, SEASONS)):
-                list(pool.map(make, ((k, v) for k, v in edits.items() if k in (sys.argv[1:] or edits))))
+            for make, edits in ((draw, POSTERS), (compose, ART), (copy, READY), (seasons, SEASONS), (cover, COVERS), (saga, SAGAS), (scenes, SCENES)):
+                list(pool.map(make, ((k, v) for k, v in edits.items() if not sys.argv[1:] or k.split("/")[0] in sys.argv[1:])))
 
 
 if __name__ == "__main__":
