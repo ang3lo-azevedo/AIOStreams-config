@@ -55,6 +55,7 @@ Your instance needs AIOStreams 2.39 or newer. It may also limit how many addons 
 
 | Filter | Shows |
 |---|---|
+| After credits | Whether a film has scenes during or after the credits |
 | Ready | Versions cached on your debrid service, which start right away |
 | Ready 4K | The same, in 4K |
 | Ready 4K light | The same, in 4K under 30 Mbps, for smaller files |
@@ -67,7 +68,6 @@ Your instance needs AIOStreams 2.39 or newer. It may also limit how many addons 
 | SeaDex | Anime releases recommended by SeaDex |
 | Dual audio | Releases with two audio languages, mostly anime |
 | Português | Portuguese audio, from Portugal or Brazil |
-| After credits | Whether a film has scenes during or after the credits |
 
 They are saved in your app account, so importing a configuration doesn't add them. In the app, open **Settings → Playback → Versions**, choose **Import** under quick filters and paste this link:
 

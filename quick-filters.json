@@ -1,5 +1,6 @@
 {
   "quickFilters": [
+    {"name": "After credits", "query": "After-Credits Scenes"},
     {"name": "Ready", "query": "⚡"},
     {"name": "Ready 4K", "query": "/⚡[\\s\\S]*(\\| 4K|2160p)/"},
     {"name": "Ready 4K light", "query": "/⚡[\\s\\S]*?\\| 4K[\\s\\S]*?\\| ([0-9]|[12][0-9])(\\.\\d+)? Mbps/"},
@@ -11,7 +12,6 @@
     {"name": "Usenet", "query": "📰"},
     {"name": "SeaDex", "query": "/SeaDex (Best|Alt)/"},
     {"name": "Dual audio", "query": "/\\bdual\\b/"},
-    {"name": "Português", "query": "/🇵🇹|português/"},
-    {"name": "After credits", "query": "After-Credits Scenes"}
+    {"name": "Português", "query": "/🇵🇹|português/"}
   ]
 }
