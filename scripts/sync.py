@@ -72,7 +72,10 @@ KEY_OPTIONS = {"subsource": "subSourceApiKey", "subdl": "subDlApiKey"}
 
 # Never published, along with any addon only they turn on
 PRIVATE_VARIANTS = {"private", "primary"}
-PRIVATE_ADDONS = {"Floppy", "Waypoint", "AIOMetadata", "Stremboxd", "MAL-Stremio Addon", "librarySync Watchlists"}
+PRIVATE_ADDONS = {
+    "Floppy", "Waypoint", "AIOMetadata", "Stremboxd", "MAL-Stremio Addon", "librarySync Watchlists",
+    "Naruto torrents (TorBox)",
+}  # fmt: skip
 
 # No longer used
 REMOVED_ADDONS = {"Youtubio"}
@@ -85,6 +88,7 @@ ADDON_TYPES = {
     "Catalogs and metadata": {"Cinemeta", "meta_catalogs"},
     "Portuguese content": {"Tuga"},
     "One Pace": {"One Pace"},
+    "Anime cuts": {"Anime cuts"},
     "Torrents and Usenet": {"Torrents", "Debrid", "Usenet"},
     "Direct links": {"HTTP"},
     "Live TV and sports": {"IPTV"},
