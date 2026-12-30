@@ -131,7 +131,7 @@ ART = {
 # id in its addon -> (poster of the show, name in lines, small text, colour)
 POSTERS = {
     "opguide": (ONE_PACE, "One Pace", "WATCH GUIDE", GUIDE),
-    "funpace": (ONE_PACE, "Fun Pace", "FILLER ARCS", EDIT),
+    "funpace": (ONE_PACE, "Fun Pace", "FAN EDIT", EDIT),
     "narutoguide": (METAHUB.format("tt0409591"), "Naruto", "WATCH GUIDE", GUIDE),
     "narutorecut": (METAHUB.format("tt0988824"), "NaruCannon\nRecut", "FAN EDIT", EDIT),
     "bleachguide": (METAHUB.format("tt0434665"), "Bleach", "WATCH GUIDE", GUIDE),
