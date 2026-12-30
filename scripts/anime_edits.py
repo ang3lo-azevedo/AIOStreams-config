@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Write anime-edits/: a Discover row of fan edits, with each anime in its dropdown.
 
+The films are a row of their own with the same name, as the AIOStreams app shows only movies or only
+shows in a row, and its Movies/Shows switch goes to the row of the same name.
+
 It only lists them. Their pages and streams come from their own addons, which have to be in the
 same AIOStreams config. Run it after changing EDITS:  python3 -I scripts/anime_edits.py
 """
@@ -66,35 +69,29 @@ def main():
         anime: [{"id": i, "type": "series", "name": name, "poster": poster, "description": text} for i, name, poster, text in edits]
         for anime, edits in EDITS.items()
     }
-    movies = films()
-    # The films come last, after every anime's edits
-    everything = [meta for metas in rows.values() for meta in metas] + movies
-    one_piece = rows.pop("One Piece")
-    rows = {"One Piece": one_piece + movies, "One Piece films": movies, **rows}
-    rows = {"Watch guides": [meta for meta in everything if meta["id"] in GUIDES], **rows}
+    everything = [meta for metas in rows.values() for meta in metas]
+    rows = {"All": everything, "Watch guides": [meta for meta in everything if meta["id"] in GUIDES], **rows}
+    catalogs = {("anime", "anime_edits"): rows, ("movie", "anime_edits_films"): {"One Piece": films()}}
     shutil.rmtree(OUT, ignore_errors=True)
     write(
         "manifest.json",
         {
             "id": "io.github.ang3lo-azevedo.anime-edits",
-            "version": "1.1.0",
+            "version": "1.2.0",
             "name": "Anime Edits",
             "description": "Fan edits of anime in one row. Needs the edits' own addons for their pages and streams.",
-            "types": ["anime"],
+            "types": ["anime", "movie"],
             "resources": ["catalog"],
             "catalogs": [
-                {
-                    "type": "anime",
-                    "id": "anime_edits",
-                    "name": "Anime Edits",
-                    "extra": [{"name": "genre", "options": ["All", *rows], "isRequired": True}],
-                }
+                {"type": kind, "id": key, "name": "Anime Edits", "extra": [{"name": "genre", "options": [*rows], "isRequired": True}]}
+                for (kind, key), rows in catalogs.items()
             ],
         },
     )
-    write("catalog/anime/anime_edits.json", {"metas": everything})
-    for anime, metas in {"All": everything, **rows}.items():
-        write(f"catalog/anime/anime_edits/genre={anime}.json", {"metas": metas})
+    for (kind, key), rows in catalogs.items():
+        write(f"catalog/{kind}/{key}.json", {"metas": next(iter(rows.values()))})
+        for anime, metas in rows.items():
+            write(f"catalog/{kind}/{key}/genre={anime}.json", {"metas": metas})
 
 
 if __name__ == "__main__":
