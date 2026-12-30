@@ -4,21 +4,21 @@
    "id": "bleachguide",
    "type": "series",
    "name": "Bleach Watch Guide",
-   "poster": "https://images.metahub.space/poster/medium/tt0434665/img",
+   "poster": "https://raw.githubusercontent.com/ang3lo-azevedo/AIOStreams-config/main/anime-edits/posters/bleachguide.jpg",
    "description": "Bleach without filler from start to finish: Concentrated Bleach, Hollowed Bleach and Thousand-Year Blood War."
   },
   {
    "id": "concentratedbleach",
    "type": "series",
    "name": "Concentrated Bleach",
-   "poster": "https://images.metahub.space/poster/medium/tt0434665/img",
+   "poster": "https://raw.githubusercontent.com/ang3lo-azevedo/AIOStreams-config/main/anime-edits/posters/concentratedbleach.jpg",
    "description": "Bleach closer to the manga, up to the Arrancar arc for now."
   },
   {
    "id": "hollowedbleach",
    "type": "series",
    "name": "Hollowed Bleach",
-   "poster": "https://images.metahub.space/poster/medium/tt0434665/img",
+   "poster": "https://raw.githubusercontent.com/ang3lo-azevedo/AIOStreams-config/main/anime-edits/posters/hollowedbleach.jpg",
    "description": "The Arrancar and Lost Agent arcs, with two specials."
   }
  ]

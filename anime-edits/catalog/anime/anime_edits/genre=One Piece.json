@@ -4,7 +4,7 @@
    "id": "opguide",
    "type": "series",
    "name": "One Pace Viewing Guide",
-   "poster": "https://cdn.jsdelivr.net/gh/6ip/onepace-assets-prm@main/public/poster.jpg",
+   "poster": "https://raw.githubusercontent.com/ang3lo-azevedo/AIOStreams-config/main/anime-edits/posters/opguide.jpg",
    "description": "One Pace, the specials and the filler worth watching, in the best order."
   },
   {
@@ -39,7 +39,7 @@
    "id": "funpace",
    "type": "series",
    "name": "Fun Pace",
-   "poster": "https://cdn.jsdelivr.net/gh/6ip/onepace-assets-prm@main/public/poster.jpg",
+   "poster": "https://raw.githubusercontent.com/ang3lo-azevedo/AIOStreams-config/main/anime-edits/posters/funpace.jpg",
    "description": "One Piece's filler arcs, cut to fit between One Pace's."
   }
  ]

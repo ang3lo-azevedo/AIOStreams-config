@@ -16,39 +16,41 @@ from pathlib import Path
 OUT = Path(__file__).resolve().parent.parent / "anime-edits"
 GUIDE = "https://one-pace-guide.nos4a2.workers.dev"
 ONE_PACE = "https://cdn.jsdelivr.net/gh/6ip/onepace-assets-prm@main/public"
+# Drawn by scripts/edit_posters.py, as the show's own would look the same for several of them
+POSTER = "https://raw.githubusercontent.com/ang3lo-azevedo/AIOStreams-config/main/anime-edits/posters/{}.jpg"
 METAHUB = "https://images.metahub.space/poster/medium/{}/img"
 
 # anime -> (id in its addon, name, poster, description)
 EDITS = {
     "One Piece": [
-        ("opguide", "One Pace Viewing Guide", f"{ONE_PACE}/poster.jpg", "One Pace, the specials and the filler worth watching, in the best order."),
+        ("opguide", "One Pace Viewing Guide", POSTER.format("opguide"), "One Pace, the specials and the filler worth watching, in the best order."),
         ("pp_onepacee", "One Pace", f"{ONE_PACE}/poster.jpg", "One Piece without filler and padding, closer to the manga."),
         ("pp_muhnpace", "Muhn Pace", f"{ONE_PACE}/poster_muhn.jpg", "An alternative cut of One Piece's arcs."),
         ("pp_onipace", "Onigashima Paced", f"{ONE_PACE}/poster_onig.jpg", "A tighter cut of Wano's Onigashima."),
         ("pp_KUMA_SHAVED", "Shaved Egghead & Kuma Cut", f"{ONE_PACE}/poster_shaved.jpg", "A tighter cut of Egghead, and Kuma's story."),
-        ("funpace", "Fun Pace", f"{ONE_PACE}/poster.jpg", "One Piece's filler arcs, cut to fit between One Pace's."),
+        ("funpace", "Fun Pace", POSTER.format("funpace"), "One Piece's filler arcs, cut to fit between One Pace's."),
     ],
     "Naruto": [
-        ("narutoguide", "Naruto Watch Guide", METAHUB.format("tt0409591"), "Naruto without filler from start to finish: Naruto Resealed, NaruCannon Recut, The Last and Sarada Uchiha."),
-        ("narutoresealed", "Naruto Resealed", METAHUB.format("tt0409591"), "The first arc, Land of Waves, with both audio tracks."),
-        ("narutorecut", "NaruCannon Recut", METAHUB.format("tt0988824"), "All of Naruto and Shippuden without filler, in regular-length episodes."),
+        ("narutoguide", "Naruto Watch Guide", POSTER.format("narutoguide"), "Naruto without filler from start to finish: Naruto Resealed, NaruCannon Recut, The Last and Sarada Uchiha."),
+        ("narutoresealed", "Naruto Resealed", POSTER.format("narutoresealed"), "The first arc, Land of Waves, with both audio tracks."),
+        ("narutorecut", "NaruCannon Recut", POSTER.format("narutorecut"), "All of Naruto and Shippuden without filler, in regular-length episodes."),
     ],
     "Bleach": [
-        ("bleachguide", "Bleach Watch Guide", METAHUB.format("tt0434665"), "Bleach without filler from start to finish: Concentrated Bleach, Hollowed Bleach and Thousand-Year Blood War."),
-        ("concentratedbleach", "Concentrated Bleach", METAHUB.format("tt0434665"), "Bleach closer to the manga, up to the Arrancar arc for now."),
-        ("hollowedbleach", "Hollowed Bleach", METAHUB.format("tt0434665"), "The Arrancar and Lost Agent arcs, with two specials."),
+        ("bleachguide", "Bleach Watch Guide", POSTER.format("bleachguide"), "Bleach without filler from start to finish: Concentrated Bleach, Hollowed Bleach and Thousand-Year Blood War."),
+        ("concentratedbleach", "Concentrated Bleach", POSTER.format("concentratedbleach"), "Bleach closer to the manga, up to the Arrancar arc for now."),
+        ("hollowedbleach", "Hollowed Bleach", POSTER.format("hollowedbleach"), "The Arrancar and Lost Agent arcs, with two specials."),
     ],
     "Dragon Ball": [
-        ("dragonballguide", "Dragon Ball Watch Guide", METAHUB.format("tt0088509"), "Dragon Ball without filler from start to finish: both Recuts, the TV specials, the films, Super and Daima."),
-        ("dragonballrecut", "Dragon Ball Recut", METAHUB.format("tt0088509"), "The first series, in Japanese and English."),
-        ("dragonballzrecut", "Dragon Ball Z Recut", METAHUB.format("tt0214341"), "Dragon Ball Z in the manga's order, in Japanese."),
-        ("dragonballkaizcut", "Dragon Ball Kai Z-Cut", METAHUB.format("tt1409055"), "Kai's dialogue and pace with Z's picture, for the English dub."),
+        ("dragonballguide", "Dragon Ball Watch Guide", POSTER.format("dragonballguide"), "Dragon Ball without filler from start to finish: both Recuts, the TV specials, the films, Super and Daima."),
+        ("dragonballrecut", "Dragon Ball Recut", POSTER.format("dragonballrecut"), "The first series, in Japanese and English."),
+        ("dragonballzrecut", "Dragon Ball Z Recut", POSTER.format("dragonballzrecut"), "Dragon Ball Z in the manga's order, in Japanese."),
+        ("dragonballkaizcut", "Dragon Ball Kai Z-Cut", POSTER.format("dragonballkaizcut"), "Kai's dialogue and pace with Z's picture, for the English dub."),
     ],
     "Black Clover": [
-        ("blackcloverpace", "Black Clover Pace", METAHUB.format("tt7441658"), "Black Clover without filler: the edit up to the Seabed Temple for now, then the original episodes."),
+        ("blackcloverpace", "Black Clover Pace", POSTER.format("blackcloverpace"), "Black Clover without filler: the edit up to the Seabed Temple for now, then the original episodes."),
     ],
     "Berserk": [
-        ("berserkkai", "Berserk Kai", METAHUB.format("tt0318871"), "Berserk closer to the manga, from all its adaptations put together. English dub."),
+        ("berserkkai", "Berserk Kai", POSTER.format("berserkkai"), "Berserk closer to the manga, from all its adaptations put together. English dub."),
     ],
 }  # fmt: skip
 GUIDES = ("opguide", "narutoguide", "bleachguide", "dragonballguide")
@@ -100,7 +102,7 @@ def main():
     everything = [meta for metas in rows.values() for meta in metas]
     rows = {"All": everything, "Watch guides": [meta for meta in everything if meta["id"] in GUIDES], **rows}
     catalogs = {("anime", "anime_edits"): rows, ("movie", "anime_edits_films"): {"One Piece": films()}}
-    shutil.rmtree(OUT, ignore_errors=True)
+    shutil.rmtree(OUT / "catalog", ignore_errors=True)
     write(
         "manifest.json",
         {
