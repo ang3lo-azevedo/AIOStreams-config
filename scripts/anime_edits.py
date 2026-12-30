@@ -66,8 +66,11 @@ def main():
         anime: [{"id": i, "type": "series", "name": name, "poster": poster, "description": text} for i, name, poster, text in edits]
         for anime, edits in EDITS.items()
     }
-    rows = {"One Piece": rows.pop("One Piece"), "One Piece films": films(), **rows}
-    everything = [meta for anime, metas in rows.items() if anime != "One Piece films" for meta in metas]
+    movies = films()
+    # The films come last, after every anime's edits
+    everything = [meta for metas in rows.values() for meta in metas] + movies
+    one_piece = rows.pop("One Piece")
+    rows = {"One Piece": one_piece + movies, "One Piece films": movies, **rows}
     rows = {"Watch guides": [meta for meta in everything if meta["id"] in GUIDES], **rows}
     shutil.rmtree(OUT, ignore_errors=True)
     write(
