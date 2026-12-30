@@ -611,6 +611,7 @@
       "type": "anime",
       "name": "One Pace",
       "shuffle": false,
+      "onlyOnDiscover": true,
       "enabled": true,
       "usePosterService": false,
       "hideable": true,
@@ -628,6 +629,84 @@
       "genreRequired": false,
       "searchable": false,
       "addonName": "One Pace Viewing Guide"
+    },
+    {
+      "id": "09ee3b0.opguide-films",
+      "type": "movie",
+      "name": "One Pace Viewing Guide Films",
+      "shuffle": false,
+      "onlyOnDiscover": false,
+      "enabled": true,
+      "usePosterService": false,
+      "hideable": true,
+      "genreRequired": false,
+      "searchable": false,
+      "addonName": "One Pace Viewing Guide"
+    },
+    {
+      "id": "f7ae3b0.funpace",
+      "type": "series",
+      "name": "Fun Pace",
+      "shuffle": false,
+      "onlyOnDiscover": false,
+      "enabled": true,
+      "usePosterService": false,
+      "hideable": true,
+      "genreRequired": false,
+      "searchable": false,
+      "addonName": "Fun Pace"
+    },
+    {
+      "id": "ac1e3b0.narutoguide",
+      "type": "series",
+      "name": "Naruto Watch Guide",
+      "shuffle": false,
+      "onlyOnDiscover": true,
+      "enabled": true,
+      "usePosterService": false,
+      "hideable": true,
+      "genreRequired": false,
+      "searchable": false,
+      "addonName": "Naruto Recut"
+    },
+    {
+      "id": "ac1e3b0.narutoresealed",
+      "type": "series",
+      "name": "Naruto Resealed",
+      "shuffle": false,
+      "onlyOnDiscover": true,
+      "enabled": true,
+      "usePosterService": false,
+      "hideable": true,
+      "genreRequired": false,
+      "searchable": false,
+      "addonName": "Naruto Recut"
+    },
+    {
+      "id": "ac1e3b0.narutorecut",
+      "type": "series",
+      "name": "NaruCannon Recut",
+      "shuffle": false,
+      "onlyOnDiscover": true,
+      "enabled": true,
+      "usePosterService": false,
+      "hideable": true,
+      "genreRequired": false,
+      "searchable": false,
+      "addonName": "Naruto Recut"
+    },
+    {
+      "id": "ac2e3b0.bleach_paced_catalog",
+      "type": "series",
+      "name": "Bleach Concentrated + Hollowed",
+      "shuffle": false,
+      "onlyOnDiscover": true,
+      "enabled": true,
+      "usePosterService": false,
+      "hideable": true,
+      "genreRequired": false,
+      "searchable": false,
+      "addonName": "Bleach Concentrated + Hollowed"
     },
     {
       "id": "545e3b0.seriesCatalog",
@@ -1637,7 +1716,9 @@
         "id=09ee3b0.opguide&type=series",
         "id=a2ce3b0.seriesCatalog&type=anime",
         "id=c1ee3b0.seriesCatalog&type=anime",
-        "id=545e3b0.seriesCatalog&type=series"
+        "id=545e3b0.seriesCatalog&type=series",
+        "id=f7ae3b0.funpace&type=series",
+        "id=09ee3b0.opguide-films&type=movie"
       ],
       "enabled": true,
       "deduplicationMethods": [
@@ -1941,11 +2022,11 @@
     {
       "type": "custom",
       "instanceId": "09e",
-      "enabled": true,
+      "enabled": false,
       "category": "One Pace",
       "options": {
         "name": "One Pace Viewing Guide",
-        "manifestUrl": "https://ang3lo-azevedo.github.io/one-pace-viewing-guide/stremio/manifest.json",
+        "manifestUrl": "https://one-pace-guide.nos4a2.workers.dev/manifest.json",
         "timeout": 15000,
         "resources": [],
         "mediaTypes": [],
@@ -2004,6 +2085,22 @@
     },
     {
       "type": "custom",
+      "instanceId": "f7a",
+      "enabled": true,
+      "category": "One Pace",
+      "options": {
+        "name": "Fun Pace",
+        "manifestUrl": "https://ang3lo-azevedo.github.io/fun-pace-addon/manifest.json",
+        "timeout": 15000,
+        "resources": [],
+        "mediaTypes": [],
+        "libraryAddon": false,
+        "formatPassthrough": false,
+        "resultPassthrough": false
+      }
+    },
+    {
+      "type": "custom",
       "instanceId": "9d2",
       "enabled": true,
       "category": "One Pace",
@@ -2015,6 +2112,54 @@
         "mediaTypes": [],
         "libraryAddon": false,
         "resultPassthrough": false
+      }
+    },
+    {
+      "type": "custom",
+      "instanceId": "ac1",
+      "enabled": true,
+      "category": "Anime cuts",
+      "options": {
+        "name": "Naruto Recut",
+        "manifestUrl": "https://ang3lo-azevedo.github.io/naruto-recut-addon/manifest.json",
+        "timeout": 15000,
+        "resources": [],
+        "mediaTypes": [],
+        "libraryAddon": false,
+        "formatPassthrough": false,
+        "resultPassthrough": false
+      }
+    },
+    {
+      "type": "custom",
+      "instanceId": "ac2",
+      "enabled": true,
+      "category": "Anime cuts",
+      "options": {
+        "name": "Bleach Concentrated + Hollowed",
+        "manifestUrl": "https://haidangvu3.github.io/bleach-paced-stremio/manifest.json",
+        "timeout": 15000,
+        "resources": [],
+        "mediaTypes": [],
+        "libraryAddon": false,
+        "formatPassthrough": false,
+        "resultPassthrough": false
+      }
+    },
+    {
+      "type": "custom",
+      "instanceId": "ac3",
+      "enabled": true,
+      "category": "Anime cuts",
+      "options": {
+        "name": "SelectaVision (Dragon Ball)",
+        "manifestUrl": "https://edersonff.github.io/selecta-vision-stremio/manifest.json",
+        "timeout": 15000,
+        "resources": [],
+        "mediaTypes": [],
+        "libraryAddon": false,
+        "formatPassthrough": false,
+        "resultPassthrough": true
       }
     },
     {
@@ -2435,27 +2580,6 @@
           "movie",
           "series"
         ],
-        "services": [
-          "aiostreams"
-        ],
-        "searchMode": "auto",
-        "seasonEpisodeStrategy": "episode",
-        "paginate": false,
-        "useMultipleInstances": false
-      }
-    },
-    {
-      "type": "newznab",
-      "instanceId": "148",
-      "enabled": false,
-      "category": "Usenet",
-      "options": {
-        "name": "TorBox Search",
-        "api": {
-          "url": "https://search-api.torbox.app/newznab/api"
-        },
-        "timeout": 15000,
-        "mediaTypes": [],
         "services": [
           "aiostreams"
         ],

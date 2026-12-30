@@ -114,11 +114,20 @@ Quick filters added by link update themselves.
 
 | Addon | Main | Free |
 |---|:-:|:-:|
-| One Pace Viewing Guide | ✅ | ✅ |
+| One Pace Viewing Guide | 🔑 | 🔑 |
 | One Pace Debrid | ✅ | ✅ |
 | One Pace RD Premium | 🔑 |  |
 | One Pace Premium P2P | ✅ | ✅ |
+| Fun Pace | ✅ | ✅ |
 | One Pace PT-BR Subs | ✅ | ✅ |
+
+### Anime cuts
+
+| Addon | Main | Free |
+|---|:-:|:-:|
+| Naruto Recut | ✅ | ✅ |
+| Bleach Concentrated + Hollowed | ✅ | ✅ |
+| SelectaVision (Dragon Ball) | ✅ | ✅ |
 
 ### Torrents and Usenet
 
