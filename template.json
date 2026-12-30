@@ -44,13 +44,6 @@
         "required": false
       },
       {
-        "id": "addon_ac0",
-        "name": "Anime Edits link",
-        "description": "Optional. Set it up at https://raw.githubusercontent.com and paste your manifest link. Leave it empty to go without this addon.",
-        "type": "url",
-        "required": false
-      },
-      {
         "id": "addon_296",
         "name": "SubSource API key",
         "description": "Optional. Leave it empty to go without this addon.",
@@ -65,7 +58,7 @@
         "required": false
       }
     ],
-    "version": "2026.1230.2"
+    "version": "2026.1230.3"
   },
   "config": {
     "showChanges": true,
@@ -2138,14 +2131,13 @@
         }
       },
       {
-        "__if": "inputs.addon_ac0",
         "type": "custom",
         "instanceId": "ac0",
         "enabled": true,
         "category": "Anime cuts",
         "options": {
           "name": "Anime Edits",
-          "manifestUrl": "{{inputs.addon_ac0}}",
+          "manifestUrl": "https://raw.githubusercontent.com/ang3lo-azevedo/AIOStreams-config/main/anime-edits/manifest.json",
           "timeout": 15000,
           "resources": [],
           "mediaTypes": [],

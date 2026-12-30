@@ -93,84 +93,84 @@ Quick filters added by link update themselves.
 
 | Addon | Main | Free |
 |---|:-:|:-:|
-| Cinemeta | ✅ | ✅ |
-| Anime Kitsu | ✅ | ✅ |
-| Stremio Stinger Pro | 🔑 | 🔑 |
+| [Cinemeta](https://v3-cinemeta.strem.io) | ✅ | ✅ |
+| [Anime Kitsu](https://github.com/TheBeastLT/stremio-kitsu-anime) | ✅ | ✅ |
+| [Stremio Stinger Pro](https://github.com/schultz911/stremio-stinger-pro) | 🔑 | 🔑 |
 
 ### Portuguese content
 
 | Addon | Main | Free |
 |---|:-:|:-:|
-| Cotonet | ✅ | ✅ |
-| TugaKids | 🔑 | 🔑 |
-| Tugaflix | ✅ | ✅ |
-| CotonetKids | ✅ | ✅ |
-| RTP Play | ✅ | ✅ |
-| SIC | ✅ | ✅ |
-| TVI Player | ✅ | ✅ |
-| TVs de Portugal | ✅ | ✅ |
+| [Cotonet](https://cotonetnet-cotonet.hf.space) | ✅ | ✅ |
+| [TugaKids](https://e1d6cc1ff4a7-tugakids-stremio.baby-beamup.club/configure/) | 🔑 | 🔑 |
+| [Tugaflix](https://tugaflix.vercel.app) | ✅ | ✅ |
+| [CotonetKids](https://tvs-de-portugal.fly.dev/kids/configure) | ✅ | ✅ |
+| [RTP Play](https://tvs-de-portugal.fly.dev/rtp/configure) | ✅ | ✅ |
+| [SIC](https://tvs-de-portugal.fly.dev/sic/configure) | ✅ | ✅ |
+| [TVI Player](https://tvs-de-portugal.fly.dev/tvi/configure) | ✅ | ✅ |
+| [TVs de Portugal](https://tvs-de-portugal.fly.dev/tv/configure) | ✅ | ✅ |
 
 ### One Pace
 
 | Addon | Main | Free |
 |---|:-:|:-:|
-| One Pace Viewing Guide | 🔑 | 🔑 |
-| One Pace Debrid | ✅ | ✅ |
-| One Pace RD Premium | 🔑 |  |
-| One Pace Premium P2P | ✅ | ✅ |
-| Fun Pace | ✅ | ✅ |
-| One Pace PT-BR Subs | ✅ | ✅ |
+| [One Pace Viewing Guide](https://ang3lo-azevedo.github.io/one-pace-viewing-guide/) | 🔑 | 🔑 |
+| [One Pace Debrid](https://onepace.191227.xyz) | ✅ | ✅ |
+| [One Pace RD Premium](https://onepace-premium.1102011.xyz) | 🔑 |  |
+| [One Pace Premium P2P](https://onepace-premium.1102011.xyz) | ✅ | ✅ |
+| [Fun Pace](https://github.com/ang3lo-azevedo/fun-pace-addon) | ✅ | ✅ |
+| [One Pace PT-BR Subs](https://3715ec511f6d-onepace-ptbr-addon.baby-beamup.club) | ✅ | ✅ |
 
 ### Anime cuts
 
 | Addon | Main | Free |
 |---|:-:|:-:|
-| Anime Edits | 🔑 | 🔑 |
-| Naruto Recut | ✅ | ✅ |
-| Bleach Recut | ✅ | ✅ |
-| Dragon Ball Recut | ✅ | ✅ |
+| [Anime Edits](https://github.com/ang3lo-azevedo/AIOStreams-config/tree/main/anime-edits) | ✅ | ✅ |
+| [Naruto Recut](https://github.com/ang3lo-azevedo/naruto-recut-addon) | ✅ | ✅ |
+| [Bleach Recut](https://github.com/ang3lo-azevedo/bleach-recut-addon) | ✅ | ✅ |
+| [Dragon Ball Recut](https://github.com/ang3lo-azevedo/dragon-ball-recut-addon) | ✅ | ✅ |
 
 ### Torrents and Usenet
 
 | Addon | Main | Free |
 |---|:-:|:-:|
-| StremThru Torz | ✅ | ✅ |
-| Comet | 🔀 | ✅ |
-| SeaDex | 🔀 |  |
-| Meteor | 🔀 |  |
-| Knaben | 🔀 |  |
-| nekoBT | 🔀 |  |
-| Usenet Crawler | 🔑 |  |
-| Anime Tosho | 🔑 |  |
-| ameNZB | 🔑 |  |
-| nzbRAGE | 🔑 |  |
-| Torrentio |  | ✅ |
+| [StremThru Torz](https://github.com/MunifTanjim/stremthru) | ✅ | ✅ |
+| [Comet](https://github.com/g0ldyy/comet) | 🔀 | ✅ |
+| [SeaDex](https://releases.moe) | 🔀 |  |
+| [Meteor](https://meteorfortheweebs.midnightignite.me/about) | 🔀 |  |
+| [Knaben](https://knaben.org) | 🔀 |  |
+| [nekoBT](https://nekobt.to) | 🔀 |  |
+| [Usenet Crawler](https://www.usenet-crawler.com) | 🔑 |  |
+| [Anime Tosho](https://github.com/animetosho) | 🔑 |  |
+| [ameNZB](https://amenzb.moe) | 🔑 |  |
+| [nzbRAGE](https://nzbrage.com) | 🔑 |  |
+| [Torrentio](https://torrentio.strem.fun/configure) |  | ✅ |
 
 ### Direct links
 
 | Addon | Main | Free |
 |---|:-:|:-:|
-| HdHub | ✅ | ✅ |
-| yastream |  | ✅ |
-| Sootio |  | ✅ |
+| [HdHub](https://hdhub.thevolecitor.qzz.io) | ✅ | ✅ |
+| [yastream](https://github.com/hoangtamthai/yastream) |  | ✅ |
+| [Sootio](https://github.com/sooti/sootio-stremio-addon) |  | ✅ |
 
 ### Live TV and sports
 
 | Addon | Main | Free |
 |---|:-:|:-:|
-| TvVoo | ✅ | ✅ |
-| StremVerse | ✅ | ✅ |
-| TV Portuguesa | ✅ | ✅ |
+| [TvVoo](https://github.com/qwertyuiop8899/tvvoo) | ✅ | ✅ |
+| [StremVerse](https://stremverse1.alwaysdata.net) | ✅ | ✅ |
+| [TV Portuguesa](https://tvs-de-portugal.fly.dev/portuguesa/configure) | ✅ | ✅ |
 
 ### Subtitles
 
 | Addon | Main | Free |
 |---|:-:|:-:|
-| 🍿 Subtitles: Extended | ✅ | ✅ |
-| OpenSubtitles V3+ | ✅ | ✅ |
-| SubSource | 🔑 | 🔑 |
-| SubDL | 🔑 | 🔑 |
-| OpenSubtitles V3+ Backup | ✅ | ✅ |
+| [🍿 Subtitles: Extended](https://popcorn-notes.lsoares.workers.dev) | ✅ | ✅ |
+| [OpenSubtitles V3+](https://opensubtitles.stremio.homes) | ✅ | ✅ |
+| [SubSource](https://subsource.net) | 🔑 | 🔑 |
+| [SubDL](https://subdl.com) | 🔑 | 🔑 |
+| [OpenSubtitles V3+ Backup](https://opensubtitles.stremio.homes) | ✅ | ✅ |
 
 <!-- addons:end -->
 

@@ -2208,11 +2208,11 @@
     {
       "type": "custom",
       "instanceId": "ac0",
-      "enabled": false,
+      "enabled": true,
       "category": "Anime cuts",
       "options": {
         "name": "Anime Edits",
-        "manifestUrl": "https://raw.githubusercontent.com/manifest.json",
+        "manifestUrl": "https://raw.githubusercontent.com/ang3lo-azevedo/AIOStreams-config/main/anime-edits/manifest.json",
         "timeout": 15000,
         "resources": [],
         "mediaTypes": [],
