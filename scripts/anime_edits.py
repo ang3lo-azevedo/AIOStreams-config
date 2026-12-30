@@ -53,30 +53,36 @@ EDITS = {
 }  # fmt: skip
 GUIDES = ("opguide", "narutoguide", "bleachguide", "dragonballguide")
 
-# The guide has it as an episode, as One Pace released it too, so it isn't among the guide's films
-FAN_LETTER = {
-    "id": "tt33998607",
-    "type": "movie",
-    "name": "TV Special 14 - One Piece Fan Letter (2024)",
-    "poster": METAHUB.format("tt33998607"),
-    "background": "https://images.metahub.space/background/medium/tt33998607/img",
-    "description": 'Watch after "Return to Sabaody 03 - Dive, Dive, Dive!"\n2024 special directed by Megumi Ishitani, from the novel Straw Hat Stories.',
-    "releaseInfo": "2024",
-    "imdbRating": "9.2",
-}
-BEFORE_FAN_LETTER = "tt5098548"  # 3D2Y
+# The guide has these as episodes, as One Pace released them too, so they aren't among its films
+# (IMDb id, name, year, rating, description, the film it goes next to, 0 for before it or 1 for after)
+MORE_FILMS = [
+    ("tt7947592", "Special: Strong World Episode 0 (2010 prologue short)", "2010", "7.5", 'Watch after "Episode 506: The Straw Hats\' Reactions"\nCanon prologue written by Eiichiro Oda. Watch right before Movie 10: Strong World.', "tt1485763", 0),
+    ("tt33998607", "TV Special 14 - One Piece Fan Letter (2024)", "2024", "9.2", 'Watch after "Return to Sabaody 03 - Dive, Dive, Dive!"\n2024 special directed by Megumi Ishitani, from the novel Straw Hat Stories.', "tt5098548", 1),
+]  # fmt: skip
 
 
 def films():
-    """The films in the One Pace Viewing Guide, in its order, with Fan Letter."""
+    """The films in the One Pace Viewing Guide, in its order, with MORE_FILMS."""
     request = urllib.request.Request(f"{GUIDE}/catalog/movie/opguide-films.json", headers={"User-Agent": "Mozilla/5.0"})
     with urllib.request.urlopen(request, timeout=30) as response:
         found = json.load(response)["metas"]
     if not found:
         raise SystemExit("the guide has no films")
-    ids = [film["id"] for film in found]
-    if FAN_LETTER["id"] not in ids:
-        found.insert(ids.index(BEFORE_FAN_LETTER) + 1 if BEFORE_FAN_LETTER in ids else len(found), FAN_LETTER)
+    for imdb, name, year, rating, text, neighbour, after in MORE_FILMS:
+        ids = [film["id"] for film in found]
+        if imdb in ids:
+            continue
+        film = {
+            "id": imdb,
+            "type": "movie",
+            "name": name,
+            "poster": METAHUB.format(imdb),
+            "background": f"https://images.metahub.space/background/medium/{imdb}/img",
+            "description": text,
+            "releaseInfo": year,
+            "imdbRating": rating,
+        }
+        found.insert(ids.index(neighbour) + after if neighbour in ids else len(found), film)
     return found
 
 
