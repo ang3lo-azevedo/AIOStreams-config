@@ -58,7 +58,7 @@
         "required": false
       }
     ],
-    "version": "2026.1230.5"
+    "version": "2026.1230.6"
   },
   "config": {
     "showChanges": true,
@@ -1030,6 +1030,19 @@
         "addonName": "Black Clover Pace"
       },
       {
+        "id": "ac6e3b0.berserkguide",
+        "type": "series",
+        "name": "Berserk Watch Guide",
+        "shuffle": false,
+        "onlyOnDiscover": true,
+        "enabled": false,
+        "usePosterService": false,
+        "hideable": true,
+        "genreRequired": false,
+        "searchable": false,
+        "addonName": "Berserk Kai"
+      },
+      {
         "id": "ac6e3b0.berserkkai",
         "type": "series",
         "name": "Berserk Kai",
@@ -1041,6 +1054,58 @@
         "genreRequired": false,
         "searchable": false,
         "addonName": "Berserk Kai"
+      },
+      {
+        "id": "ac1e3b0.borucut",
+        "type": "series",
+        "name": "BoruCut",
+        "shuffle": false,
+        "onlyOnDiscover": true,
+        "enabled": false,
+        "usePosterService": false,
+        "hideable": true,
+        "genreRequired": false,
+        "searchable": false,
+        "addonName": "Naruto Recut"
+      },
+      {
+        "id": "ac8e3b0.yuyuhakushopace",
+        "type": "series",
+        "name": "Yu Yu Hakusho Pace",
+        "shuffle": false,
+        "onlyOnDiscover": true,
+        "enabled": false,
+        "usePosterService": false,
+        "hideable": true,
+        "genreRequired": false,
+        "searchable": false,
+        "addonName": "Anime Recuts"
+      },
+      {
+        "id": "ac8e3b0.unpadunluck",
+        "type": "series",
+        "name": "Unpad Undead Unluck",
+        "shuffle": false,
+        "onlyOnDiscover": true,
+        "enabled": false,
+        "usePosterService": false,
+        "hideable": true,
+        "genreRequired": false,
+        "searchable": false,
+        "addonName": "Anime Recuts"
+      },
+      {
+        "id": "ac8e3b0.fistrecut",
+        "type": "series",
+        "name": "Fist of the North Star Recut",
+        "shuffle": false,
+        "onlyOnDiscover": true,
+        "enabled": false,
+        "usePosterService": false,
+        "hideable": true,
+        "genreRequired": false,
+        "searchable": false,
+        "addonName": "Anime Recuts"
       },
       {
         "id": "545e3b0.seriesCatalog",
@@ -2285,6 +2350,22 @@
         "options": {
           "name": "Berserk Kai",
           "manifestUrl": "https://ang3lo-azevedo.github.io/berserk-kai-addon/manifest.json",
+          "timeout": 15000,
+          "resources": [],
+          "mediaTypes": [],
+          "libraryAddon": false,
+          "formatPassthrough": false,
+          "resultPassthrough": false
+        }
+      },
+      {
+        "type": "custom",
+        "instanceId": "ac8",
+        "enabled": true,
+        "category": "Anime cuts",
+        "options": {
+          "name": "Anime Recuts",
+          "manifestUrl": "https://ang3lo-azevedo.github.io/anime-recuts-addon/manifest.json",
           "timeout": 15000,
           "resources": [],
           "mediaTypes": [],
