@@ -52,7 +52,7 @@
         "required": false
       }
     ],
-    "version": "2026.1230.4"
+    "version": "2026.1230.5"
   },
   "config": {
     "formatter": {
@@ -1446,6 +1446,18 @@
         "addonName": "RTP Play"
       },
       {
+        "id": "ac7e3b0.anime_edits_search",
+        "type": "anime",
+        "name": "Anime Edits",
+        "shuffle": false,
+        "onlyOnDiscover": false,
+        "enabled": true,
+        "usePosterService": false,
+        "hideable": false,
+        "searchable": false,
+        "addonName": "Anime Edits Search"
+      },
+      {
         "id": "a71e3b0.rtp-podcasts",
         "type": "series",
         "name": "RTP Play · Podcasts",
@@ -2162,6 +2174,22 @@
         "options": {
           "name": "Anime Edits",
           "manifestUrl": "https://raw.githubusercontent.com/ang3lo-azevedo/AIOStreams-config/main/anime-edits/manifest.json",
+          "timeout": 15000,
+          "resources": [],
+          "mediaTypes": [],
+          "libraryAddon": false,
+          "formatPassthrough": false,
+          "resultPassthrough": false
+        }
+      },
+      {
+        "type": "custom",
+        "instanceId": "ac7",
+        "enabled": true,
+        "category": "Anime cuts",
+        "options": {
+          "name": "Anime Edits Search",
+          "manifestUrl": "https://one-pace-guide.nos4a2.workers.dev/edits/manifest.json",
           "timeout": 15000,
           "resources": [],
           "mediaTypes": [],
