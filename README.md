@@ -67,6 +67,7 @@ Your instance needs AIOStreams 2.39 or newer. It may also limit how many addons 
 | SeaDex | Anime releases recommended by SeaDex |
 | Dual audio | Releases with two audio languages, mostly anime |
 | Português | Portuguese audio, from Portugal or Brazil |
+| After credits | Whether a film has scenes during or after the credits |
 
 They are saved in your app account, so importing a configuration doesn't add them. In the app, open **Settings → Playback → Versions**, choose **Import** under quick filters and paste this link:
 
