@@ -97,6 +97,8 @@ COVERS = {
     "borucut/ao": MANGA + "46e530ce-0766-4cbd-b005-5e6fb0ba5e71/f094c4d2-8172-4243-b1f0-ff9c4ec2aab4.jpg",
     "borucut/kawaki": MANGA + "46e530ce-0766-4cbd-b005-5e6fb0ba5e71/0ebf42b4-4e86-416c-8fb4-f7112d5b25b1.jpg",
     "borucut/code_assault": MANGA + "46e530ce-0766-4cbd-b005-5e6fb0ba5e71/a5d2cf85-44d0-4845-9f01-1eabd1f8c6fc.jpg",
+    # One Piece Log's own poster
+    "opguide/fish_man_island_log": METAHUB.format("tt33992229"),
     "fistrecut/part_1": MANGA + "75251a47-952c-4e38-b1c6-3572b9bfd481/4e4980c9-f07e-4d94-9f99-2104010906ef.jpg",
     "fistrecut/part_2": MANGA + "75251a47-952c-4e38-b1c6-3572b9bfd481/1cd5320b-a90c-40a5-8b02-acd3aaedaf39.jpg",
     "fistrecut/part_3": MANGA + "75251a47-952c-4e38-b1c6-3572b9bfd481/dc0524d8-7ff4-4d75-8d53-b58a5a1e1ef4.jpg",
@@ -165,6 +167,9 @@ POSTERS = {
     "hollowedbleach": (METAHUB.format("tt0434665"), "Hollowed\nBleach", "FAN EDIT", EDIT),
     "dragonballguide": (METAHUB.format("tt0088509"), "Dragon Ball", "WATCH GUIDE", GUIDE),
     "berserkguide": (METAHUB.format("tt0318871"), "Berserk", "WATCH GUIDE", GUIDE),
+    # The guide's seasons when you watch another version than One Pace, with a scene of it
+    "seasons/opguide/return_to_sabaody_log": ("https://episodes.metahub.space/tt33992229/1/1/w780.jpg", "Return to\nSabaody", "ONE PIECE LOG", GUIDE, 0.45),
+    "seasons/opguide/straw_hats_original": ("https://static.tvmaze.com/uploads/images/original_untouched/294/735971.jpg", "Adventures of\nthe Straw Hats", "ORIGINAL ANIME", GUIDE, 0.45),
     # A fan animation, with its first episode's picture
     "seasons/berserkguide/the_dark_age": ("https://i.ytimg.com/vi/mkTZrt7xgrU/maxresdefault.jpg", "The Dark\nAge", "FAN ANIMATION", EDIT, 0),
     "berserkkai": (METAHUB.format("tt0318871"), "Berserk\nKai", "FAN EDIT", EDIT),
