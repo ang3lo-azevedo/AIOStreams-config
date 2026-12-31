@@ -8,8 +8,10 @@ nix shell nixpkgs#imagemagick -c python3 -I scripts/edit_posters.py
 """
 
 import hashlib
+import html
 import io
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -26,6 +28,9 @@ GUIDE, EDIT = "#f5b301", "#ff5a4f"
 CLOVER_SHEET = "https://docs.google.com/spreadsheets/d/1e7wgCg3vmj5NYSpe0zU7IINaTPAw898aahlGJAmCI28/export?format=xlsx"
 NARUCANNON_SHEET = "https://docs.google.com/spreadsheets/d/1_oOiH5PpxXkjzI5hr3Y1me1jP8tzgiuenajIH6cjs_E/export?format=xlsx"
 YUYU_SHEET = "https://docs.google.com/spreadsheets/d/11m6y0ykpXkUkm4uqsGKKsxlafZnB1fcOfascTybTH7w/export?format=xlsx"
+# Its images have no fixed addresses, so they go by their place on the page
+BORUCUT = "https://sites.google.com/view/borucut/borucut"
+BORUCUT_LOGO, BORUCUT_BANNER = f"{BORUCUT}#0", f"{BORUCUT}#1"
 CONCENTRATED = "https://vexxxel.github.io/Concentrated_Bleach/images/"
 
 # id in its addon -> poster made for the edit, with its MD5 if it's inside a sheet, which renames its images
@@ -144,6 +149,11 @@ ART = {
         ["https://archive.org/download/dragon-ball-kai-z-cut_ATOMIC_Kai/Banner.png"],
         "( {0} -crop 1090x950+1230+225 +repage -resize 500x436! ) -gravity north -background #0b0b0f -extent 500x750 -gravity northwest ( {0} -crop 960x655+215+435 +repage -resize 500x341! ( -size 500x24 gradient:black-white -size 500x317 xc:white -append ) -alpha off -compose CopyOpacity -composite ) -compose over -gravity northwest -geometry +0+409 -composite",
     ),
+    # Its site's banner, from Boruto on, over its logo
+    "borucut": (
+        [BORUCUT_LOGO, BORUCUT_BANNER],
+        "( {1} -crop 678x800+1098+0 +repage -resize 500x590! -background #0b0b0f -gravity north -extent 500x750 ) ( -size 500x150 gradient:#0b0b0f00-#0b0b0f ) -gravity northwest -geometry +0+441 -composite ( {0} -trim +repage -resize 440x ) -geometry +30+606 -composite",
+    ),
 }
 # id in its addon -> (poster of the show, name in lines, small text, colour)
 POSTERS = {
@@ -158,7 +168,6 @@ POSTERS = {
     # A fan animation, with its first episode's picture
     "seasons/berserkguide/the_dark_age": ("https://i.ytimg.com/vi/mkTZrt7xgrU/maxresdefault.jpg", "The Dark\nAge", "FAN ANIMATION", EDIT, 0),
     "berserkkai": (METAHUB.format("tt0318871"), "Berserk\nKai", "FAN EDIT", EDIT),
-    "borucut": (METAHUB.format("tt6342474"), "BoruCut", "FAN EDIT", EDIT),
     "yuyuhakushopace": (METAHUB.format("tt0185133"), "Yu Yu Hakusho\nPace", "FAN EDIT", EDIT),
     "unpadunluck": (METAHUB.format("tt21927720"), "Unpad\nUndead Unluck", "FAN EDIT", EDIT),
     "fistrecut": (METAHUB.format("tt0091211"), "Fist of the\nNorth Star\nRecut", "FAN EDIT", EDIT),
@@ -177,6 +186,11 @@ def main():
 
         def fetch(url):
             file = Path(folder) / str(abs(hash(url)))
+            if url.startswith(BORUCUT + "#"):
+                page, place = url.split("#")
+                images = re.findall(r"https://sites\.google\.com/sitesv-images-rt/[\w=-]+", html.unescape(fetch(page + "?")[1].read_text()))
+                file.write_bytes(fetch(list(dict.fromkeys(images))[int(place)])[1].read_bytes())
+                return url, file
             # MangaDex refuses scripts that say they are a browser
             request = urllib.request.Request(url, headers={"User-Agent": "edit-posters/1.0" if url.startswith(MANGA) else "Mozilla/5.0"})
             file.write_bytes(urllib.request.urlopen(request, timeout=30).read())
