@@ -3146,6 +3146,19 @@
       }
     },
     {
+      "type": "custom",
+      "instanceId": "f4c",
+      "enabled": false,
+      "options": {
+        "name": "Watch Import (Stremio) (Gabriel)",
+        "manifestUrl": "https://watch-import.viren070.me/manifest.json",
+        "timeout": 15000,
+        "mediaTypes": [],
+        "libraryAddon": false,
+        "resultPassthrough": false
+      }
+    },
+    {
       "type": "torrentio",
       "instanceId": "e04",
       "enabled": true,
