@@ -180,6 +180,11 @@
       "expression": "queryType != 'movie' ? [] : addon(streams, 'Stremio Stinger Pro')",
       "score": 1000000,
       "enabled": false
+    },
+    {
+      "expression": "language(addon(streams, 'Anime Edits', 'Anime Edits Debrid', 'Fun Pace'), 'Dubbed')",
+      "score": -500,
+      "enabled": true
     }
   ],
   "regexOverrides": [],
