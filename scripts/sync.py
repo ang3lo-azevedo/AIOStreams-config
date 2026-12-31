@@ -70,8 +70,9 @@ TEMPLATES = {
 # The key each of these addons needs; custom addons need a link instead
 KEY_OPTIONS = {"subsource": "subSourceApiKey", "subdl": "subDlApiKey"}
 
-# Never published, along with any addon only they turn on
-PRIVATE_VARIANTS = {"private", "primary"}
+# Only these are published. Any other, such as one for a person, stays private along with the
+# addons only it turns on
+PUBLIC_VARIANTS = {"debrid"}
 PRIVATE_ADDONS = {
     "Floppy", "Waypoint", "AIOMetadata", "Stremboxd", "MAL-Stremio Addon", "librarySync Watchlists",
     "Naruto torrents (TorBox)", "Anime edit torrents (TorBox)",
@@ -351,7 +352,7 @@ def sanitise(config, own_hosts=frozenset()):
     """Returns the public config and the names of addons people must set up themselves."""
     config = copy.deepcopy(config)
     variants = [v for v in config.get("variants") or [] if v.get("enabled") is not False]
-    public_variants = [v for v in variants if v["id"] not in PRIVATE_VARIANTS and not v.get("when")]
+    public_variants = [v for v in variants if v["id"] in PUBLIC_VARIANTS and not v.get("when")]
     presets = config.get("presets") or []
 
     shown = {p["instanceId"] for p in presets if p.get("enabled")}

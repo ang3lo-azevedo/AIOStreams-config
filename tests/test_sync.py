@@ -42,7 +42,7 @@ def config(**extra):
         ],
         "variants": [
             {"id": "debrid", "script": f'enable presets[instanceId="ddd"] # Indexer\nset services[id=torbox].credentials.apiKey = "{KEY}"'},
-            {"id": "private", "script": 'use variant debrid\nenable presets[instanceId="eee"]'},
+            {"id": "someone", "name": "Someone", "script": 'use variant debrid\nenable presets[instanceId="eee"]'},
         ],
         **extra,
     }
