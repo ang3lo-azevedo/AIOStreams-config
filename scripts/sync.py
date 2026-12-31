@@ -75,7 +75,7 @@ KEY_OPTIONS = {"subsource": "subSourceApiKey", "subdl": "subDlApiKey"}
 PUBLIC_VARIANTS = {"debrid"}
 PRIVATE_ADDONS = {
     "Floppy", "Waypoint", "AIOMetadata", "Stremboxd", "MAL-Stremio Addon", "librarySync Watchlists",
-    "Naruto torrents (TorBox)", "Anime edit torrents (TorBox)",
+    "Anime Edits Debrid",
 }  # fmt: skip
 
 # No longer used
