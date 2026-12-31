@@ -3,7 +3,7 @@
 show's poster with the edit's name on it, as many edits share one. The posters of the seasons go in
 posters/seasons/, where the addons find them by the arc's name: from the edits' sheets, covers, or made from scenes.
 
-Run it after adding an edit to READY, ART or POSTERS, then scripts/anime_edits.py. Needs Nix, for ImageMagick and the font:
+Run it after adding an edit to READY, ART or POSTERS, then row.py in anime-edits-addon. Needs Nix, for ImageMagick and the font:
 nix shell nixpkgs#imagemagick -c python3 -I scripts/edit_posters.py
 """
 
