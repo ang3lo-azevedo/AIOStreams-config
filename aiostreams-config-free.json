@@ -2347,7 +2347,7 @@
     {
       "type": "hdhub",
       "instanceId": "b4a",
-      "enabled": true,
+      "enabled": false,
       "category": "HTTP",
       "options": {
         "name": "HdHub",
