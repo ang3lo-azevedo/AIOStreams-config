@@ -21,6 +21,7 @@ import copy
 import json
 import os
 import sys
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -157,21 +158,36 @@ def main():
             sys.exit(f"{file}: could not be read ({error})")
         if not repo.get("presets"):
             sys.exit(f"{file}: has no presets, refusing to push")
-        try:
-            server = fetch(base, uuid, password)
-            merged = merge(repo, server)
-            push(base, uuid, password, merged)
-        except urllib.error.HTTPError as error:
-            body = ""
+
+        # Saving a config makes the server re-fetch every addon manifest, and a
+        # flaky host (HdHub) can blow past its timeout on one attempt but not the
+        # next. Retry a few times before giving up on this config.
+        last_error = None
+        for attempt in range(1, 4):
             try:
-                body = error.read().decode(errors="replace")[:400]
-            except OSError:
-                pass
-            print(f"{file}: the server answered {error.code} {body}", file=sys.stderr)
-            failed = True
-            continue
-        except (urllib.error.URLError, TimeoutError, ValueError, KeyError) as error:
-            print(f"{file}: push failed ({type(error).__name__})", file=sys.stderr)
+                server = fetch(base, uuid, password)
+                merged = merge(repo, server)
+                push(base, uuid, password, merged)
+                last_error = None
+                break
+            except urllib.error.HTTPError as error:
+                body = ""
+                try:
+                    body = error.read().decode(errors="replace")[:400]
+                except OSError:
+                    pass
+                last_error = f"the server answered {error.code} {body}"
+                # Only a manifest timeout is worth retrying; anything else is a
+                # real config rejection.
+                if "manifest" not in body.lower() or "timed out" not in body.lower():
+                    break
+            except (urllib.error.URLError, TimeoutError, ValueError, KeyError) as error:
+                last_error = f"push failed ({type(error).__name__})"
+            if attempt < 3:
+                time.sleep(5 * attempt)
+
+        if last_error is not None:
+            print(f"{file}: {last_error}", file=sys.stderr)
             failed = True
             continue
         print(f"{file}: pushed ({len(merged['presets'])} addons)")
