@@ -95,14 +95,12 @@ Quick filters added by link update themselves.
 |---|:-:|:-:|
 | [Cinemeta](https://v3-cinemeta.strem.io) | ✅ | ✅ |
 | [Anime Kitsu](https://github.com/TheBeastLT/stremio-kitsu-anime) | ✅ | ✅ |
-| [Stremio Stinger Pro](https://github.com/schultz911/stremio-stinger-pro) | 🔑 | 🔑 |
 
 ### Portuguese content
 
 | Addon | Main | Free |
 |---|:-:|:-:|
 | [Cotonet](https://cotonetnet-cotonet.hf.space) | ✅ | ✅ |
-| [TugaKids](https://e1d6cc1ff4a7-tugakids-stremio.baby-beamup.club/configure/) | 🔑 | 🔑 |
 | [Tugaflix](https://tugaflix.vercel.app) | ✅ | ✅ |
 | [CotonetKids](https://tvs-de-portugal.fly.dev/kids/configure) | ✅ | ✅ |
 | [RTP Play](https://tvs-de-portugal.fly.dev/rtp/configure) | ✅ | ✅ |
@@ -114,9 +112,7 @@ Quick filters added by link update themselves.
 
 | Addon | Main | Free |
 |---|:-:|:-:|
-| [One Pace Viewing Guide](https://ang3lo-azevedo.github.io/one-pace-viewing-guide/) | 🔑 | 🔑 |
 | [One Pace Debrid](https://onepace.191227.xyz) | ✅ | ✅ |
-| [One Pace RD Premium](https://onepace-premium.1102011.xyz) | 🔑 |  |
 | [One Pace Premium P2P](https://onepace-premium.1102011.xyz) | ✅ | ✅ |
 | [Fun Pace](https://github.com/ang3lo-azevedo/fun-pace-addon) | ✅ | ✅ |
 | [One Pace PT-BR Subs](https://3715ec511f6d-onepace-ptbr-addon.baby-beamup.club) | ✅ | ✅ |
@@ -133,14 +129,11 @@ Quick filters added by link update themselves.
 |---|:-:|:-:|
 | [StremThru Torz](https://github.com/MunifTanjim/stremthru) | ✅ | ✅ |
 | [Comet](https://github.com/g0ldyy/comet) | 🔀 | ✅ |
+| [Sootio](https://github.com/sooti/sootio-stremio-addon) | ✅ | ✅ |
 | [SeaDex](https://releases.moe) | 🔀 |  |
 | [Meteor](https://meteorfortheweebs.midnightignite.me/about) | 🔀 |  |
 | [Knaben](https://knaben.org) | 🔀 |  |
 | [nekoBT](https://nekobt.to) | 🔀 |  |
-| [Usenet Crawler](https://www.usenet-crawler.com) | 🔑 |  |
-| [Anime Tosho](https://github.com/animetosho) | 🔑 |  |
-| [ameNZB](https://amenzb.moe) | 🔑 |  |
-| [nzbRAGE](https://nzbrage.com) | 🔑 |  |
 | [Torrentio](https://torrentio.strem.fun/configure) |  | ✅ |
 
 ### Direct links
@@ -148,8 +141,8 @@ Quick filters added by link update themselves.
 | Addon | Main | Free |
 |---|:-:|:-:|
 | [HdHub](https://hdhub.thevolecitor.qzz.io) | ✅ | ✅ |
+| [WebStreamr](https://87d6a6ef6b58-webstreamrmbg.baby-beamup.club) | ✅ |  |
 | [yastream](https://github.com/hoangtamthai/yastream) |  | ✅ |
-| [Sootio](https://github.com/sooti/sootio-stremio-addon) |  | ✅ |
 
 ### Live TV and sports
 
@@ -165,8 +158,6 @@ Quick filters added by link update themselves.
 |---|:-:|:-:|
 | [🍿 Subtitles: Extended](https://popcorn-notes.lsoares.workers.dev) | ✅ | ✅ |
 | [OpenSubtitles V3+](https://opensubtitles.stremio.homes) | ✅ | ✅ |
-| [SubSource](https://subsource.net) | 🔑 | 🔑 |
-| [SubDL](https://subdl.com) | 🔑 | 🔑 |
 | [OpenSubtitles V3+ Backup](https://opensubtitles.stremio.homes) | ✅ | ✅ |
 
 <!-- addons:end -->
