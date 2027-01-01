@@ -1612,6 +1612,11 @@
       "expression": "language(addon(streams, 'Anime Edits', 'Anime Edits Debrid', 'Fun Pace'), 'Dubbed')",
       "score": -500,
       "enabled": true
+    },
+    {
+      "expression": "keyword(streams, 'filename', 'DCPRIP')",
+      "score": 12000,
+      "enabled": true
     }
   ],
   "includedKeywords": [],
@@ -2346,7 +2351,7 @@
       "category": "HTTP",
       "options": {
         "name": "HdHub",
-        "timeout": 3000,
+        "timeout": 15000,
         "resources": [
           "stream"
         ],

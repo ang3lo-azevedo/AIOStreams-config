@@ -185,6 +185,11 @@
       "expression": "language(addon(streams, 'Anime Edits', 'Anime Edits Debrid', 'Fun Pace'), 'Dubbed')",
       "score": -500,
       "enabled": true
+    },
+    {
+      "expression": "keyword(streams, 'filename', 'DCPRIP')",
+      "score": 12000,
+      "enabled": true
     }
   ],
   "regexOverrides": [],
@@ -2105,7 +2110,7 @@
     {
       "type": "sootio",
       "instanceId": "0f4",
-      "enabled": false,
+      "enabled": true,
       "category": "Torrents",
       "options": {
         "name": "Sootio",
@@ -2231,7 +2236,7 @@
       "category": "HTTP",
       "options": {
         "name": "HdHub",
-        "timeout": 3000,
+        "timeout": 15000,
         "resources": [
           "stream"
         ],
@@ -2242,7 +2247,7 @@
     {
       "type": "webstreamr",
       "instanceId": "e31",
-      "enabled": false,
+      "enabled": true,
       "category": "HTTP",
       "options": {
         "name": "WebStreamr",

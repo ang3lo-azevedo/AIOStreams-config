@@ -21,6 +21,19 @@ jobs:
       - name: Test the secret filter
         run: python3 -m unittest discover -s tests
 
+      # Push the committed repo configs to the live instance first, so edits made
+      # in the repo are applied to the server before the fetch below pulls them back.
+      # push.py merges with the server's current config, so the server keeps the
+      # API keys and private addons the repo never carries.
+      - name: Push configs to AIOStreams
+        env:
+          AIOSTREAMS_URL: ${{ secrets.AIOSTREAMS_URL }}
+          AIOSTREAMS_UUID: ${{ secrets.AIOSTREAMS_UUID }}
+          AIOSTREAMS_PASSWORD: ${{ secrets.AIOSTREAMS_PASSWORD }}
+          AIOSTREAMS_FREE_UUID: ${{ secrets.AIOSTREAMS_FREE_UUID }}
+          AIOSTREAMS_FREE_PASSWORD: ${{ secrets.AIOSTREAMS_FREE_PASSWORD }}
+        run: python3 scripts/push.py
+
       - name: Fetch and clean the configs
         env:
           AIOSTREAMS_URL: ${{ secrets.AIOSTREAMS_URL }}
