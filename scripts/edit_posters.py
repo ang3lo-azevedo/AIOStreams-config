@@ -168,7 +168,7 @@ POSTERS = {
     "dragonballguide": (METAHUB.format("tt0088509"), "Dragon Ball", "WATCH GUIDE", GUIDE),
     "berserkguide": (METAHUB.format("tt0318871"), "Berserk", "WATCH GUIDE", GUIDE),
     # The guide's seasons when you watch another version than One Pace, with a scene of it
-    "seasons/opguide/return_to_sabaody_log": ("https://episodes.metahub.space/tt33992229/1/1/w780.jpg", "Return to\nSabaody", "ONE PIECE LOG", GUIDE, 0.45),
+    "seasons/opguide/g8_original": ("https://static.tvmaze.com/uploads/images/original_untouched/294/735122.jpg", "G-8", "ORIGINAL ANIME", GUIDE, 0.8),
     "seasons/opguide/straw_hats_original": ("https://static.tvmaze.com/uploads/images/original_untouched/294/735971.jpg", "Adventures of\nthe Straw Hats", "ORIGINAL ANIME", GUIDE, 0.45),
     # A fan animation, with its first episode's picture
     "seasons/berserkguide/the_dark_age": ("https://i.ytimg.com/vi/mkTZrt7xgrU/maxresdefault.jpg", "The Dark\nAge", "FAN ANIMATION", EDIT, 0),
