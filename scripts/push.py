@@ -162,7 +162,12 @@ def main():
             merged = merge(repo, server)
             push(base, uuid, password, merged)
         except urllib.error.HTTPError as error:
-            print(f"{file}: the server answered {error.code}", file=sys.stderr)
+            body = ""
+            try:
+                body = error.read().decode(errors="replace")[:400]
+            except OSError:
+                pass
+            print(f"{file}: the server answered {error.code} {body}", file=sys.stderr)
             failed = True
             continue
         except (urllib.error.URLError, TimeoutError, ValueError, KeyError) as error:
