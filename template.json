@@ -15,7 +15,7 @@
     "source": "external",
     "sourceUrl": "https://raw.githubusercontent.com/ang3lo-azevedo/AIOStreams-config/main/template.json",
     "inputs": [],
-    "version": "2027.101.1"
+    "version": "2027.101.2"
   },
   "config": {
     "showChanges": true,
@@ -1952,33 +1952,6 @@
           "mediaTypes": [],
           "useMultipleInstances": false,
           "url": "https://sooti.info/"
-        }
-      },
-      {
-        "type": "webstreamr",
-        "instanceId": "e31",
-        "enabled": true,
-        "category": "HTTP",
-        "options": {
-          "name": "WebStreamr",
-          "timeout": 15000,
-          "resources": [
-            "stream"
-          ],
-          "url": "https://87d6a6ef6b58-webstreamrmbg.baby-beamup.club",
-          "mediaTypes": [],
-          "providers": [
-            "multi",
-            "en",
-            "de",
-            "es",
-            "fr",
-            "hi",
-            "it",
-            "mx"
-          ],
-          "includeExternalUrls": false,
-          "showErrors": false
         }
       },
       {

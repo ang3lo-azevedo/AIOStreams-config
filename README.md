@@ -140,7 +140,6 @@ Quick filters added by link update themselves.
 
 | Addon | Main | Free |
 |---|:-:|:-:|
-| [WebStreamr](https://87d6a6ef6b58-webstreamrmbg.baby-beamup.club) | ✅ |  |
 | [yastream](https://github.com/hoangtamthai/yastream) |  | ✅ |
 
 ### Live TV and sports
