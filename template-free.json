@@ -16,7 +16,7 @@
     "source": "external",
     "sourceUrl": "https://raw.githubusercontent.com/ang3lo-azevedo/AIOStreams-config/main/template-free.json",
     "inputs": [],
-    "version": "2027.101.0"
+    "version": "2027.101.1"
   },
   "config": {
     "formatter": {
@@ -1927,21 +1927,6 @@
           "mediaTypes": [],
           "useMultipleInstances": false,
           "url": "https://stremthrufortheweebs.midnightignite.me"
-        }
-      },
-      {
-        "type": "hdhub",
-        "instanceId": "b4a",
-        "enabled": true,
-        "category": "HTTP",
-        "options": {
-          "name": "HdHub",
-          "timeout": 15000,
-          "resources": [
-            "stream"
-          ],
-          "mediaTypes": [],
-          "tb_only": false
         }
       },
       {

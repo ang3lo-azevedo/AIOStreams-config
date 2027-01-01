@@ -15,7 +15,7 @@
     "source": "external",
     "sourceUrl": "https://raw.githubusercontent.com/ang3lo-azevedo/AIOStreams-config/main/template.json",
     "inputs": [],
-    "version": "2027.101.0"
+    "version": "2027.101.1"
   },
   "config": {
     "showChanges": true,
@@ -1952,21 +1952,6 @@
           "mediaTypes": [],
           "useMultipleInstances": false,
           "url": "https://sooti.info/"
-        }
-      },
-      {
-        "type": "hdhub",
-        "instanceId": "b4a",
-        "enabled": true,
-        "category": "HTTP",
-        "options": {
-          "name": "HdHub",
-          "timeout": 15000,
-          "resources": [
-            "stream"
-          ],
-          "mediaTypes": [],
-          "tb_only": false
         }
       },
       {
