@@ -2247,7 +2247,7 @@
     {
       "type": "webstreamr",
       "instanceId": "e31",
-      "enabled": true,
+      "enabled": false,
       "category": "HTTP",
       "options": {
         "name": "WebStreamr",
