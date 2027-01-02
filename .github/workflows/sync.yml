@@ -4,6 +4,12 @@ on:
   schedule:
     - cron: "23 5 * * *"
   workflow_dispatch:
+  # An edit to the configs here. The sync's own commits don't start it.
+  push:
+    branches: [main]
+    paths:
+      - aiostreams-config.json
+      - aiostreams-config-free.json
 
 permissions:
   contents: write
@@ -21,11 +27,13 @@ jobs:
       - name: Test the secret filter
         run: python3 -m unittest discover -s tests
 
-      # Push the committed repo configs to the live instance first, so edits made
-      # in the repo are applied to the server before the fetch below pulls them back.
+      # Only when the configs were edited in the repo: send them to the live instance
+      # before the fetch below pulls them back. On any other run the repo's copy is
+      # older than the server's, and sending it would undo changes made since.
       # push.py merges with the server's current config, so the server keeps the
       # API keys and private addons the repo never carries.
       - name: Push configs to AIOStreams
+        if: github.event_name == 'push'
         env:
           AIOSTREAMS_URL: ${{ secrets.AIOSTREAMS_URL }}
           AIOSTREAMS_UUID: ${{ secrets.AIOSTREAMS_UUID }}
