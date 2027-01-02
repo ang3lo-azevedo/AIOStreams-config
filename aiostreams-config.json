@@ -707,6 +707,18 @@
       "addonName": "Cinemeta"
     },
     {
+      "id": "c5de3b0.mindfuck-series",
+      "type": "series",
+      "name": "Mindfuck Series",
+      "shuffle": true,
+      "onlyOnDiscover": true,
+      "enabled": true,
+      "usePosterService": true,
+      "hideable": true,
+      "searchable": false,
+      "addonName": "Mindfuck Series"
+    },
+    {
       "id": "275e3b0.kitsu-anime-trending",
       "type": "anime",
       "name": "Kitsu Trending",
@@ -2711,6 +2723,24 @@
         "resources": [
           "subtitles"
         ]
+      }
+    },
+    {
+      "type": "custom",
+      "instanceId": "c5d",
+      "enabled": true,
+      "category": "meta_catalogs",
+      "options": {
+        "name": "Mindfuck Series",
+        "manifestUrl": "https://raw.githubusercontent.com/ang3lo-azevedo/AIOStreams-config/main/mindfuck-series/manifest.json",
+        "timeout": 5000,
+        "resources": [
+          "catalog"
+        ],
+        "mediaTypes": [],
+        "libraryAddon": false,
+        "formatPassthrough": false,
+        "resultPassthrough": false
       }
     }
   ],
