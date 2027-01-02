@@ -130,6 +130,7 @@ ADDON_PAGES = {
     "Fun Pace": "https://github.com/ang3lo-azevedo/fun-pace-addon",
     "Anime Edits": "https://github.com/ang3lo-azevedo/anime-edits-addon",
     "Anime Edits P2P": "https://github.com/ang3lo-azevedo/anime-edits-addon",
+    "Mindfuck Series": "https://github.com/ang3lo-azevedo/AIOStreams-config/tree/main/mindfuck-series",
     "StremThru Torz": "https://github.com/MunifTanjim/stremthru",
     "Comet": "https://github.com/g0ldyy/comet",
     "SeaDex": "https://releases.moe",
