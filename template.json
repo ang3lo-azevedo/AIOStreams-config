@@ -51,7 +51,7 @@
         "required": false
       }
     ],
-    "version": "2027.102.2"
+    "version": "2027.102.3"
   },
   "config": {
     "showChanges": true,
@@ -2067,7 +2067,7 @@
         "category": "Torrents",
         "options": {
           "name": "Sootio",
-          "timeout": 15000,
+          "timeout": 5000,
           "resources": [
             "stream"
           ],

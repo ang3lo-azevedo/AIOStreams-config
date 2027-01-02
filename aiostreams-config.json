@@ -2157,7 +2157,7 @@
       "category": "Torrents",
       "options": {
         "name": "Sootio",
-        "timeout": 15000,
+        "timeout": 5000,
         "resources": [
           "stream"
         ],
