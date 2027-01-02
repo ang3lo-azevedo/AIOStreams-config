@@ -789,7 +789,7 @@
       "type": "anime",
       "name": "One Pace",
       "shuffle": false,
-      "onlyOnSearch": true,
+      "onlyOnDiscover": true,
       "enabled": true,
       "usePosterService": false,
       "hideable": true,
