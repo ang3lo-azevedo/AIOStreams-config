@@ -96,7 +96,7 @@ Quick filters added by link update themselves.
 | [Cinemeta](https://v3-cinemeta.strem.io) | ✅ | ✅ |
 | [Anime Kitsu](https://github.com/TheBeastLT/stremio-kitsu-anime) | ✅ | ✅ |
 | [Stremio Stinger Pro](https://github.com/schultz911/stremio-stinger-pro) | 🔑 | ✅ |
-| [Mindfuck Series](https://raw.githubusercontent.com) | ✅ | ✅ |
+| [Mindfuck Series](https://github.com/ang3lo-azevedo/AIOStreams-config/tree/main/mindfuck-series) | ✅ | ✅ |
 
 ### Portuguese content
 
