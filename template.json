@@ -14,8 +14,23 @@
     "author": "ang3lo-azevedo",
     "source": "external",
     "sourceUrl": "https://raw.githubusercontent.com/ang3lo-azevedo/AIOStreams-config/main/template.json",
-    "inputs": [],
-    "version": "2027.102.0"
+    "inputs": [
+      {
+        "id": "addon_296",
+        "name": "SubSource API key",
+        "description": "Optional. Leave it empty to go without this addon.",
+        "type": "password",
+        "required": false
+      },
+      {
+        "id": "addon_9e6",
+        "name": "SubDL API key",
+        "description": "Optional. Leave it empty to go without this addon.",
+        "type": "password",
+        "required": false
+      }
+    ],
+    "version": "2027.102.1"
   },
   "config": {
     "showChanges": true,
@@ -201,13 +216,13 @@
         "enabled": false
       },
       {
-        "expression": "language(addon(streams, 'Anime Edits', 'Anime Edits Debrid', 'Fun Pace'), 'Dubbed')",
+        "expression": "language(addon(streams, 'Anime Edits', 'Anime Edits TorBox', 'Anime Edits P2P', 'Fun Pace'), 'Dubbed')",
         "score": -500,
         "enabled": true
       },
       {
-        "expression": "keyword(streams, 'filename', 'DCPRIP')",
-        "score": 12000,
+        "expression": "keyword(streams, 'filename, folderName', 'DCP', 'DCPRip')",
+        "score": 100000,
         "enabled": true
       }
     ],
@@ -362,7 +377,7 @@
     ],
     "dynamicAddonFetching": {
       "enabled": false,
-      "condition": "('Sootio' in queriedAddons) and ('WebStreamr' in queriedAddons) and ('HdHub' in queriedAddons) and ('TugaKids' in queriedAddons) and ('Cotonet' in queriedAddons) and totalTimeTaken >= 2000"
+      "condition": "('Sootio' in queriedAddons) and ('WebStreamr' in queriedAddons) and ('HdHub' in queriedAddons) and ('PTGDrive' in queriedAddons) and ('Cotonet' in queriedAddons) and totalTimeTaken >= 2000"
     },
     "groups": {
       "enabled": false,
@@ -815,6 +830,32 @@
         "searchable": true
       },
       {
+        "id": "09ee3b0.opguide",
+        "type": "series",
+        "name": "One Pace Viewing Guide",
+        "shuffle": false,
+        "onlyOnDiscover": false,
+        "enabled": true,
+        "usePosterService": false,
+        "hideable": true,
+        "genreRequired": false,
+        "searchable": false,
+        "addonName": "One Pace Viewing Guide"
+      },
+      {
+        "id": "09ee3b0.opguide-films",
+        "type": "movie",
+        "name": "One Pace Viewing Guide Films",
+        "shuffle": false,
+        "onlyOnDiscover": false,
+        "enabled": true,
+        "usePosterService": false,
+        "hideable": true,
+        "genreRequired": false,
+        "searchable": false,
+        "addonName": "One Pace Viewing Guide"
+      },
+      {
         "id": "f7ae3b0.funpace",
         "type": "series",
         "name": "Fun Pace",
@@ -826,19 +867,6 @@
         "genreRequired": false,
         "searchable": false,
         "addonName": "Fun Pace"
-      },
-      {
-        "id": "545e3b0.seriesCatalog",
-        "type": "series",
-        "name": "One Pace",
-        "shuffle": false,
-        "onlyOnDiscover": false,
-        "enabled": true,
-        "usePosterService": true,
-        "hideable": true,
-        "genreRequired": false,
-        "searchable": true,
-        "addonName": "One Pace Debrid"
       },
       {
         "id": "c1ee3b0.seriesCatalog",
@@ -1710,6 +1738,23 @@
       },
       {
         "type": "custom",
+        "instanceId": "054",
+        "enabled": true,
+        "category": "meta_catalogs",
+        "options": {
+          "name": "Stremio Stinger Pro",
+          "manifestUrl": "https://stremio-stinger-pro.up.railway.app/manifest.json",
+          "timeout": 5000,
+          "resources": [],
+          "mediaTypes": [],
+          "pinPosition": "bottom",
+          "libraryAddon": false,
+          "formatPassthrough": true,
+          "resultPassthrough": true
+        }
+      },
+      {
+        "type": "custom",
         "instanceId": "e14",
         "enabled": true,
         "category": "Tuga",
@@ -1718,6 +1763,25 @@
           "manifestUrl": "https://cotonetnet-cotonet.hf.space/manifest.json",
           "timeout": 5000,
           "resources": [],
+          "mediaTypes": [],
+          "pinPosition": "top",
+          "libraryAddon": false,
+          "formatPassthrough": false,
+          "resultPassthrough": true
+        }
+      },
+      {
+        "type": "custom",
+        "instanceId": "b6d",
+        "enabled": true,
+        "category": "Tuga",
+        "options": {
+          "name": "PTGDrive",
+          "manifestUrl": "https://pt-pt-gdrive.newptdrive.workers.dev/manifest.json",
+          "timeout": 5000,
+          "resources": [
+            "stream"
+          ],
           "mediaTypes": [],
           "pinPosition": "top",
           "libraryAddon": false,
@@ -1813,18 +1877,21 @@
       },
       {
         "type": "custom",
-        "instanceId": "545",
+        "instanceId": "09e",
         "enabled": true,
         "category": "One Pace",
         "options": {
-          "name": "One Pace Debrid",
-          "manifestUrl": "https://onepace.191227.xyz/manifest.json",
-          "timeout": 5000,
-          "resources": [],
+          "name": "One Pace Viewing Guide",
+          "manifestUrl": "https://one-pace-guide.nos4a2.workers.dev/manifest.json",
+          "timeout": 15000,
+          "resources": [
+            "catalog",
+            "meta"
+          ],
           "mediaTypes": [],
           "libraryAddon": false,
-          "formatPassthrough": true,
-          "resultPassthrough": true
+          "formatPassthrough": false,
+          "resultPassthrough": false
         }
       },
       {
@@ -1884,6 +1951,24 @@
           "manifestUrl": "https://one-pace-guide.nos4a2.workers.dev/edits/manifest.json",
           "timeout": 15000,
           "resources": [],
+          "mediaTypes": [],
+          "libraryAddon": false,
+          "formatPassthrough": false,
+          "resultPassthrough": false
+        }
+      },
+      {
+        "type": "custom",
+        "instanceId": "ac5",
+        "enabled": true,
+        "category": "Anime cuts",
+        "options": {
+          "name": "Anime Edits P2P",
+          "manifestUrl": "https://one-pace-guide.nos4a2.workers.dev/torrents/manifest.json",
+          "timeout": 15000,
+          "resources": [
+            "stream"
+          ],
           "mediaTypes": [],
           "libraryAddon": false,
           "formatPassthrough": false,
@@ -2107,6 +2192,54 @@
         }
       },
       {
+        "__if": "inputs.addon_296",
+        "type": "subsource",
+        "instanceId": "296",
+        "enabled": true,
+        "category": "Subs",
+        "options": {
+          "name": "SubSource",
+          "timeout": 10000,
+          "resources": [
+            "subtitles"
+          ],
+          "language": [
+            "English",
+            "Portuguese",
+            "Brazillian Portuguese"
+          ],
+          "subtitleTypes": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "hearingImpairment": "hiInclude",
+          "subSourceApiKey": "{{inputs.addon_296}}"
+        }
+      },
+      {
+        "__if": "inputs.addon_9e6",
+        "type": "subdl",
+        "instanceId": "9e6",
+        "enabled": true,
+        "category": "Subs",
+        "options": {
+          "name": "SubDL",
+          "timeout": 15000,
+          "resources": [
+            "subtitles"
+          ],
+          "language": [
+            "PT",
+            "BR_PT",
+            "EN"
+          ],
+          "hearingImpairment": "hiInclude",
+          "subDlApiKey": "{{inputs.addon_9e6}}"
+        }
+      },
+      {
         "type": "opensubtitles-v3-plus",
         "instanceId": "b7e",
         "enabled": true,
@@ -2125,43 +2258,6 @@
             "subtitles"
           ]
         }
-      },
-      {
-        "type": "custom",
-        "instanceId": "b6d",
-        "enabled": true,
-        "category": "Tuga",
-        "options": {
-          "name": "PTGDrive",
-          "manifestUrl": "https://pt-pt-gdrive.newptdrive.workers.dev/manifest.json",
-          "timeout": 5000,
-          "resources": [
-            "stream"
-          ],
-          "mediaTypes": [],
-          "pinPosition": "top",
-          "libraryAddon": false,
-          "formatPassthrough": false,
-          "resultPassthrough": true
-        }
-      },
-      {
-        "type": "custom",
-        "instanceId": "ac5",
-        "enabled": true,
-        "category": "Anime cuts",
-        "options": {
-          "name": "Anime Edits P2P",
-          "manifestUrl": "https://one-pace-guide.nos4a2.workers.dev/torrents/manifest.json",
-          "timeout": 15000,
-          "resources": [
-            "stream"
-          ],
-          "mediaTypes": [],
-          "libraryAddon": false,
-          "formatPassthrough": false,
-          "resultPassthrough": false
-        }
       }
     ],
     "variants": [
@@ -2169,7 +2265,7 @@
         "id": "debrid",
         "name": "Debrid",
         "enabled": true,
-        "script": "set addonName = \"AIOStreams Ângelo's Debrid Config\"\nenable presets[instanceId=\"38b\"] # SeaDex\nenable presets[instanceId=\"986\"] # Comet\nenable presets[instanceId=\"596\"] # Meteor\nenable presets[instanceId=\"d96\"] # Knaben\nenable presets[instanceId=\"f20\"] # nekoBT\ndisable presets[instanceId=\"c1e\"] # One Pace Premium P2P"
+        "script": "set addonName = \"AIOStreams Ângelo's Debrid Config\"\nenable presets[instanceId=\"38b\"] # SeaDex\nenable presets[instanceId=\"986\"] # Comet\nenable presets[instanceId=\"596\"] # Meteor\nenable presets[instanceId=\"d96\"] # Knaben\nenable presets[instanceId=\"f20\"] # nekoBT\ndisable presets[instanceId=\"c1e\"] # One Pace Premium P2P\ndisable presets[instanceId=\"ac5\"] # Anime Edits P2P"
       }
     ]
   }

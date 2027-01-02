@@ -1609,13 +1609,13 @@
       "enabled": false
     },
     {
-      "expression": "language(addon(streams, 'Anime Edits', 'Anime Edits Debrid', 'Fun Pace'), 'Dubbed')",
+      "expression": "language(addon(streams, 'Anime Edits', 'Anime Edits TorBox', 'Anime Edits P2P', 'Fun Pace'), 'Dubbed')",
       "score": -500,
       "enabled": true
     },
     {
-      "expression": "keyword(streams, 'filename', 'DCPRIP')",
-      "score": 12000,
+      "expression": "keyword(streams, 'filename, folderName', 'DCP', 'DCPRip')",
+      "score": 100000,
       "enabled": true
     }
   ],
@@ -1915,6 +1915,25 @@
     },
     {
       "type": "custom",
+      "instanceId": "b6d",
+      "enabled": true,
+      "category": "Tuga",
+      "options": {
+        "name": "PTGDrive",
+        "manifestUrl": "https://pt-pt-gdrive.newptdrive.workers.dev/manifest.json",
+        "timeout": 5000,
+        "resources": [
+          "stream"
+        ],
+        "mediaTypes": [],
+        "pinPosition": "top",
+        "libraryAddon": false,
+        "formatPassthrough": false,
+        "resultPassthrough": true
+      }
+    },
+    {
+      "type": "custom",
       "instanceId": "332",
       "enabled": false,
       "category": "Tuga",
@@ -2018,13 +2037,16 @@
     {
       "type": "custom",
       "instanceId": "09e",
-      "enabled": false,
+      "enabled": true,
       "category": "One Pace",
       "options": {
         "name": "One Pace Viewing Guide",
         "manifestUrl": "https://one-pace-guide.nos4a2.workers.dev/manifest.json",
         "timeout": 15000,
-        "resources": [],
+        "resources": [
+          "catalog",
+          "meta"
+        ],
         "mediaTypes": [],
         "libraryAddon": false,
         "formatPassthrough": false,
@@ -2120,6 +2142,24 @@
         "manifestUrl": "https://one-pace-guide.nos4a2.workers.dev/edits/manifest.json",
         "timeout": 15000,
         "resources": [],
+        "mediaTypes": [],
+        "libraryAddon": false,
+        "formatPassthrough": false,
+        "resultPassthrough": false
+      }
+    },
+    {
+      "type": "custom",
+      "instanceId": "ac5",
+      "enabled": true,
+      "category": "Anime cuts",
+      "options": {
+        "name": "Anime Edits P2P",
+        "manifestUrl": "https://one-pace-guide.nos4a2.workers.dev/torrents/manifest.json",
+        "timeout": 15000,
+        "resources": [
+          "stream"
+        ],
         "mediaTypes": [],
         "libraryAddon": false,
         "formatPassthrough": false,
@@ -2782,43 +2822,6 @@
         "resources": [
           "subtitles"
         ]
-      }
-    },
-    {
-      "type": "custom",
-      "instanceId": "b6d",
-      "enabled": true,
-      "category": "Tuga",
-      "options": {
-        "name": "PTGDrive",
-        "manifestUrl": "https://pt-pt-gdrive.newptdrive.workers.dev/manifest.json",
-        "timeout": 5000,
-        "resources": [
-          "stream"
-        ],
-        "mediaTypes": [],
-        "pinPosition": "top",
-        "libraryAddon": false,
-        "formatPassthrough": false,
-        "resultPassthrough": true
-      }
-    },
-    {
-      "type": "custom",
-      "instanceId": "ac5",
-      "enabled": true,
-      "category": "Anime cuts",
-      "options": {
-        "name": "Anime Edits P2P",
-        "manifestUrl": "https://one-pace-guide.nos4a2.workers.dev/torrents/manifest.json",
-        "timeout": 15000,
-        "resources": [
-          "stream"
-        ],
-        "mediaTypes": [],
-        "libraryAddon": false,
-        "formatPassthrough": false,
-        "resultPassthrough": false
       }
     },
     {

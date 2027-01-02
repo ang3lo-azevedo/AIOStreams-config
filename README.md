@@ -95,28 +95,30 @@ Quick filters added by link update themselves.
 |---|:-:|:-:|
 | [Cinemeta](https://v3-cinemeta.strem.io) | ✅ | ✅ |
 | [Anime Kitsu](https://github.com/TheBeastLT/stremio-kitsu-anime) | ✅ | ✅ |
+| [Stremio Stinger Pro](https://github.com/schultz911/stremio-stinger-pro) | ✅ |  |
 
 ### Portuguese content
 
 | Addon | Main | Free |
 |---|:-:|:-:|
 | [Cotonet](https://cotonetnet-cotonet.hf.space) | ✅ | ✅ |
+| [PTGDrive](https://pt-pt-gdrive.newptdrive.workers.dev) | ✅ | ✅ |
 | [Tugaflix](https://tugaflix.vercel.app) | ✅ | ✅ |
 | [CotonetKids](https://tvs-de-portugal.fly.dev/kids/configure) | ✅ | ✅ |
 | [RTP Play](https://tvs-de-portugal.fly.dev/rtp/configure) | ✅ | ✅ |
 | [SIC](https://tvs-de-portugal.fly.dev/sic/configure) | ✅ | ✅ |
 | [TVI Player](https://tvs-de-portugal.fly.dev/tvi/configure) | ✅ | ✅ |
 | [TVs de Portugal](https://tvs-de-portugal.fly.dev/tv/configure) | ✅ | ✅ |
-| [PTGDrive](https://pt-pt-gdrive.newptdrive.workers.dev) | ✅ | ✅ |
 
 ### One Pace
 
 | Addon | Main | Free |
 |---|:-:|:-:|
-| [One Pace Debrid](https://onepace.191227.xyz) | ✅ | ✅ |
+| [One Pace Viewing Guide](https://ang3lo-azevedo.github.io/one-pace-viewing-guide/) | ✅ | ✅ |
 | [One Pace Premium P2P](https://onepace-premium.1102011.xyz) | ✅ | ✅ |
 | [Fun Pace](https://github.com/ang3lo-azevedo/fun-pace-addon) | ✅ | ✅ |
 | [One Pace PT-BR Subs](https://3715ec511f6d-onepace-ptbr-addon.baby-beamup.club) | ✅ | ✅ |
+| [One Pace Debrid](https://onepace.191227.xyz) |  | ✅ |
 
 ### Anime cuts
 
@@ -158,6 +160,8 @@ Quick filters added by link update themselves.
 |---|:-:|:-:|
 | [🍿 Subtitles: Extended](https://popcorn-notes.lsoares.workers.dev) | ✅ | ✅ |
 | [OpenSubtitles V3+](https://opensubtitles.stremio.homes) | ✅ | ✅ |
+| [SubSource](https://subsource.net) | 🔑 |  |
+| [SubDL](https://subdl.com) | 🔑 |  |
 | [OpenSubtitles V3+ Backup](https://opensubtitles.stremio.homes) | ✅ | ✅ |
 
 <!-- addons:end -->
