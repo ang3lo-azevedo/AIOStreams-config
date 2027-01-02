@@ -24,7 +24,7 @@
         "required": false
       }
     ],
-    "version": "2027.102.6"
+    "version": "2027.102.7"
   },
   "config": {
     "formatter": {
@@ -376,90 +376,6 @@
       "Unknown"
     ],
     "catalogModifications": [
-      {
-        "id": "c5ae3b0.letterboxd.nSkXI",
-        "type": "movie",
-        "name": "Top Anime Movies",
-        "shuffle": true,
-        "onlyOnDiscover": true,
-        "enabled": true,
-        "usePosterService": true,
-        "hideable": true,
-        "searchable": false,
-        "addonName": "AIOMetadata Lists"
-      },
-      {
-        "id": "c5ae3b0.letterboxd.ikDok",
-        "type": "movie",
-        "name": "Mindfuck Movies",
-        "shuffle": true,
-        "onlyOnDiscover": false,
-        "enabled": true,
-        "usePosterService": true,
-        "hideable": true,
-        "searchable": false,
-        "addonName": "AIOMetadata Lists"
-      },
-      {
-        "id": "c5ae3b0.letterboxd.yXFIo",
-        "type": "movie",
-        "name": "Time Loop Movies",
-        "shuffle": true,
-        "onlyOnDiscover": false,
-        "enabled": true,
-        "usePosterService": true,
-        "hideable": true,
-        "searchable": false,
-        "addonName": "AIOMetadata Lists"
-      },
-      {
-        "id": "c5ae3b0.letterboxd.fSeHs",
-        "type": "movie",
-        "name": "Top Sci-Fi Movies",
-        "shuffle": true,
-        "onlyOnDiscover": false,
-        "enabled": true,
-        "usePosterService": true,
-        "hideable": true,
-        "searchable": false,
-        "addonName": "AIOMetadata Lists"
-      },
-      {
-        "id": "c5ae3b0.calendar-videos",
-        "type": "series",
-        "name": "Calendar videos",
-        "shuffle": false,
-        "onlyOnDiscover": false,
-        "enabled": false,
-        "usePosterService": true,
-        "hideable": true,
-        "searchable": false,
-        "addonName": "AIOMetadata Lists"
-      },
-      {
-        "id": "c5ae3b0.aiom.similar",
-        "type": "movie",
-        "name": "More Like This",
-        "shuffle": false,
-        "onlyOnDiscover": false,
-        "enabled": false,
-        "usePosterService": true,
-        "hideable": true,
-        "searchable": false,
-        "addonName": "AIOMetadata Lists"
-      },
-      {
-        "id": "c5ae3b0.aiom.similar",
-        "type": "series",
-        "name": "More Like This",
-        "shuffle": false,
-        "onlyOnDiscover": false,
-        "enabled": false,
-        "usePosterService": true,
-        "hideable": true,
-        "searchable": false,
-        "addonName": "AIOMetadata Lists"
-      },
       {
         "id": "b90e3b0.top",
         "type": "movie",
@@ -2164,27 +2080,6 @@
         }
       },
       {
-        "type": "yastream",
-        "instanceId": "c5a",
-        "enabled": true,
-        "category": "HTTP",
-        "options": {
-          "name": "yastream",
-          "timeout": 15000,
-          "resources": [
-            "stream"
-          ],
-          "idramaCatalogs": false,
-          "kisskhStream": true,
-          "onetouchtvStream": false,
-          "idramaStream": false,
-          "kkphimStream": false,
-          "ophimStream": false,
-          "nsfw": false,
-          "info": false
-        }
-      },
-      {
         "type": "torrentio",
         "instanceId": "e04",
         "enabled": true,
@@ -2244,6 +2139,27 @@
           "scrapeDebridAccountTorrents": false,
           "useMultipleInstances": true,
           "mediaTypes": []
+        }
+      },
+      {
+        "type": "yastream",
+        "instanceId": "c5b",
+        "enabled": true,
+        "category": "HTTP",
+        "options": {
+          "name": "yastream",
+          "timeout": 15000,
+          "resources": [
+            "stream"
+          ],
+          "idramaCatalogs": false,
+          "kisskhStream": true,
+          "onetouchtvStream": false,
+          "idramaStream": false,
+          "kkphimStream": false,
+          "ophimStream": false,
+          "nsfw": false,
+          "info": false
         }
       },
       {
