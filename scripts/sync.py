@@ -74,7 +74,7 @@ KEY_OPTIONS = {"subsource": "subSourceApiKey", "subdl": "subDlApiKey"}
 # addons only it turns on
 PUBLIC_VARIANTS = {"debrid"}
 PRIVATE_ADDONS = {
-    "Floppy", "Waypoint", "AIOMetadata", "Stremboxd", "MAL-Stremio Addon", "librarySync Watchlists",
+    "Floppy", "Waypoint", "AIOMetadata", "AIOMetadata Lists", "Stremboxd", "MAL-Stremio Addon", "librarySync Watchlists",
     "Anime Edits TorBox",
 }  # fmt: skip
 
