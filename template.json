@@ -16,6 +16,27 @@
     "sourceUrl": "https://raw.githubusercontent.com/ang3lo-azevedo/AIOStreams-config/main/template.json",
     "inputs": [
       {
+        "id": "addon_054",
+        "name": "Stremio Stinger Pro link",
+        "description": "Optional. Set it up at https://stremio-stinger-pro.up.railway.app and paste your manifest link. Leave it empty to go without this addon.",
+        "type": "url",
+        "required": false
+      },
+      {
+        "id": "addon_332",
+        "name": "TugaKids link",
+        "description": "Optional. Set it up at https://e1d6cc1ff4a7-tugakids-stremio.baby-beamup.club and paste your manifest link. Leave it empty to go without this addon.",
+        "type": "url",
+        "required": false
+      },
+      {
+        "id": "addon_09e",
+        "name": "One Pace Viewing Guide link",
+        "description": "Optional. Set it up at https://one-pace-guide.nos4a2.workers.dev and paste your manifest link. Leave it empty to go without this addon.",
+        "type": "url",
+        "required": false
+      },
+      {
         "id": "addon_296",
         "name": "SubSource API key",
         "description": "Optional. Leave it empty to go without this addon.",
@@ -30,7 +51,7 @@
         "required": false
       }
     ],
-    "version": "2027.102.1"
+    "version": "2027.102.2"
   },
   "config": {
     "showChanges": true,
@@ -1027,6 +1048,16 @@
         "searchable": true
       },
       {
+        "id": "332e3b0.tugakids-movies",
+        "type": "movie",
+        "name": "Animação em PT-PT",
+        "usePosterService": true,
+        "hideable": true,
+        "genreRequired": false,
+        "searchable": true,
+        "addonName": "TugaKids"
+      },
+      {
         "id": "e14e3b0.cotonet_todos",
         "type": "movie",
         "name": "Cotonet — Todos",
@@ -1737,13 +1768,14 @@
         }
       },
       {
+        "__if": "inputs.addon_054",
         "type": "custom",
         "instanceId": "054",
         "enabled": true,
         "category": "meta_catalogs",
         "options": {
           "name": "Stremio Stinger Pro",
-          "manifestUrl": "https://stremio-stinger-pro.up.railway.app/manifest.json",
+          "manifestUrl": "{{inputs.addon_054}}",
           "timeout": 5000,
           "resources": [],
           "mediaTypes": [],
@@ -1787,6 +1819,23 @@
           "libraryAddon": false,
           "formatPassthrough": false,
           "resultPassthrough": true
+        }
+      },
+      {
+        "__if": "inputs.addon_332",
+        "type": "custom",
+        "instanceId": "332",
+        "enabled": true,
+        "category": "Tuga",
+        "options": {
+          "name": "TugaKids",
+          "manifestUrl": "{{inputs.addon_332}}",
+          "resultPassthrough": true,
+          "resources": [],
+          "mediaTypes": [],
+          "timeout": 15000,
+          "formatPassthrough": false,
+          "pinPosition": "top"
         }
       },
       {
@@ -1876,13 +1925,14 @@
         }
       },
       {
+        "__if": "inputs.addon_09e",
         "type": "custom",
         "instanceId": "09e",
         "enabled": true,
         "category": "One Pace",
         "options": {
           "name": "One Pace Viewing Guide",
-          "manifestUrl": "https://one-pace-guide.nos4a2.workers.dev/manifest.json",
+          "manifestUrl": "{{inputs.addon_09e}}",
           "timeout": 15000,
           "resources": [
             "catalog",

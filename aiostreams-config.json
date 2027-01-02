@@ -1741,7 +1741,7 @@
     {
       "type": "custom",
       "instanceId": "054",
-      "enabled": true,
+      "enabled": false,
       "category": "meta_catalogs",
       "options": {
         "name": "Stremio Stinger Pro",
@@ -1922,7 +1922,7 @@
     {
       "type": "custom",
       "instanceId": "09e",
-      "enabled": true,
+      "enabled": false,
       "category": "One Pace",
       "options": {
         "name": "One Pace Viewing Guide",

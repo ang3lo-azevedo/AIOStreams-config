@@ -95,7 +95,7 @@ Quick filters added by link update themselves.
 |---|:-:|:-:|
 | [Cinemeta](https://v3-cinemeta.strem.io) | ✅ | ✅ |
 | [Anime Kitsu](https://github.com/TheBeastLT/stremio-kitsu-anime) | ✅ | ✅ |
-| [Stremio Stinger Pro](https://github.com/schultz911/stremio-stinger-pro) | ✅ |  |
+| [Stremio Stinger Pro](https://github.com/schultz911/stremio-stinger-pro) | 🔑 |  |
 
 ### Portuguese content
 
@@ -103,6 +103,7 @@ Quick filters added by link update themselves.
 |---|:-:|:-:|
 | [Cotonet](https://cotonetnet-cotonet.hf.space) | ✅ | ✅ |
 | [PTGDrive](https://pt-pt-gdrive.newptdrive.workers.dev) | ✅ | ✅ |
+| [TugaKids](https://e1d6cc1ff4a7-tugakids-stremio.baby-beamup.club/configure/) | 🔑 |  |
 | [Tugaflix](https://tugaflix.vercel.app) | ✅ | ✅ |
 | [CotonetKids](https://tvs-de-portugal.fly.dev/kids/configure) | ✅ | ✅ |
 | [RTP Play](https://tvs-de-portugal.fly.dev/rtp/configure) | ✅ | ✅ |
@@ -114,7 +115,7 @@ Quick filters added by link update themselves.
 
 | Addon | Main | Free |
 |---|:-:|:-:|
-| [One Pace Viewing Guide](https://ang3lo-azevedo.github.io/one-pace-viewing-guide/) | ✅ | ✅ |
+| [One Pace Viewing Guide](https://ang3lo-azevedo.github.io/one-pace-viewing-guide/) | 🔑 | ✅ |
 | [One Pace Premium P2P](https://onepace-premium.1102011.xyz) | ✅ | ✅ |
 | [Fun Pace](https://github.com/ang3lo-azevedo/fun-pace-addon) | ✅ | ✅ |
 | [One Pace PT-BR Subs](https://3715ec511f6d-onepace-ptbr-addon.baby-beamup.club) | ✅ | ✅ |
@@ -138,6 +139,10 @@ Quick filters added by link update themselves.
 | [Meteor](https://meteorfortheweebs.midnightignite.me/about) | 🔀 |  |
 | [Knaben](https://knaben.org) | 🔀 |  |
 | [nekoBT](https://nekobt.to) | 🔀 |  |
+| [Usenet Crawler](https://www.usenet-crawler.com) | 🔑 |  |
+| [Anime Tosho](https://github.com/animetosho) | 🔑 |  |
+| [ameNZB](https://amenzb.moe) | 🔑 |  |
+| [nzbRAGE](https://nzbrage.com) | 🔑 |  |
 | [Torrentio](https://torrentio.strem.fun/configure) |  | ✅ |
 
 ### Direct links
