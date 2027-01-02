@@ -170,6 +170,15 @@ POSTERS = {
     # The guide's seasons when you watch another version than One Pace, with a scene of it
     "seasons/opguide/g8_original": ("https://static.tvmaze.com/uploads/images/original_untouched/294/735122.jpg", "G-8", "ORIGINAL ANIME", GUIDE, 0.8),
     "seasons/opguide/straw_hats_original": ("https://static.tvmaze.com/uploads/images/original_untouched/294/735971.jpg", "Adventures of\nthe Straw Hats", "ORIGINAL ANIME", GUIDE, 0.45),
+    "seasons/opguide/brooks_struggle_original": ("https://static.tvmaze.com/uploads/images/original_untouched/294/735890.jpg", "Brook's\nStruggle", "ORIGINAL ANIME", GUIDE, 0.8),
+    # And its specials and filler outside the arcs
+    "seasons/opguide/post_alabasta": ("https://static.tvmaze.com/uploads/images/original_untouched/293/734845.jpg", "Post-Alabasta\nCrew Episodes", "ORIGINAL ANIME", GUIDE, 0.8),
+    "seasons/opguide/zs_ambition": ("https://static.tvmaze.com/uploads/images/original_untouched/295/739395.jpg", "Z's\nAmbition", "ORIGINAL ANIME", GUIDE, 0.4),
+    "seasons/opguide/utas_past": ("https://static.tvmaze.com/uploads/images/original_untouched/419/1048838.jpg", "Uta's\nPast", "ORIGINAL ANIME", GUIDE, 0.05),
+    "seasons/opguide/straw_hat_theatre": ("https://cdn.jsdelivr.net/gh/6ip/onepace-assets-prm@b10acc2fdd/public/thumbnails/specials/pp_special_straw.jpg", "Straw Hat\nTheatre", "SPECIAL", GUIDE, 0.5),
+    "seasons/opguide/wapols_hurrah": ("https://cdn.jsdelivr.net/gh/6ip/onepace-assets-prm@b10acc2fdd/public/thumbnails/specials/pp_special_wapol.jpg", "Wapol's\nOmnivorous\nHurrah", "SPECIAL", GUIDE, 0.4),
+    "seasons/opguide/strong_world_episode_0": ("https://image.tmdb.org/t/p/original/1oaRUHv1zX4mZNX1zq4NcHIg50m.jpg", "Strong World\nEpisode 0", "SPECIAL", GUIDE, 0.5),
+    "seasons/opguide/romance_dawn_v2": ("https://cdn.jsdelivr.net/gh/6ip/onepace-assets-prm@b10acc2fdd/public/thumbnails/specials/pp_special_RO.jpg", "Romance\nDawn v2", "SPECIAL", GUIDE, 0.1),
     # A fan animation, with its first episode's picture
     "seasons/berserkguide/the_dark_age": ("https://i.ytimg.com/vi/mkTZrt7xgrU/maxresdefault.jpg", "The Dark\nAge", "FAN ANIMATION", EDIT, 0),
     "berserkkai": (METAHUB.format("tt0318871"), "Berserk\nKai", "FAN EDIT", EDIT),
