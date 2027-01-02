@@ -107,6 +107,7 @@ Quick filters added by link update themselves.
 | [SIC](https://tvs-de-portugal.fly.dev/sic/configure) | ✅ | ✅ |
 | [TVI Player](https://tvs-de-portugal.fly.dev/tvi/configure) | ✅ | ✅ |
 | [TVs de Portugal](https://tvs-de-portugal.fly.dev/tv/configure) | ✅ | ✅ |
+| [PTGDrive](https://pt-pt-gdrive.newptdrive.workers.dev) | ✅ | ✅ |
 
 ### One Pace
 
@@ -122,6 +123,7 @@ Quick filters added by link update themselves.
 | Addon | Main | Free |
 |---|:-:|:-:|
 | [Anime Edits](https://github.com/ang3lo-azevedo/anime-edits-addon) | ✅ | ✅ |
+| [Anime Edits P2P](https://github.com/ang3lo-azevedo/anime-edits-addon) | ✅ | ✅ |
 
 ### Torrents and Usenet
 

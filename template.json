@@ -15,7 +15,7 @@
     "source": "external",
     "sourceUrl": "https://raw.githubusercontent.com/ang3lo-azevedo/AIOStreams-config/main/template.json",
     "inputs": [],
-    "version": "2027.101.2"
+    "version": "2027.102.0"
   },
   "config": {
     "showChanges": true,
@@ -2124,6 +2124,43 @@
           "resources": [
             "subtitles"
           ]
+        }
+      },
+      {
+        "type": "custom",
+        "instanceId": "b6d",
+        "enabled": true,
+        "category": "Tuga",
+        "options": {
+          "name": "PTGDrive",
+          "manifestUrl": "https://pt-pt-gdrive.newptdrive.workers.dev/manifest.json",
+          "timeout": 5000,
+          "resources": [
+            "stream"
+          ],
+          "mediaTypes": [],
+          "pinPosition": "top",
+          "libraryAddon": false,
+          "formatPassthrough": false,
+          "resultPassthrough": true
+        }
+      },
+      {
+        "type": "custom",
+        "instanceId": "ac5",
+        "enabled": true,
+        "category": "Anime cuts",
+        "options": {
+          "name": "Anime Edits P2P",
+          "manifestUrl": "https://one-pace-guide.nos4a2.workers.dev/torrents/manifest.json",
+          "timeout": 15000,
+          "resources": [
+            "stream"
+          ],
+          "mediaTypes": [],
+          "libraryAddon": false,
+          "formatPassthrough": false,
+          "resultPassthrough": false
         }
       }
     ],
