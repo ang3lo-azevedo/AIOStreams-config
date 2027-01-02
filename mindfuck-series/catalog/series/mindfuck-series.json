@@ -1,0 +1,410 @@
+{
+  "metas": [
+    {
+      "id": "tt5753856",
+      "type": "series",
+      "name": "Dark",
+      "releaseInfo": "2017",
+      "poster": "https://images.metahub.space/poster/medium/tt5753856/img"
+    },
+    {
+      "id": "tt0098936",
+      "type": "series",
+      "name": "Twin Peaks",
+      "releaseInfo": "1990",
+      "poster": "https://images.metahub.space/poster/medium/tt0098936/img"
+    },
+    {
+      "id": "tt4093826",
+      "type": "series",
+      "name": "Twin Peaks",
+      "releaseInfo": "2017",
+      "poster": "https://images.metahub.space/poster/medium/tt4093826/img"
+    },
+    {
+      "id": "tt2699128",
+      "type": "series",
+      "name": "The Leftovers",
+      "releaseInfo": "2014",
+      "poster": "https://images.metahub.space/poster/medium/tt2699128/img"
+    },
+    {
+      "id": "tt5114356",
+      "type": "series",
+      "name": "Legion",
+      "releaseInfo": "2017",
+      "poster": "https://images.metahub.space/poster/medium/tt5114356/img"
+    },
+    {
+      "id": "tt0433722",
+      "type": "series",
+      "name": "Paranoia Agent",
+      "releaseInfo": "2004",
+      "poster": "https://images.metahub.space/poster/medium/tt0433722/img"
+    },
+    {
+      "id": "tt8134186",
+      "type": "series",
+      "name": "Devs",
+      "releaseInfo": "2020",
+      "poster": "https://images.metahub.space/poster/medium/tt8134186/img"
+    },
+    {
+      "id": "tt0112159",
+      "type": "series",
+      "name": "Neon Genesis Evangelion",
+      "releaseInfo": "1995",
+      "poster": "https://images.metahub.space/poster/medium/tt0112159/img"
+    },
+    {
+      "id": "tt0475784",
+      "type": "series",
+      "name": "Westworld",
+      "releaseInfo": "2016",
+      "poster": "https://images.metahub.space/poster/medium/tt0475784/img"
+    },
+    {
+      "id": "tt4635282",
+      "type": "series",
+      "name": "The OA",
+      "releaseInfo": "2016",
+      "poster": "https://images.metahub.space/poster/medium/tt4635282/img"
+    },
+    {
+      "id": "tt1773185",
+      "type": "series",
+      "name": "Puella Magi Madoka Magica",
+      "releaseInfo": "2011",
+      "poster": "https://images.metahub.space/poster/medium/tt1773185/img"
+    },
+    {
+      "id": "tt1119644",
+      "type": "series",
+      "name": "Fringe",
+      "releaseInfo": "2008",
+      "poster": "https://images.metahub.space/poster/medium/tt1119644/img"
+    },
+    {
+      "id": "tt22202452",
+      "type": "series",
+      "name": "Pluribus",
+      "releaseInfo": "2025",
+      "poster": "https://images.metahub.space/poster/medium/tt22202452/img"
+    },
+    {
+      "id": "tt5580146",
+      "type": "series",
+      "name": "Maniac",
+      "releaseInfo": "2018",
+      "poster": "https://images.metahub.space/poster/medium/tt5580146/img"
+    },
+    {
+      "id": "tt1847445",
+      "type": "series",
+      "name": "The Tatami Galaxy",
+      "releaseInfo": "2010",
+      "poster": "https://images.metahub.space/poster/medium/tt1847445/img"
+    },
+    {
+      "id": "tt19231492",
+      "type": "series",
+      "name": "Dark Matter",
+      "releaseInfo": "2024",
+      "poster": "https://images.metahub.space/poster/medium/tt19231492/img"
+    },
+    {
+      "id": "tt8101850",
+      "type": "series",
+      "name": "Undone",
+      "releaseInfo": "2019",
+      "poster": "https://images.metahub.space/poster/medium/tt8101850/img"
+    },
+    {
+      "id": "tt0411008",
+      "type": "series",
+      "name": "Lost",
+      "releaseInfo": "2004",
+      "poster": "https://images.metahub.space/poster/medium/tt0411008/img"
+    },
+    {
+      "id": "tt2384811",
+      "type": "series",
+      "name": "Utopia",
+      "releaseInfo": "2013",
+      "poster": "https://images.metahub.space/poster/medium/tt2384811/img"
+    },
+    {
+      "id": "tt15686254",
+      "type": "series",
+      "name": "Summer Time Rendering",
+      "releaseInfo": "2022",
+      "poster": "https://images.metahub.space/poster/medium/tt15686254/img"
+    },
+    {
+      "id": "tt21056886",
+      "type": "series",
+      "name": "Scavengers Reign",
+      "releaseInfo": "2023",
+      "poster": "https://images.metahub.space/poster/medium/tt21056886/img"
+    },
+    {
+      "id": "tt9319668",
+      "type": "series",
+      "name": "1899",
+      "releaseInfo": "2022",
+      "poster": "https://images.metahub.space/poster/medium/tt9319668/img"
+    },
+    {
+      "id": "tt7520794",
+      "type": "series",
+      "name": "Russian Doll",
+      "releaseInfo": "2019",
+      "poster": "https://images.metahub.space/poster/medium/tt7520794/img"
+    },
+    {
+      "id": "tt7008682",
+      "type": "series",
+      "name": "Homecoming",
+      "releaseInfo": "2018",
+      "poster": "https://images.metahub.space/poster/medium/tt7008682/img"
+    },
+    {
+      "id": "tt4643084",
+      "type": "series",
+      "name": "Counterpart",
+      "releaseInfo": "2017",
+      "poster": "https://images.metahub.space/poster/medium/tt4643084/img"
+    },
+    {
+      "id": "tt0061287",
+      "type": "series",
+      "name": "The Prisoner",
+      "releaseInfo": "1967",
+      "poster": "https://images.metahub.space/poster/medium/tt0061287/img"
+    },
+    {
+      "id": "tt0052520",
+      "type": "series",
+      "name": "The Twilight Zone",
+      "releaseInfo": "1959",
+      "poster": "https://images.metahub.space/poster/medium/tt0052520/img"
+    },
+    {
+      "id": "tt0478942",
+      "type": "series",
+      "name": "Life on Mars",
+      "releaseInfo": "2006",
+      "poster": "https://images.metahub.space/poster/medium/tt0478942/img"
+    },
+    {
+      "id": "tt18347622",
+      "type": "series",
+      "name": "Bodies",
+      "releaseInfo": "2023",
+      "poster": "https://images.metahub.space/poster/medium/tt18347622/img"
+    },
+    {
+      "id": "tt2431438",
+      "type": "series",
+      "name": "Sense8",
+      "releaseInfo": "2015",
+      "poster": "https://images.metahub.space/poster/medium/tt2431438/img"
+    },
+    {
+      "id": "tt9698442",
+      "type": "series",
+      "name": "Behind Her Eyes",
+      "releaseInfo": "2021",
+      "poster": "https://images.metahub.space/poster/medium/tt9698442/img"
+    },
+    {
+      "id": "tt13365348",
+      "type": "series",
+      "name": "Archive 81",
+      "releaseInfo": "2022",
+      "poster": "https://images.metahub.space/poster/medium/tt13365348/img"
+    },
+    {
+      "id": "tt2618986",
+      "type": "series",
+      "name": "Wayward Pines",
+      "releaseInfo": "2015",
+      "poster": "https://images.metahub.space/poster/medium/tt2618986/img"
+    },
+    {
+      "id": "tt2234222",
+      "type": "series",
+      "name": "Orphan Black",
+      "releaseInfo": "2013",
+      "poster": "https://images.metahub.space/poster/medium/tt2234222/img"
+    },
+    {
+      "id": "tt3148266",
+      "type": "series",
+      "name": "12 Monkeys",
+      "releaseInfo": "2015",
+      "poster": "https://images.metahub.space/poster/medium/tt3148266/img"
+    },
+    {
+      "id": "tt5651844",
+      "type": "series",
+      "name": "Travelers",
+      "releaseInfo": "2016",
+      "poster": "https://images.metahub.space/poster/medium/tt5651844/img"
+    },
+    {
+      "id": "tt8741290",
+      "type": "series",
+      "name": "Tales from the Loop",
+      "releaseInfo": "2020",
+      "poster": "https://images.metahub.space/poster/medium/tt8741290/img"
+    },
+    {
+      "id": "tt2674806",
+      "type": "series",
+      "name": "Inside No. 9",
+      "releaseInfo": "2014",
+      "poster": "https://images.metahub.space/poster/medium/tt2674806/img"
+    },
+    {
+      "id": "tt9140554",
+      "type": "series",
+      "name": "Loki",
+      "releaseInfo": "2021",
+      "poster": "https://images.metahub.space/poster/medium/tt9140554/img"
+    },
+    {
+      "id": "tt9140560",
+      "type": "series",
+      "name": "WandaVision",
+      "releaseInfo": "2021",
+      "poster": "https://images.metahub.space/poster/medium/tt9140560/img"
+    },
+    {
+      "id": "tt10795658",
+      "type": "series",
+      "name": "Alice in Borderland",
+      "releaseInfo": "2020",
+      "poster": "https://images.metahub.space/poster/medium/tt10795658/img"
+    },
+    {
+      "id": "tt14190592",
+      "type": "series",
+      "name": "The Lazarus Project",
+      "releaseInfo": "2022",
+      "poster": "https://images.metahub.space/poster/medium/tt14190592/img"
+    },
+    {
+      "id": "tt19395018",
+      "type": "series",
+      "name": "Constellation",
+      "releaseInfo": "2024",
+      "poster": "https://images.metahub.space/poster/medium/tt19395018/img"
+    },
+    {
+      "id": "tt11685912",
+      "type": "series",
+      "name": "Outer Range",
+      "releaseInfo": "2022",
+      "poster": "https://images.metahub.space/poster/medium/tt11685912/img"
+    },
+    {
+      "id": "tt11897688",
+      "type": "series",
+      "name": "The Resort",
+      "releaseInfo": "2022",
+      "poster": "https://images.metahub.space/poster/medium/tt11897688/img"
+    },
+    {
+      "id": "tt2953250",
+      "type": "series",
+      "name": "Shining Girls",
+      "releaseInfo": "2022",
+      "poster": "https://images.metahub.space/poster/medium/tt2953250/img"
+    },
+    {
+      "id": "tt9561862",
+      "type": "series",
+      "name": "Love, Death & Robots",
+      "releaseInfo": "2019",
+      "poster": "https://images.metahub.space/poster/medium/tt9561862/img"
+    },
+    {
+      "id": "tt5711280",
+      "type": "series",
+      "name": "Philip K. Dick's Electric Dreams",
+      "releaseInfo": "2017",
+      "poster": "https://images.metahub.space/poster/medium/tt5711280/img"
+    },
+    {
+      "id": "tt5249462",
+      "type": "series",
+      "name": "Erased",
+      "releaseInfo": "2016",
+      "poster": "https://images.metahub.space/poster/medium/tt5249462/img"
+    },
+    {
+      "id": "tt0791205",
+      "type": "series",
+      "name": "Ergo Proxy",
+      "releaseInfo": "2006",
+      "poster": "https://images.metahub.space/poster/medium/tt0791205/img"
+    },
+    {
+      "id": "tt14976292",
+      "type": "series",
+      "name": "Link Click",
+      "releaseInfo": "2021",
+      "poster": "https://images.metahub.space/poster/medium/tt14976292/img"
+    },
+    {
+      "id": "tt14642342",
+      "type": "series",
+      "name": "Sonny Boy",
+      "releaseInfo": "2021",
+      "poster": "https://images.metahub.space/poster/medium/tt14642342/img"
+    },
+    {
+      "id": "tt11280740",
+      "type": "series",
+      "name": "Severance",
+      "releaseInfo": "2022",
+      "poster": "https://images.metahub.space/poster/medium/tt11280740/img"
+    },
+    {
+      "id": "tt4158110",
+      "type": "series",
+      "name": "Mr. Robot",
+      "releaseInfo": "2015",
+      "poster": "https://images.metahub.space/poster/medium/tt4158110/img"
+    },
+    {
+      "id": "tt2085059",
+      "type": "series",
+      "name": "Black Mirror",
+      "releaseInfo": "2011",
+      "poster": "https://images.metahub.space/poster/medium/tt2085059/img"
+    },
+    {
+      "id": "tt9813792",
+      "type": "series",
+      "name": "From",
+      "releaseInfo": "2022",
+      "poster": "https://images.metahub.space/poster/medium/tt9813792/img"
+    },
+    {
+      "id": "tt1910272",
+      "type": "series",
+      "name": "Steins;Gate",
+      "releaseInfo": "2011",
+      "poster": "https://images.metahub.space/poster/medium/tt1910272/img"
+    },
+    {
+      "id": "tt0500092",
+      "type": "series",
+      "name": "Serial Experiments Lain",
+      "releaseInfo": "1998",
+      "poster": "https://images.metahub.space/poster/medium/tt0500092/img"
+    }
+  ]
+}

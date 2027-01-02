@@ -1,0 +1,19 @@
+{
+  "id": "ang3lo.mindfuck-series",
+  "version": "1.0.0",
+  "name": "Mindfuck Series",
+  "description": "A handpicked list of mind-bending series, anime included.",
+  "resources": [
+    "catalog"
+  ],
+  "types": [
+    "series"
+  ],
+  "catalogs": [
+    {
+      "type": "series",
+      "id": "mindfuck-series",
+      "name": "Mindfuck Series"
+    }
+  ]
+}
