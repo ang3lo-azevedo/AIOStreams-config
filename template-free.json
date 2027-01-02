@@ -15,8 +15,16 @@
     "author": "ang3lo-azevedo",
     "source": "external",
     "sourceUrl": "https://raw.githubusercontent.com/ang3lo-azevedo/AIOStreams-config/main/template-free.json",
-    "inputs": [],
-    "version": "2027.102.1"
+    "inputs": [
+      {
+        "id": "addon_332",
+        "name": "TugaKids link",
+        "description": "Optional. Set it up at https://e1d6cc1ff4a7-tugakids-stremio.baby-beamup.club and paste your manifest link. Leave it empty to go without this addon.",
+        "type": "url",
+        "required": false
+      }
+    ],
+    "version": "2027.102.2"
   },
   "config": {
     "formatter": {
@@ -742,6 +750,16 @@
         "usePosterService": false,
         "hideable": true,
         "searchable": true
+      },
+      {
+        "id": "332e3b0.tugakids-movies",
+        "type": "movie",
+        "name": "Animação em PT-PT",
+        "usePosterService": true,
+        "hideable": true,
+        "genreRequired": false,
+        "searchable": true,
+        "addonName": "TugaKids"
       },
       {
         "id": "e14e3b0.cotonet_todos",
@@ -1758,6 +1776,23 @@
       },
       {
         "type": "custom",
+        "instanceId": "054",
+        "enabled": true,
+        "category": "meta_catalogs",
+        "options": {
+          "name": "Stremio Stinger Pro",
+          "manifestUrl": "https://stremio-stinger-pro.up.railway.app/manifest.json",
+          "timeout": 5000,
+          "resources": [],
+          "mediaTypes": [],
+          "pinPosition": "bottom",
+          "libraryAddon": false,
+          "formatPassthrough": true,
+          "resultPassthrough": true
+        }
+      },
+      {
+        "type": "custom",
         "instanceId": "e14",
         "enabled": true,
         "category": "Tuga",
@@ -1790,6 +1825,23 @@
           "libraryAddon": false,
           "formatPassthrough": false,
           "resultPassthrough": true
+        }
+      },
+      {
+        "__if": "inputs.addon_332",
+        "type": "custom",
+        "instanceId": "332",
+        "enabled": true,
+        "category": "Tuga",
+        "options": {
+          "name": "TugaKids",
+          "manifestUrl": "{{inputs.addon_332}}",
+          "resultPassthrough": true,
+          "resources": [],
+          "mediaTypes": [],
+          "timeout": 15000,
+          "formatPassthrough": false,
+          "pinPosition": "top"
         }
       },
       {

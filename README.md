@@ -95,7 +95,7 @@ Quick filters added by link update themselves.
 |---|:-:|:-:|
 | [Cinemeta](https://v3-cinemeta.strem.io) | ✅ | ✅ |
 | [Anime Kitsu](https://github.com/TheBeastLT/stremio-kitsu-anime) | ✅ | ✅ |
-| [Stremio Stinger Pro](https://github.com/schultz911/stremio-stinger-pro) | 🔑 |  |
+| [Stremio Stinger Pro](https://github.com/schultz911/stremio-stinger-pro) | 🔑 | ✅ |
 
 ### Portuguese content
 
@@ -103,7 +103,7 @@ Quick filters added by link update themselves.
 |---|:-:|:-:|
 | [Cotonet](https://cotonetnet-cotonet.hf.space) | ✅ | ✅ |
 | [PTGDrive](https://pt-pt-gdrive.newptdrive.workers.dev) | ✅ | ✅ |
-| [TugaKids](https://e1d6cc1ff4a7-tugakids-stremio.baby-beamup.club/configure/) | 🔑 |  |
+| [TugaKids](https://e1d6cc1ff4a7-tugakids-stremio.baby-beamup.club/configure/) | 🔑 | 🔑 |
 | [Tugaflix](https://tugaflix.vercel.app) | ✅ | ✅ |
 | [CotonetKids](https://tvs-de-portugal.fly.dev/kids/configure) | ✅ | ✅ |
 | [RTP Play](https://tvs-de-portugal.fly.dev/rtp/configure) | ✅ | ✅ |

@@ -1856,7 +1856,7 @@
     {
       "type": "custom",
       "instanceId": "054",
-      "enabled": false,
+      "enabled": true,
       "category": "meta_catalogs",
       "options": {
         "name": "Stremio Stinger Pro",
