@@ -24,7 +24,7 @@
         "required": false
       }
     ],
-    "version": "2027.102.5"
+    "version": "2027.102.6"
   },
   "config": {
     "formatter": {
@@ -381,7 +381,7 @@
         "type": "movie",
         "name": "Top Anime Movies",
         "shuffle": true,
-        "onlyOnDiscover": false,
+        "onlyOnDiscover": true,
         "enabled": true,
         "usePosterService": true,
         "hideable": true,

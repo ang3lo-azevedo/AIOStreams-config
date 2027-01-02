@@ -399,7 +399,7 @@
       "type": "movie",
       "name": "Top Anime Movies",
       "shuffle": true,
-      "onlyOnDiscover": false,
+      "onlyOnDiscover": true,
       "enabled": true,
       "usePosterService": true,
       "hideable": true,
