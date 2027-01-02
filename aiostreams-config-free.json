@@ -1809,7 +1809,8 @@
       "catalogIds": [
         "id=a74e3b0.tv-pt&type=tv",
         "id=a72e3b0.sic&type=tv",
-        "id=a73e3b0.tvi&type=tv"
+        "id=a73e3b0.tvi&type=tv",
+        "id=970e3b0.kids-canais&type=tv"
       ],
       "enabled": true,
       "deduplicationMethods": [
