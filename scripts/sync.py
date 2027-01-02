@@ -75,7 +75,7 @@ KEY_OPTIONS = {"subsource": "subSourceApiKey", "subdl": "subDlApiKey"}
 PUBLIC_VARIANTS = {"debrid"}
 PRIVATE_ADDONS = {
     "Floppy", "Waypoint", "AIOMetadata", "Stremboxd", "MAL-Stremio Addon", "librarySync Watchlists",
-    "Anime Edits Debrid", "One Pace TorBox",
+    "Anime Edits TorBox",
 }  # fmt: skip
 
 # No longer used
@@ -129,6 +129,7 @@ ADDON_PAGES = {
     "One Pace Viewing Guide": "https://ang3lo-azevedo.github.io/one-pace-viewing-guide/",
     "Fun Pace": "https://github.com/ang3lo-azevedo/fun-pace-addon",
     "Anime Edits": "https://github.com/ang3lo-azevedo/anime-edits-addon",
+    "Anime Edits P2P": "https://github.com/ang3lo-azevedo/anime-edits-addon",
     "StremThru Torz": "https://github.com/MunifTanjim/stremthru",
     "Comet": "https://github.com/g0ldyy/comet",
     "SeaDex": "https://releases.moe",
